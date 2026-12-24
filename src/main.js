@@ -14,18 +14,20 @@ import { icinde, cift } from './geo.js';
 import { YERLER, METIN } from './metin.js';
 import { DIP } from './meydan.js';
 import { insanlar, mobilya } from './yasam.js';
+import { yamac } from './dolgu.js';
 import { uzakSehir, direkler, tabelalar } from './cevre.js';
 
 const $ = (i) => document.getElementById(i), tuval = $('sahne'), dar = matchMedia('(pointer:coarse)').matches || innerWidth < 760, sakin = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const r = new THREE.WebGLRenderer({ canvas: tuval, antialias: false, powerPreference: 'high-performance' }); r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
 const sahne = new THREE.Scene(), kam = new THREE.PerspectiveCamera(45, 1, 2, 12000), kon = new OrbitControls(kam, tuval); Object.assign(kon, { enableDamping: true, dampingFactor: 0.08, zoomToCursor: true, minDistance: 8, maxDistance: 1900, maxPolarAngle: 1.62 });
 
+tuval.tabIndex = 0; kon.listenToKeyEvents(tuval); // ok tuşlarıyla kaydırma
 const { kot, g: zg } = zeminKur(veri.dem), mal = cepheMalzemesi(), K = kampus(veri), ag = (g, m = mal) => { const a = new THREE.Mesh(g, m); a.castShadow = a.receiveShadow = true; sahne.add(a); return a; };
 const kampusMesh = ag(K.yapi.bitir()); ag(sehirYapilari(veri, kot)); sahne.add(zemin(veri, zg, dar ? 2048 : 4096), guverteYuzey(veri, K.guverte, false, K.cukur), ...K.cukur.map((d) => guverteYuzey(veri, d, false, [], DIP, '#b0967a')), cimYuzey(K.bahce), guverteYuzey(veri, K.avlu, false, [], 0.64, '#8e8a7e'), guverteYuzey(veri, [[-541, 299], [-519, 299], [-519, 320], [-541, 320]], false, [], 0.09, '#b0a798', true), agaclar(K.cali, true), ...veri.asfalt.map((d) => guverteYuzey(veri, cift(d), true)));
-const Y = yollar(veri, kot); sahne.add(Y.y); ag(Y.kopru);
-const yer = []; for (let i = 0; i < veri.agac.length; i += 3) { const [x, y, h] = [veri.agac[i], veri.agac[i + 1], veri.agac[i + 2] / 10]; yer.push([x, kot(x, y) - 0.1, -y, Math.max(3.4, h * 1.15)]); } for (let i = 0; i < veri.magac.length; i += 4) yer.push([veri.magac[i], 0.2, -veri.magac[i + 1], veri.magac[i + 2] * (0.94 + ((i * 7) % 20) / 160), veri.magac[i + 3] < 0.7 ? 0.86 : veri.magac[i + 3]]); yer.push(...K.avluAgac);
+const Y = yollar(veri, kot); sahne.add(Y.y, Y.gecit); ag(Y.kopru);
+const yer = []; for (let i = 0; i < veri.agac.length; i += 3) { const [x, y, h] = [veri.agac[i], veri.agac[i + 1], veri.agac[i + 2] / 10]; yer.push([x, kot(x, y) - 0.1, -y, Math.max(3.4, h * 1.15)]); } for (let i = 0; i < veri.magac.length; i += 4) yer.push([veri.magac[i], 0.2, -veri.magac[i + 1], veri.magac[i + 2] * (0.94 + ((i * 7) % 20) / 160), veri.magac[i + 3] < 0.7 ? 0.86 : veri.magac[i + 3]]); yer.push(...K.avluAgac); for (let i = 0; i < yamac.length; i += 2) { const [x, y] = [yamac[i], yamac[i + 1]]; yer.push([x, kot(x, y) - 0.5 - (i % 3) * 0.2, -y, 2.4 + ((i * 13) % 17) / 8, 1.25]); }
 { const yakin = yer.filter((q) => Math.hypot(q[0] + 100, q[2] + 50) < 420), uzak = yer.filter((q) => Math.hypot(q[0] + 100, q[2] + 50) >= 420); sahne.add(agaclar(yakin, true), agaclar(uzak, !dar, 11)); } const T = trafik(Y.hat, dar ? 320 : 760); sahne.add(T.G);
-sahne.add(direkler(Y.hat), tabelalar());
+sahne.add(direkler(Y.hat), tabelalar(K.giris.tabela));
 const isik = new Isik(r, sahne, dar); isik.gizli = [T.G];
 
 const bes = new EffectComposer(r), gecis = new SahneGecisi(sahne, kam, dar ? 2 : 4), par = new UnrealBloomPass(new THREE.Vector2(2, 2), 0.3, 0.5, 1.4); bes.addPass(gecis); bes.addPass(par); bes.addPass(new OutputPass());
@@ -55,7 +57,7 @@ function turKapat() { tur = false; $('tur').setAttribute('aria-pressed', false);
 $('tur').onclick = () => { tur = !tur; if (yurur) yuru(false); $('tur').setAttribute('aria-pressed', tur); turS = 0; ucus = null; }; tuval.addEventListener('pointerdown', () => { turKapat(); ucus = null; });
 
 // --- bilgi
-const etiket = BILGI.filter((b) => !/Blok$/.test(b.ad)).map((b) => { const e = document.createElement('span'); e.textContent = b.ad; $('adlar').append(e); return { b, e, p: new THREE.Vector3(b.yer[0], b.h + 6, -b.yer[1]) }; });
+const etiket = BILGI.filter((b) => !/Blok$/.test(b.ad)).map((b) => { const e = document.createElement('button'); e.textContent = b.ad; e.onclick = () => bilgi(b); $('adlar').append(e); return { b, e, p: new THREE.Vector3(b.yer[0], b.h + 6, -b.yer[1]) }; });
 $('ad').onclick = () => $('ad').setAttribute('aria-pressed', !$('adlar').classList.toggle('yok'));
 function bilgi(b) { secili = b; const k = $('bilgi'); k.hidden = !b; if (!b) return; k.querySelector('h2').textContent = b.ad; k.querySelector('.m').textContent = `${m('veri')} ${m('t_' + b.tip)}`; const sat = [[m('yuk'), `${b.h} m${b.arti ? ` ±${b.arti}` : ''}`]]; if (b.kat) sat.push([m('kat'), b.kat]); k.querySelector('dl').replaceChildren(...sat.flatMap(([a, c]) => [Object.assign(document.createElement('dt'), { textContent: a }), Object.assign(document.createElement('dd'), { textContent: c })])); const l = k.querySelector('a'); l.href = b.url; l.textContent = m('kaynak'); }
 $('kapat').onclick = () => bilgi(null);
@@ -78,7 +80,9 @@ function yuruAdim(dt) { const b = (a, c) => (tus.has(a) || tus.has(c) ? 1 : 0); 
 
 // --- döngü
 const v = new THREE.Vector3(); let once = 0, ort = 16, say = 0, ilkKare = 0; const yum = (t) => t * t * t * (t * (6 * t - 15) + 10);
-function adlar() { if ($('adlar').classList.contains('yok')) return; const dolu = []; for (const { e, p } of etiket) { v.copy(p).project(kam); const x = (v.x * 0.5 + 0.5) * innerWidth, y = (0.5 - v.y * 0.5) * innerHeight, g = v.z < 1 && x > 40 && x < innerWidth - 60 && y > 60 && y < innerHeight - 90 && !dolu.some((q) => Math.abs(q[0] - x) < 110 && Math.abs(q[1] - y) < 26) && kam.position.distanceTo(p) < 1700; e.style.visibility = g ? 'visible' : 'hidden'; if (g) { dolu.push([x, y]); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; } } }
+// Ad, öndeki bir binanın arkasında kalıyorsa gösterilmez (bina: 20 m yarıçaplı silindir)
+function arkada(b, p) { const c = kam.position, dx = p.x - c.x, dz = p.z - c.z, L = dx * dx + dz * dz; return BILGI.some((q) => { if (q === b) return false; const t = ((q.yer[0] - c.x) * dx + (-q.yer[1] - c.z) * dz) / L; return t > 0.02 && t < 0.97 && Math.hypot(c.x + dx * t - q.yer[0], c.z + dz * t + q.yer[1]) < 20 && c.y + (p.y - c.y) * t < q.h; }); }
+function adlar() { if ($('adlar').classList.contains('yok')) return; const dolu = []; for (const { b, e, p } of etiket) { v.copy(p).project(kam); const x = (v.x * 0.5 + 0.5) * innerWidth, y = (0.5 - v.y * 0.5) * innerHeight, g = v.z < 1 && x > 40 && x < innerWidth - 60 && y > 60 && y < innerHeight - 90 && !dolu.some((q) => Math.abs(q[0] - x) < 110 && Math.abs(q[1] - y) < 26) && kam.position.distanceTo(p) < 1700 && !arkada(b, p); e.style.visibility = g ? 'visible' : 'hidden'; if (g) { dolu.push([x, y]); e.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-100%)`; } } }
 function kare(z) {
   requestAnimationFrame(kare); const dt = Math.min(0.05, (z - once) / 1000 || 0.016), ms = z - once; once = z;
   if (ms < 200) { ort = ort * 0.95 + ms * 0.05; if (++say > 90) { if (ort > 26 && pr > 0.75) { pr = Math.max(0.75, pr * 0.85); boyut(); say = 0; } else if (ort < 14 && pr < enPr) { pr = Math.min(enPr, pr * 1.1); boyut(); say = 0; } } }
@@ -90,4 +94,4 @@ function kare(z) {
 performance.mark('kuruldu'); dilYaz(); boyut(); T.adim(0, kam.position); const ilk = YERLER.find((y) => '#' + y.id === location.hash) ?? YERLER[0]; saatYaz(ilk.saat ?? 17.1, true); git(ilk, true); isaret($('yerler').children[YERLER.indexOf(ilk)]); requestAnimationFrame(kare);
 uzakSehir(mal).then((g) => { sahne.add(g); isik.yansit(); });
 r.info.autoReset = false;
-window.IFM = { YERLER, ac: (i) => { const y = YERLER.find((q) => q.id === i); saatYaz(y.saat, true); git(y, true); document.body.classList.add('bos'); }, r, kam, kon, saatYaz, git, yuru, P, bosMu, bilgi: () => ({ ms: +ort.toFixed(1), pr, ucgen: r.info.render.triangles }) };
+window.IFM = { YERLER, K, veri, kot, ac: (i) => { const y = YERLER.find((q) => q.id === i); saatYaz(y.saat, true); git(y, true); document.body.classList.add('bos'); }, r, kam, kon, saatYaz, git, yuru, P, bosMu, bilgi: () => ({ ms: +ort.toFixed(1), pr, ucgen: r.info.render.triangles }) };

@@ -8,10 +8,12 @@ button{font:inherit;color:var(--y);background:var(--k);border:0;border-radius:7p
 footer{position:fixed;left:20px;right:20px;bottom:max(18px,env(safe-area-inset-bottom));display:flex;gap:14px;justify-content:space-between;align-items:center;pointer-events:none}footer>*{pointer-events:auto}
 #yerler{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;min-width:0}
 #saat{display:flex;gap:10px;align-items:center;background:var(--k);border-radius:7px;padding:0 0 0 13px;flex:none}#so{font-variant-numeric:tabular-nums;width:3em}#sk{width:190px;accent-color:var(--b)}#saat button{background:none}#saat button[aria-pressed=true]{background:var(--y)}
-#adlar span{position:fixed;left:0;top:0;padding:3px 8px;border-radius:5px;background:var(--k);font-size:13px;white-space:nowrap;pointer-events:none;will-change:transform}#adlar.yok{display:none}
+#adlar button{min-height:0;border:0;color:inherit;font-family:inherit;line-height:1.35;cursor:pointer;position:fixed;left:0;top:0;padding:3px 8px;border-radius:5px;background:var(--k);font-size:13px;white-space:nowrap;will-change:transform}#adlar.yok{display:none}
 #bilgi{position:fixed;right:20px;top:72px;width:290px;background:var(--k);border-radius:9px;padding:17px}#bilgi h2{margin:0 28px 6px 0;font-size:19px}#bilgi p{margin:0 0 12px}#bilgi dl{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:0 0 12px}dt{color:var(--s)}dd{margin:0;font-variant-numeric:tabular-nums}a{color:var(--b)}#kapat{position:absolute;right:8px;top:8px;padding:4px 11px;background:none;font-size:20px}
 #ipucu{position:fixed;left:50%;top:72px;transform:translateX(-50%);background:var(--k);padding:9px 14px;border-radius:7px;max-width:calc(100vw - 40px)}#ipucu:empty{display:none}
 #yukle{position:fixed;inset:0;display:grid;place-items:center;background:#10161d;transition:opacity .5s;pointer-events:none}#yukle.bitti{opacity:0}
 dialog{background:#171f27;color:var(--y);border:0;border-radius:11px;max-width:500px;padding:24px}dialog::backdrop{background:#0008}dialog h2{margin:0 0 10px}
 @media(max-width:900px){footer{flex-direction:column;align-items:stretch;left:12px;right:12px;gap:8px}#sk{flex:1;width:auto;min-width:0}header{left:14px;top:12px}h1{font-size:18px}header p{display:none}#arac{left:12px;right:12px;top:42px;overflow-x:auto;scrollbar-width:none}#bilgi{right:12px;left:12px;width:auto;top:92px}#ipucu{top:92px;width:max-content}}
 body.bos>:not(canvas){display:none!important}
+
+#arac button,#yerler button,#akis{min-height:41px}#sk{height:41px}#adlar button:focus-visible,#sahne:focus-visible{outline:2px solid #8fd0bd;outline-offset:-2px}

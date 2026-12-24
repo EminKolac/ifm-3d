@@ -1,8 +1,10 @@
 import { meydan } from './meydan.js';
-import { Yapi, cift, ccw, dik, pahli, olcekle, orta, otele } from './geo.js';
+import { Yapi, cift, ccw, icinde, dik, pahli, olcekle, orta, otele } from './geo.js';
 import { ziraatKule, ziraatKaide } from './ziraat.js';
 import { vakifKule, vakifGiris } from './vakif.js';
 import { cami } from './cami.js';
+import { girisler } from './giris.js';
+import { dolgu } from './dolgu.js';
 import { bahceler } from './bahce.js';
 import { kanatliKaide, yuzluDuvar, motifliYuz, altCephe, kademe, koyuKanat, kenar } from './ayrinti.js';
 import { ofis, alcak, beyaz, balkon, camKule, damlik } from './ofis.js';
@@ -72,7 +74,7 @@ function halkKule(y, p, H, tohum, cati) {
 
 export function kampus(veri) {
   const y = new Yapi(), k = Object.fromEntries(Object.entries(veri.kampus).map(([i, d]) => [i, ccw(cift(d))])), K = V.kaide, M = V.meydan, engel = [];
-  const g = ccw(cift(veri.guverte)), kg = otele(g, 0.8); y.duvar(g, -10, g, 0, { renk: '#b8b0a2', isik: 0.7, taban: -10 }); { // yola bakan güverte yüzünde dükkân açıklıkları (güneybatı cephesi fotoğraflarda görünüyor)
+  const g = ccw(cift(veri.guverte)), kg = otele(g, 0.8); y.duvar(g, -10, g, 0, { renk: '#b8b0a2', isik: 0.7, taban: -10 }); y.dilim(g, -10, -1.2, 5.8, 0.5, 0.35, '#c6beb0'); y.dilim(g, -10, -1.2, 2.9, 0.07, 0.12, '#8f887c'); for (const h of [-6.6, -3.9]) y.bant(g, h, 0.07, 0.06, '#8f887c'); { // yola bakan güverte yüzünde dükkân açıklıkları (güneybatı cephesi fotoğraflarda görünüyor)
     const o = otele(g, 0.25); g.forEach((a, i) => { const b = g[(i + 1) % g.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [(b[1] - a[1]) / l, (a[0] - b[0]) / l], x = (a[0] + b[0]) / 2; if (l < 9 || n[0] * -0.7 + n[1] * -0.7 < 0.8 || x < -300 || x > -40) return; const p = [o[i], o[(i + 1) % g.length]], q = [p[0], p[1], [p[1][0] - n[0] * 0.2, p[1][1] - n[1] * 0.2], [p[0][0] - n[0] * 0.2, p[0][1] - n[1] * 0.2]]; y.duvar(q, -6.2, q, -1.6, { tur: 10, renk: '#cfc8bb', tohum: 93, taban: -6.2, isik: 0.6 }); y.dilim(q, -6.5, -1.2, 5.4, 1, 0.6, '#d8d1c4', { kenar: (j) => j === 0 }); }); }
   g.forEach((_, i) => { const k = kenar(g, i), [a, b] = k.at(k.l / 2); if (k.l > 8 && a < -375 && b < 260 && k.u[1] < -0.3) yuzluDuvar(y, k, -8, -1.2, '#e2ddd2'); if (k.l > 6 && a > 118 && a < 182 && b < -205) altCephe(y, k, -8, 0.3); if (k.l > 8 && a > -156 && a < -78 && b < -140) koyuKanat(y, k, -8, -1.2); });   // E/F önündeki üçgen yüzeyli duvar
   y.duvar(kg, -1.2, kg, -0.2, { renk: '#d3ccbf' }); y.duvar(kg, -0.2, g, 0, { renk: '#d3ccbf' }); y.korkuluk(g, 0, 1.05, 0.45, '#c9c2b5');
@@ -98,5 +100,12 @@ export function kampus(veri) {
   for (const q of M.yapi) { const p = e(ccw(q.p)); y.prizma(p, 0, q.h, { tur: 10, renk: '#a8a294', tohum: 92, taban: 0, cati: '#b9b2a4' }); y.bant(p, q.h, 0.3, 0.5, BEYAZ); }
   { const [a, b, r] = M.kubbe, c = (s) => Array.from({ length: 20 }, (_, i) => [a + Math.cos(i / 10 * Math.PI) * r * s, b + Math.sin(i / 10 * Math.PI) * r * s]); e(c(1)); for (let i = 0; i < 6; i++) { const u = i / 12 * Math.PI, v = (i + 1) / 12 * Math.PI; y.duvar(c(Math.cos(u)), r * 0.7 * Math.sin(u), c(Math.max(0.1, Math.cos(v))), r * 0.7 * Math.sin(v), { tur: 9, renk: BEYAZ, tohum: 90, taban: 0, isik: 0.4 }); } }
   kademe(y, M.amfi, 5, 11, 3.6); { const [a, b] = M.amfi; e(Array.from({ length: 13 }, (_, j) => { const w = (-65 + j * 130 / 12) * Math.PI / 180; return [a + Math.cos(w) * 48, b + Math.sin(w) * 48]; }).concat([[a, b]])); }
-  return { yapi: y, engel, guverte: g, avlu: olcekle(ccw(k[1303755060]), 0.985), ...my };
+  // girişler: her yapıda bir tane, adıyla (banka logosu yok)
+  const G = (id, ham, renk, o = {}) => [ham, { ad: B[id].ad, renk, ...o }], acik = (a, b) => icinde(g, a, b) && ![...engel, ...my.bahce].some((p) => icinde(p, a, b));
+  const gr = girisler(y, [G('G', K.G.p, '#a4968d'), G('borsa', K.borsa.p, '#c9c2ba'), G('I', otele(t('I'), 2), '#998e88'), G('J', otele(t('J'), 2), '#8b7a72'), G('kuveyt', otele(t('kuveyt'), 4), '#85776f'), G('E', K.EF.p, '#cbbfb4', { ad: 'E · F Blok' }), G('D', K.D.p, '#cbbfb4'), G('K', K.K.p, BEYAZ), G('L', t('L'), '#d9d2c6'), G('M', t('M'), BEYAZ), G('N', t('N'), BEYAZ), G('B', k[1238012473], '#d8d3c8'), G('C', t('C'), '#cbc0b8'), G('halk1', K.halk1.p, BEJ, { h: 9, en: 16 }), G('halk2', K.halk2.p, BEJ, { h: 9, en: 16, ad: 'Halk Kuleleri' }),
+    G('ziraat1', dik(B.ziraat1.yer[0] - 6, B.ziraat1.yer[1] + 40, 26, 30, -45), '#8d8983', { yon: [-0.707, -0.707], tabelasiz: true, en: 14, h: 7, saksisiz: true }), G('ziraat2', dik(B.ziraat1.yer[0] - 6, B.ziraat1.yer[1] + 40, 26, 30, -45), '#8d8983', { yon: [0.707, 0.707], tabelasiz: true, saksisiz: true }),
+    ...['vakif1', 'vakif2'].flatMap((i) => [[-0.707, 0.707], [0.707, -0.707]].map((yon) => G(i, olcekle(ccw(K[i].p), 0.66 / 1.12), '#7d8a92', { yon, h: 4.9, en: 10, sacak: 1.6, tabelasiz: true, saksisiz: true })))], acik);
+  engel.push(...gr.engel.map(ccw)); my.cali.push(...gr.cali);
+  const dl = dolgu(y); engel.push(...dl.engel.map(ccw)); my.cali.push(...dl.cali); my.avluAgac.push(...dl.agac);
+  return { yapi: y, engel, giris: gr, dolgu: dl, guverte: g, avlu: olcekle(ccw(k[1303755060]), 0.985), ...my };
 }

@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { Yapi, cift, ccw, orta, otele } from './geo.js';
+import { Yapi, cift, ccw, icinde, orta, otele } from './geo.js';
 import { ortak } from './cephe.js';
 
 export function zeminKur(dem) {
@@ -37,7 +37,7 @@ export function zemin(veri, g, boy) {
   t.fillStyle = '#9b9382'; for (const b of veri.sehir) { yol(otele(ccw(cift(b.slice(2))), 2.2)); t.fill(); }
   const doku = new THREE.CanvasTexture(c); doku.colorSpace = THREE.SRGBColorSpace; doku.anisotropy = 8;
   const m = new THREE.MeshStandardMaterial({ map: doku, roughness: 1 }); m.onBeforeCompile = (s) => { gurultu(s, 0.34, `float a1 = gn(vW.xz * .05), a2 = gn(vW.xz * .19 + 7.), a3 = gn(vW.xz * .6 + 3.), yes = smoothstep(-.005, .035, diffuseColor.g - diffuseColor.r);
-      vec3 ot = mix(vec3(.062, .108, .032), vec3(.135, .142, .058), smoothstep(.3, .75, a1 * .55 + a2 * .45)); diffuseColor.rgb = mix(diffuseColor.rgb, ot, max(yes * .55, smoothstep(.2, .8, a2 * .35 + a1 * .65) * .6 * (1. - smoothstep(.32, .37, diffuseColor.r)))); float ykn = 1. - smoothstep(.02, .3, w); diffuseColor.rgb *= mix(1., mix(.76, .88, ykn), smoothstep(.62, mix(.74, .95, ykn), a3 * .6 + a2 * .4)) * (1. + ykn * .5 * (gn(vW.xz * 11.) - .5)) * (.88 + .24 * a1);`);
+      vec3 ot = mix(vec3(.062, .108, .032), vec3(.098, .132, .044), smoothstep(.3, .75, a1 * .55 + a2 * .45)); diffuseColor.rgb = mix(diffuseColor.rgb, ot, max(yes * .82, smoothstep(.2, .8, a2 * .35 + a1 * .65) * .6 * (1. - smoothstep(.32, .37, diffuseColor.r)))); float ykn = 1. - smoothstep(.02, .3, w); diffuseColor.rgb *= mix(1., mix(.76, .88, ykn), smoothstep(.62, mix(.74, .95, ykn), a3 * .6 + a2 * .4)) * (1. + ykn * .5 * (gn(vW.xz * 11.) - .5)) * (.88 + .24 * a1);`);
     // 10 m'lik örtü hücrelerinin sınırı gürültüyle bükülür
     s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `vec2 bk = (vec2(gn(vW.xz * .06), gn(vW.zx * .06 + 31.)) - .5) * 15. + (vec2(gn(vW.xz * .3), gn(vW.zx * .3 + 9.)) - .5) * 6.; diffuseColor *= texture2D(map, vMapUv + bk * vec2(${(1 / W).toFixed(7)}, ${(1 / D).toFixed(7)}));`); };
   const z = new THREE.Mesh(g, m); z.receiveShadow = true; return z;
@@ -78,12 +78,31 @@ export function sehirYapilari(veri, kot) {
     const ust = u + h, kiremit = h < 20 && A < 420;
     y.duvar(p, t - 2, p, ust, { tur: h < 5 ? 0 : ofis ? 8 : 7, renk: ofis ? '#a9adb0' : r, tohum: i % 97, taban: u });
     if (kiremit && p.length === 4) { const c = otele(p, 0.5); y.duvar(c, ust, c.map((q) => [m[0] + (q[0] - m[0]) * 0.12, m[1] + (q[1] - m[1]) * 0.12]), ust + Math.min(3, Math.sqrt(A) * 0.16), { renk: ['#a4553d', '#96513c', '#b0644a'][i % 3] }); }
-    else { y.kapak(p, ust, h < 20 && A < 700 ? ['#a4553d', '#96513c', '#b0644a'][i % 3] : ['#8f8a82', '#a29a8c', '#7d7c7a'][i % 3]); if (h > 24) y.kutu(m[0], m[1], 6, 5, ust, ust + 3.2, '#8d8880', (i * 31) % 90); }
+    else { y.kapak(p, ust, h < 20 && A < 700 ? ['#a4553d', '#96513c', '#b0644a'][i % 3] : ['#8f8a82', '#a29a8c', '#7d7c7a'][i % 3]); if (h > 24) y.kutu(m[0], m[1], 6, 5, ust, ust + 3.2, '#8d8880', (i * 31) % 90); if (A > 1500) genisCati(y, p, ust, i); }
   }
   return y.bitir();
 }
 
-const RENK = ['asfalt', 'yaya'];
+// Büyük çatılar: parapet, ışıklık şeritleri ve havalandırma (düzen temsilî)
+function genisCati(y, p, h, i) {
+  y.korkuluk(p, h, h + 0.9, 0.5, '#b7b1a6'); let k = 0, L = 0, ac = 0; p.forEach((a, j) => { const b = p[(j + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > L) { L = l; ac = Math.atan2(b[1] - a[1], b[0] - a[0]); } });
+  const m = orta(p), c = Math.cos(ac), s = Math.sin(ac), d = ac * 180 / Math.PI, ic = (u, v, w, q) => [[-w, -q], [w, -q], [w, q], [-w, q]].every(([e, f]) => icinde(p, m[0] + (u + e) * c - (v + f) * s, m[1] + (u + e) * s + (v + f) * c));
+  for (let u = -90; u <= 90; u += 12) for (let v = -90; v <= 90; v += 9) { if (!ic(u, v, 6, 3.5)) continue; const q = [m[0] + u * c - v * s, m[1] + u * s + v * c], t = (++k * 7 + i) % 11;
+    if (Math.abs(Math.round(v / 9)) % 3 === 1) { y.kutu(...q, 9.5, 2.2, h, h + 0.7, '#c3cdce', d); y.kutu(...q, 9, 1.7, h + 0.7, h + 0.78, '#7f979d', d); } else if (t < 4) { y.kutu(...q, 3.4, 2.4, h, h + 1.7, '#a7a8a5', d); y.kutu(...q, 2.4, 1.5, h + 1.7, h + 1.85, '#63676a', d); } else if (t < 6) y.kutu(...q, 7, 0.8, h + 0.3, h + 0.9, '#b9bab6', d); }
+}
+// Yaya geçitleri: kampüse yakın, en az üç kolun birleştiği kavşaklarda her kolun ağzında
+function gecitler(hat) {
+  const say = new Map(), an = (q) => `${Math.round(q[0])},${Math.round(q[2])}`, p = [], ix = [];
+  for (const { h } of hat) h.forEach((q, i) => say.set(an(q), (say.get(an(q)) ?? 0) + (i && i < h.length - 1 ? 2 : 1)));
+  for (const { h, w, tip } of hat) if (tip >= 3 && tip <= 6) for (const yon of [h, [...h].reverse()]) {
+    if (w < 5 || say.get(an(yon[0])) < 3 || Math.hypot(yon[0][0] + 100, yon[0][2] + 50) > 700) continue;
+    let u = 0, i = 1; const hedef = w / 2 + 6; while (i < yon.length && u + Math.hypot(yon[i][0] - yon[i - 1][0], yon[i][2] - yon[i - 1][2]) < hedef) { u += Math.hypot(yon[i][0] - yon[i - 1][0], yon[i][2] - yon[i - 1][2]); i++; } if (i >= yon.length) continue;
+    const a = yon[i - 1], b = yon[i], l = Math.hypot(b[0] - a[0], b[2] - a[2]); if (l - (hedef - u) < 4) continue; const d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l, (b[2] - a[2]) / l], n = Math.floor((w - 0.8) / 1);
+    for (let j = 0; j < n; j++) { const s = j - (n - 1) / 2, o = p.length / 3; for (const [e, f] of [[0, -0.25], [3, -0.25], [3, 0.25], [0, 0.25]]) { const t = hedef - u + e; p.push(a[0] + d[0] * t - d[2] * (s + f), a[1] + d[1] * t + 0.05, a[2] + d[2] * t + d[0] * (s + f)); } ix.push(o, o + 2, o + 1, o, o + 3, o + 2); }
+  }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(p.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setIndex(ix);
+  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: '#c9c8c2', roughness: 0.9, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); m.receiveShadow = true; m.userData.adet = ix.length / 6; return m;
+}
 export function yollar(veri, kot) {
   const p = [], n = [], uv = [], k = [], ix = [], hat = [], kopru = new Yapi();
   for (const d of veri.yollar) {
@@ -113,7 +132,7 @@ export function yollar(veri, kot) {
     s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vK; varying vec2 vU; uniform float uGece;')
       .replace('#include <emissivemap_fragment>', 'if (vK.x > 5.) { float a = (fract(vU.y / 34.) - .5) * 34.; totalEmissiveRadiance += (diffuseColor.rgb + .02) * vec3(1., .62, .28) * uGece * (.35 + 2.2 * exp(-(a * a + vU.x * vU.x * .6) / 90.)); }');
   };
-  const y = new THREE.Mesh(g, m); y.receiveShadow = true; return { y, hat, kopru: kopru.bitir() };
+  const y = new THREE.Mesh(g, m); y.receiveShadow = true; return { y, hat, gecit: gecitler(hat), kopru: kopru.bitir() };
 }
 
 // Ağaç: gövde ve küresel dağılmış yaprak kartları. Yaprak normali taç merkezinden dışa bakar
