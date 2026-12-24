@@ -36,8 +36,11 @@ export function zemin(veri, g, boy) {
   t.fillStyle = '#5f6b42'; for (const b of veri.sehir) { yol(otele(ccw(cift(b.slice(2))), 6)); t.fill(); }
   t.fillStyle = '#9b9382'; for (const b of veri.sehir) { yol(otele(ccw(cift(b.slice(2))), 2.2)); t.fill(); }
   const doku = new THREE.CanvasTexture(c); doku.colorSpace = THREE.SRGBColorSpace; doku.anisotropy = 8;
-  const m = new THREE.MeshStandardMaterial({ map: doku, roughness: 1 }); m.onBeforeCompile = (s) => { gurultu(s, 0.34, `float a1 = gn(vW.xz * .05), a2 = gn(vW.xz * .19 + 7.), a3 = gn(vW.xz * .6 + 3.), yes = smoothstep(-.005, .035, diffuseColor.g - diffuseColor.r);
-      vec3 ot = mix(vec3(.062, .108, .032), vec3(.098, .132, .044), smoothstep(.3, .75, a1 * .55 + a2 * .45)); diffuseColor.rgb = mix(diffuseColor.rgb, ot, max(yes * .82, smoothstep(.2, .8, a2 * .35 + a1 * .65) * .6 * (1. - smoothstep(.32, .37, diffuseColor.r)))); float ykn = 1. - smoothstep(.02, .3, w); diffuseColor.rgb *= mix(1., mix(.76, .88, ykn), smoothstep(.62, mix(.74, .95, ykn), a3 * .6 + a2 * .4)) * (1. + ykn * .5 * (gn(vW.xz * 11.) - .5)) * (.88 + .24 * a1);`);
+  const m = new THREE.MeshStandardMaterial({ map: doku, roughness: 1 }); m.onBeforeCompile = (s) => { gurultu(s, 0.34, `float a1 = gn(vW.xz * .017 + 5.), a2 = gn(vW.xz * .11 + 7.), a3 = gn(vW.xz * .6 + 3.), a4 = gn(vW.xz * 2.1 + 13.), yes = smoothstep(-.012, .03, diffuseColor.g - diffuseColor.r), ykn = 1. - smoothstep(.02, .3, w);
+      // geniş ve yumuşak geçişler; ince doku yalnız yakında. Kuru alan zeytuni kalır, leke yapmaz
+      vec3 ot = mix(vec3(.066, .108, .034), vec3(.1, .13, .046), a1 * .6 + a2 * .4), kuru = mix(vec3(.17, .165, .088), vec3(.235, .212, .135), a1 * .5 + a2 * .5);
+      float yapi = smoothstep(.3, .36, diffuseColor.r); vec3 taban = mix(kuru, ot, clamp(yes * .92 + (1. - yes) * smoothstep(.35, .8, a2 * .3 + a1 * .7) * .45, 0., 1.)); diffuseColor.rgb = mix(taban, diffuseColor.rgb, yapi);
+      diffuseColor.rgb *= mix(1., .82 + .36 * mix(a3, a4, .5), .35 + .65 * ykn) * (1. + ykn * .45 * (gn(vW.xz * 11.) - .5));`);
     // 10 m'lik örtü hücrelerinin sınırı gürültüyle bükülür
     s.fragmentShader = s.fragmentShader.replace('#include <map_fragment>', `vec2 bk = (vec2(gn(vW.xz * .06), gn(vW.zx * .06 + 31.)) - .5) * 15. + (vec2(gn(vW.xz * .3), gn(vW.zx * .3 + 9.)) - .5) * 6.; diffuseColor *= texture2D(map, vMapUv + bk * vec2(${(1 / W).toFixed(7)}, ${(1 / D).toFixed(7)}));`); };
   const z = new THREE.Mesh(g, m); z.receiveShadow = true; return z;

@@ -45,9 +45,19 @@ Altı yapay zekâ hakemi (3 Claude, 3 Hydrogen), yedi görünüm. Puan = 40 × o
 ## Birinci ölçüm (24 Ara 2026)
 Betik: `tools/benchmark.mjs`. Kapı yerleri, güvertedeki 209 saksı ve oturma adası ile yamaçtaki 776 bitki temsilîdir; gerçek yerleri okunamadı.
 
-- **Geçen:** B1–B8, B10–B13, B15, B17, B18, C1, C3–C10. En büyük boş daire 35,6 m'den 12,0 m'ye indi (betik).
-- **B19:** 21 yapı ve caminin adı kaynak linki taşıyor. Kuveyt Türk Kulesi'nin eski adı İş Kulesi projesi ([ifm.gov.tr](https://ifm.gov.tr/office-block)); fotoğraftaki İş GYO tabelası bundan. "Borsa Kulesi" ve harfli blok adları için ada özel kaynak yok: 0 puan.
-- **B9, 0 puan:** D, E, F aynı cepheyi, M ve N aynı cepheyi paylaşıyor. Mimarın fotoğrafında D ve E gerçekte de aynı. Puan için yapay fark yaratılmadı.
-- **B14, 0 puan:** kuzey yamaç kuş bakışında lekeli.
-- **B16, 0 puan:** çiçekli çimin yeri eldeki fotoğraflarda bulunamadı.
-- **B20, 0 puan:** yapılmadı.
+**Puan: 86,1 / 100** (oylanan sürüm).
+
+| Bölüm | Puan | Dayanak |
+|---|---|---|
+| A. Kör oylama | 38,1 / 40 | 40/42 oy, genel tercih 6/6. Claude 19/21, Hydrogen 21/21. İki dizilişte de 3 kare üstte, 4 kare altta |
+| B. Model | 30 / 40 | B9, B14, B16, B19, B20 kaldı |
+| C. Site | 18 / 20 | C2 kaldı: yayından sonraki ilk açılış 3,9 sn; sonraki üç açılış 1,2–2,0 sn |
+
+Kaybedilen iki oy da kuş bakışında (Opus, Sonnet).
+
+- **B9:** D, E, F aynı cepheyi, M ve N aynı cepheyi paylaşıyor. [Resmî sayfa](https://ifm.gov.tr/office-block) D, E, F'yi bağlı tek takım olarak anlatıyor, mimarın fotoğrafında D ve E aynı görünüyor. Puan için yapay fark yaratılmadı; madde gerçekle çelişiyor.
+- **B14:** oylanan sürümde kuzey yamaç kuş bakışında lekeliydi.
+- **B16:** çiçekli çimin yeri eldeki fotoğraflarda bulunamadı. **B20:** yapılmadı.
+
+## Oylamadan sonra (oylanmadı)
+Arazi dokusu yenilendi; kuş bakışında leke kalmadı (B14). Bu sürüm yeni oy almadığı için A puanı ona aktarılmaz.
