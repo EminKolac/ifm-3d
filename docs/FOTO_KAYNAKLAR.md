@@ -32,7 +32,8 @@ Koyu desenli yüz, tabloda M yazsa da modelde caminin yanındaki N bloğuna kond
 ## İşe yaramayanlar
 - [Panoramax](https://panoramax.xyz/): çevrede 93 kare var (CC BY-SA 4.0, çoğu Nis 2026). Hepsine bakıldı; kamera yola yan bakıyor, kampüs görünmüyor. Yalnız doğu çevresi için kullanılabilir.
 - OpenStreetMap: 211 öğe. Giriş, merdiven, cephe malzemesi ve renk etiketi yok. Dört istinat duvarı kayıtlı; kampüse yakın olanı kuzeydoğuda (x 29–46, y 212–365) ve 10 m yüksek ([way 1080250463](https://www.openstreetmap.org/way/1080250463)). Modelle karşılaştırılmadı.
-- KartaView: sorgu hata verdi, sonuç bilinmiyor. Mapillary: anahtar istiyor, denenmedi.
+- KartaView (`api.kartaview.org`, 24 Ara 2026): 25 noktada 490 m yarıçapla 142 kare döndü, hepsi 2017–2021 tarihli. Kampüsün bitmiş hâlini göstermezler; karelere tek tek bakılmadı. Mapillary: anahtar istiyor, denenmedi.
+- Commons konum araması (3 km, ilk 100 sonuç; en yakın 60'ının adına bakıldı): kampüs içinde görünen iki kare kişisel şantiye fotoğrafı, kullanılmadı.
 - Bazı kareler işlenmiş çizimdir (SP Render, GeneralRender); gerçek sayılmaz.
 
 ## Google Earth ve Street View: kullanılmıyor
