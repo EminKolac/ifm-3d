@@ -33,9 +33,9 @@ function tcmb(y) {
   const yuzler = (p, en, is) => p.forEach((q, i) => { const r = p[(i + 1) % p.length], l = Math.hypot(r[0] - q[0], r[1] - q[1]); if (l > en) { const u = [(r[0] - q[0]) / l, (r[1] - q[1]) / l]; is((t, d) => [q[0] + u[0] * (l / 2 + t) + u[1] * d, q[1] + u[1] * (l / 2 + t) - u[0] * d], Math.atan2(u[1], u[0]) * 180 / Math.PI, l); } });
   for (const q of kd) yuzler(pahli(m[0] + (q[0] - m[0]) * 0.76, m[1] + (q[1] - m[1]) * 0.76, 27, 3, aci), 15, (n, ac) => { for (const t of [-5.4, 0, 5.4]) { y.kutu(...n(t, 0.7), 3.9, 1.6, 0, 13.5, '#23282b', ac); } for (const t of [-8.1, -2.7, 2.7, 8.1]) y.kutu(...n(t, 1.5), 1.5, 1.6, 0, 14.5, TAS, ac, 1.4); y.kutu(...n(0, 1.5), 17.8, 1.7, 13.5, 15, TAS, ac, 1.2); });
   yuzler(otele(kd, -7), 30, (n, ac) => { y.kutu(...n(0, 5), 25, 11, 7, 7.7, '#3f544f', ac, 2.4); y.kutu(...n(0, 5), 25.6, 11.6, 7.7, 8.1, BAKIR, ac); for (const t of [-11, -5.5, 5.5, 11]) y.kutu(...n(t, 9.4), 0.6, 0.6, 0, 7, '#4a5450', ac); for (let t = -10.5; t <= 10.5; t += 3) y.kutu(...n(t, 1.2), 2.5, 0.6, 0.1, 6, '#32433f', ac, 1.5); for (const t of [-13.5, 13.5]) { y.prizma(pahli(...n(t, -3), 7, 1.4, aci), 26, 29, { tur: 1, renk: BAKIR, tohum: 9 }); y.piramit(pahli(...n(t, -3), 6.6, 1.3, aci), 29, 47, 9, BAKIR, { us: 0.95, son: 0.05 }); } });
-  // gövde: aşağıdan yukarı üç kademe
+  // gövde: genişlik uydudan (külah saçağı 41 m) ve OSM planından (45 m), kademe kotları iki fotoğrafın ortalaması (docs/FOTO_KAYNAKLAR.md); belirsizlik genişlikte 3 m, kotta 10 m
   const [cx, cy] = m;
-  for (const [w, a, b, t] of [[44, 24, 113, 11], [41.5, 113, 236, 12]]) {
+  for (const [w, a, b, t] of [[45.5, 24, 97, 11], [44.7, 97, 213, 12]]) {
     const p = pahli(cx, cy, w, 6.5, aci); y.prizma(p, a, b, { tur: 1, renk: '#6d7f78', tohum: t, taban: 24, isik: 0.5 });
     p.forEach((q, i) => {                                 // yüz başına dilim öbekleri; aradaki cam yarık kesintisiz iner
       const r = p[(i + 1) % 8], l = Math.hypot(r[0] - q[0], r[1] - q[1]), u = [(r[0] - q[0]) / l, (r[1] - q[1]) / l], ac = Math.atan2(u[1], u[0]) * 180 / Math.PI;
@@ -45,29 +45,32 @@ function tcmb(y) {
     });
     y.bant(p, b - 1.2, 1.8, 1.1, TAS);
   }
-  const ust = pahli(cx, cy, 41, 7, aci); y.prizma(ust, 236, 272, { tur: 1, renk: '#4c6a63', tohum: 13 });
-  for (let h = 238; h < 272; h += 2.1) ust.forEach((q, i) => {   // köşelerde koyu yatay saçaklar, ortası cam
+  const ust = pahli(cx, cy, 44.3, 7, aci); y.prizma(ust, 213, 253, { tur: 1, renk: '#4c6a63', tohum: 13 });
+  for (let h = 215; h < 253; h += 2.1) ust.forEach((q, i) => {   // köşelerde koyu yatay saçaklar, ortası cam
     const r = ust[(i + 1) % 8], l = Math.hypot(r[0] - q[0], r[1] - q[1]), u = [(r[0] - q[0]) / l, (r[1] - q[1]) / l], ac = Math.atan2(u[1], u[0]) * 180 / Math.PI;
     for (const [s, w] of l > 15 ? [[0.16, 0.32], [0.84, 0.32]] : [[0.5, 1]]) y.kutu(q[0] + u[0] * l * s + u[1] * 0.5, q[1] + u[1] * l * s - u[0] * 0.5, l * w, 1.5, h, h + 0.55, h % 4.2 < 2.1 ? '#4a4a42' : '#3f544f', ac);
   });
-  y.bant(ust, 272, 1.2, 1.6, '#3f544f');
-  const cam = pahli(cx, cy, 35, 6, aci); y.prizma(cam, 273, 286, { tur: 1, renk: BAKIR, tohum: 14, isik: 1 }); y.dilim(cam, 273, 287.5, 2.9, 0.35, 0.9, BAKIR);
-  y.piramit(pahli(cx, cy, 38, 7, aci), 286, 327, 17, BAKIR, { us: 1.12, son: 0.13 });
-  y.piramit(pahli(cx, cy, 5.4, 1.4, aci), 327, 339, 9, '#4d6f64', { us: 1.7, son: 0.16 });
+  y.bant(ust, 253, 1.2, 1.6, '#3f544f');
+  const cam = pahli(cx, cy, 39, 6, aci); y.prizma(cam, 254, 273, { tur: 1, renk: BAKIR, tohum: 14, isik: 1 }); y.dilim(cam, 254, 274.5, 2.9, 0.35, 0.9, BAKIR);
+  y.piramit(pahli(cx, cy, 41, 7, aci), 273, 322, 19, BAKIR, { us: 1.12, son: 0.13 });
+  y.piramit(pahli(cx, cy, 6, 1.5, aci), 322, 339, 9, '#4d6f64', { us: 1.7, son: 0.16 });
   y.prizma(pahli(cx, cy, 0.8, 0.2), 338, B.tcmb.h, { renk: '#4d6f64' }); y.prizma(pahli(cx, cy, 1.9, 0.5), 342, 343.4, { renk: '#4d6f64', alt: true });
 }
 
-function halkKule(y, p, H, tohum, cati) {
+// Yüzler fotoğraflardan: güneydoğu yüzü kuşaklı ve bir ucunda dikey şeritli (dikey), Halkbank'ın kuzeydoğusu kuşaklı, B kulesininki kesintisiz dikey.
+// Kuzeybatı yüzleri ve B kulesinin güneybatısı hiçbir karede net değil; dikey varsayıldı.
+function halkKule(y, p, H, tohum, cati, kdKusak, dikeyBasta) {
   p = ccw(p); y.prizma(p, ALT, H, { tur: 3, renk: '#2b3a57', tohum, taban: 0, isik: 0.4, cati }); damlik(y, olcekle(p, 0.86), H, tohum, 0, cati);
   p.forEach((a, i) => {
     const b = p[(i + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], ac = Math.atan2(u[1], u[0]) * 180 / Math.PI, m = (s, d) => [a[0] + u[0] * l * s + u[1] * d, a[1] + u[1] * l * s - u[0] * d];
     for (const s of [0, 1]) y.kutu(...m(s, 0), 3.4, 3.4, ALT, H + 5, BEJ, ac, 1);
-    y.kutu(...m(0.5, 0.2), l, 2.6, H - 1, H + 5, BEJ, ac);
-    if (i % 2) for (let s = 1; s < 10; s++) y.kutu(...m(s / 10, 0.3), 0.55, 1.1, ALT, H, '#8b8172', ac, 0.8);
+    const gd = u[1] > 0 && u[0] > 0, kusak = gd || (kdKusak && u[1] > 0 && u[0] < 0), s0 = gd && dikeyBasta ? 0.28 : 0, s1 = gd && !dikeyBasta ? 0.72 : 1; y.kutu(...m(0.5, 0.2), l, 2.6, kusak ? H - 7 : H - 1, H + 5, BEJ, ac);
+    if (gd) { const o = dikeyBasta ? 0.14 : 0.86; for (let k = -2; k <= 2; k++) y.kutu(...m(o + k * 0.045, 0.5), 0.9, 1.5, ALT, H - 6, BEJ, ac); y.kutu(...m(dikeyBasta ? 0.28 : 0.72, 0.4), 1.6, 1.8, ALT, H - 6, BEJ, ac); }
+    if (!kusak) for (let s = 1; s < 10; s++) y.kutu(...m(s / 10, 0.3), 0.55, 1.1, ALT, H, '#8b8172', ac, 0.8);
     else for (let h = 6, g = 0; h < H - 8; h += 37, g++) {         // kat grupları arasında geri çekik ara kat
-      const son = Math.min(H - 2, h + 32); y.kutu(...m(0.5, 1), l - 7, 2.2, h, h + 0.8, BEJ, ac); y.kutu(...m(0.5, 1), l - 7, 2.2, son, son + 0.8, BEJ, ac);
-      for (let s = 1; s < 6; s++) y.kutu(...m(s / 6, 1.1), 0.5, 1.9, h, son, '#6e6a66', ac);
-      for (let s = 0.08; s < 0.93; s += 0.03) y.kutu(...m(s, 0.5), 0.35, 1, son + 0.8, son + 5, BRONZ, ac);
+      const son = Math.min(H - 8, h + 32), o = (s0 + s1) / 2, L = l * (s1 - s0) - (gd ? 4 : 7); y.kutu(...m(o, 1), L, 2.2, h, h + 0.8, BEJ, ac); y.kutu(...m(o, 1), L, 2.2, son, son + 0.8, BEJ, ac);
+      for (let s = 1; s < 6; s++) y.kutu(...m(s0 + (s1 - s0) * s / 6, 1.1), 0.5, 1.9, h, son, '#6e6a66', ac);
+      if (son < H - 8) for (let s = s0 + 0.06; s < s1 - 0.05; s += 0.03) y.kutu(...m(s, 0.5), 0.35, 1, son + 0.8, son + 5, BRONZ, ac);
     }
   });
 }
@@ -84,7 +87,7 @@ export function kampus(veri) {
   const z1 = e(tasi(k[1132948418], B.ziraat1.yer)), z2 = e(tasi(k[1132948419], B.ziraat2.yer)), sirt = ([a, b], l) => l.map(([u, v]) => [a + u, b + v]);
   ziraatKule(y, z1, B.ziraat1.h - 11.6, 21, sirt(B.ziraat1.yer, [[15.5, -20.5], [-12.5, 21.5]]), C_('ziraat1')); ziraatKule(y, z2, B.ziraat2.h - 11.6, 22, sirt(B.ziraat2.yer, [[15, -20.5], [-13, 21.5]]), C_('ziraat2'));
   ziraatKaide(y, e(K.ziraat.p), K.ziraat.h, [B.ziraat1.yer[0] - 35, B.ziraat1.yer[1] + 52, 40, 28], [B.ziraat1.yer[0] - 6, B.ziraat1.yer[1] + 40]); e(dik(B.ziraat1.yer[0] - 20, B.ziraat1.yer[1] + 46, 66, 28, -45));
-  halkKule(y, e(t('halk1')), B.halk1.h - 5, 31, C_('halk1')); halkKule(y, e(t('halk2')), B.halk2.h - 5, 32, C_('halk2')); for (const i of ['halk1', 'halk2']) alcak(y, e(K[i].p), K[i].h, { renk: BEJ, tur: 3, tohum: 30 });
+  halkKule(y, e(t('halk1')), B.halk1.h - 5, 31, C_('halk1'), true, true); halkKule(y, e(t('halk2')), B.halk2.h - 5, 32, C_('halk2'), false, false); for (const i of ['halk1', 'halk2']) alcak(y, e(K[i].p), K[i].h, { renk: BEJ, tur: 3, tohum: 30 });
   vakifKule(y, e(tasi(k[922036225], B.vakif1.yer)), B.vakif1.h - 1.5, 41, C_('vakif1')); vakifKule(y, e(tasi(k[922036226], B.vakif2.yer)), B.vakif2.h - 1.5, 42, C_('vakif2')); for (const i of ['vakif1', 'vakif2']) vakifGiris(y, olcekle(e(ccw(K[i].p)), 1 / 1.12));
   for (const [i, r, n] of [['G', '#a4968d', 58], ['borsa', '#b7aca6', 56]]) ofis(y, e(K[i].p), u(i), { ust: C_(i), renk: r, tohum: n, kaide: K[i].h, govde: t(i) });
   { // Borsa'nın batı yüzü beyaz panel (CTBUH/Turner fotoğrafları)

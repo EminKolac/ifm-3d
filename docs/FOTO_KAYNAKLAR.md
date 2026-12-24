@@ -35,6 +35,12 @@ Koyu desenli yüz, tabloda M yazsa da modelde caminin yanındaki N bloğuna kond
 - Birinci kareden okunan çatı üstleri modelden yüksek: J 122 (model 105), I 101 (87), Borsa 130 (120), D 136 (116), Kuveyt Türk 85 m (75). Okuma çatı saçağını da içeriyor ve kamera eşiği geçmedi; bu yüzden modele işlenmedi.
 - Güncel OpenStreetMap kaydında harfli blok adı yok; kuleler, cami ve istasyon adlı.
 
+**Merkez Bankası kulesi ve Halkbank cepheleri (24 Ara 2026, `src/kampus.js`).**
+- Genişlik: uydu karesinde külah saçağı yüzden yüze yaklaşık 41 m, gövde çıkmaları yaklaşık 47 m; OpenStreetMap planı 45 m. Modelde gövde 44–46, saçak 41 m. Belirsizlik 3 m.
+- Kademe kotları (97, 213, 253, 273 m): yukarıdaki Finans Merkezi karesi ile [uzak siluet karesinin](https://commons.wikimedia.org/wiki/File:Istanbul_Financial_Center_and_the_skyline_of_the_Atasehir_district_on_the_Asian_side_of_Istanbul.jpg) ortalaması. İki kare 14 m'ye kadar ayrılıyor; belirsizlik 10 m.
+- Finans Merkezi karesi genişlikleri uydudan yaklaşık %15 fazla veriyor (48–55 m). Kamerası eşiği geçmediği için genişlik ondan alınmadı.
+- Halkbank: güneydoğu yüzleri ve A kulesinin kuzeydoğu yüzü kuşaklı, B kulesinin kuzeydoğu yüzü düz dikey (fotoğraftan). Kuzeybatı yüzleri ve B'nin güneybatısı hiçbir karede net değil; dikey varsayıldı.
+
 ## İşe yaramayanlar
 - [Panoramax](https://panoramax.xyz/): çevrede 93 kare var (CC BY-SA 4.0, çoğu Nis 2026). Hepsine bakıldı; kamera yola yan bakıyor, kampüs görünmüyor. Yalnız doğu çevresi için kullanılabilir.
 - OpenStreetMap: 211 öğe. Giriş, merdiven, cephe malzemesi ve renk etiketi yok. Dört istinat duvarı kayıtlı; kampüse yakın olanı kuzeydoğuda (x 29–46, y 212–365) ve 10 m yüksek ([way 1080250463](https://www.openstreetmap.org/way/1080250463)). Modelle karşılaştırılmadı.
