@@ -120,3 +120,4 @@ Arazi dokusu yenilendi; kuş bakışında leke kalmadı (B14). Bu sürüm yeni o
 - Kaybedilen iki oy tek hakemden: cami ve Ziraat.
 - Son beş oylama 40, 38, 38, 39, 40. Fark hakem oynaklığı içinde; sürümler arasında kesin iyileşme iddia edilmez.
 - B9 ve B20 açık kaldıkça tavan 96'dır.
+- Bu ölçümden sonra B20 iki açık lisanslı fotoğrafla daha sınandı: tam görünen 5 bloğun 5'i doğru yerde, fakat iki kamera da 10 px eşiğini geçmedi (28,9 ve 114,7 px). B20 kaldı, puan değişmedi.

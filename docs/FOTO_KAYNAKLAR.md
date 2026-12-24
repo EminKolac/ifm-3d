@@ -29,6 +29,12 @@ Merkez Bankası'nın kuzeydoğusundaki okul yapısı (OSM way 883278838, 2 kat):
 
 Koyu desenli yüz, tabloda M yazsa da modelde caminin yanındaki N bloğuna kondu. Blok eşlemesi konuma göre gözle yapıldı. Kamera hesabı denendi (`tools/foto_dogu.py`): düz, silindirik ve kaydırmalı üç modelde de kulelerin en büyük sapması 20 px'in altına inmedi, eşik 10 px'ti. İkinci fotoğraf (SP GeneralView, `tools/foto_guney.py`) da çözülemedi: en büyük sapma 25 px. Eşleme kamerayla doğrulanmış sayılmaz.
 
+**B20, üçüncü ve dördüncü fotoğraf (24 Ara 2026).** İkisi de Wikimedia Commons'tan, CC BY-SA 4.0; yalnız ölçüldü, depoda yok. Kural çözümden önce yazıldı: 1920 px genişlikte kule sapması < 10 px.
+- [Finans Merkezi](https://commons.wikimedia.org/wiki/File:Finans_Merkezi.jpg) (2024-10-12, kuzeydoğudan, `tools/foto_kuzey.py`): J, I ve Borsa doğru yere düştü (3/3), fakat en büyük kule sapması 28,9 px. **Kaldı.** En büyük iki sapma Halkbank kulelerinin sol köşelerinde.
+- [Finans Merk](https://commons.wikimedia.org/wiki/File:Finans_Merk.jpg) (2024-08-29, güneydoğudan, `tools/foto_guneydogu.py`): K ve N doğru yere düştü (2/2), fakat en büyük kule sapması 114,7 px (VakıfBank 1'in tepesi). **Kaldı.**
+- Birinci kareden okunan çatı üstleri modelden yüksek: J 122 (model 105), I 101 (87), Borsa 130 (120), D 136 (116), Kuveyt Türk 85 m (75). Okuma çatı saçağını da içeriyor ve kamera eşiği geçmedi; bu yüzden modele işlenmedi.
+- Güncel OpenStreetMap kaydında harfli blok adı yok; kuleler, cami ve istasyon adlı.
+
 ## İşe yaramayanlar
 - [Panoramax](https://panoramax.xyz/): çevrede 93 kare var (CC BY-SA 4.0, çoğu Nis 2026). Hepsine bakıldı; kamera yola yan bakıyor, kampüs görünmüyor. Yalnız doğu çevresi için kullanılabilir.
 - OpenStreetMap: 211 öğe. Giriş, merdiven, cephe malzemesi ve renk etiketi yok. Dört istinat duvarı kayıtlı; kampüse yakın olanı kuzeydoğuda (x 29–46, y 212–365) ve 10 m yüksek ([way 1080250463](https://www.openstreetmap.org/way/1080250463)). Modelle karşılaştırılmadı.
