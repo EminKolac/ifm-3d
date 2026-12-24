@@ -16,8 +16,11 @@ export function sirt(yollar) {
     const k = `${Math.round(x * 2)},${Math.round(y * 2)}`; if (!bellek.has(k)) bellek.set(k, bos(x, y)); return bellek.get(k) ? 3.2 * ks(4, 25, d) * (1 - ks(26, 31, d)) * ks(-62, -34, s) * (1 - ks(48, 74, s)) : 0; };
   return { h, kutu: [-140, -325, 0, -225] };
 }
+// kutular: [x0, y0, x1, y1]; yalnız bu alanlara giren yol parçaları tutulur (bütün şehri taramak açılışı 1,5 sn uzatıyordu)
+const ALAN = [[-150, -335, 10, -215], [-610, 278, -576, 332]], PAY = 15;
 export function yolUzak(yollar) {
-  const S = []; for (const r of yollar) for (let i = 4; i + 4 < r.length; i += 3) S.push([r[i] / 10, r[i + 1] / 10, r[i + 3] / 10, r[i + 4] / 10, r[1] / 20 + 1.2]);
+  const S = []; for (const r of yollar) for (let i = 4; i + 4 < r.length; i += 3) { const [a, b, c, d] = [r[i] / 10, r[i + 1] / 10, r[i + 3] / 10, r[i + 4] / 10];
+    if (ALAN.some(([x0, y0, x1, y1]) => Math.max(a, c) > x0 - PAY && Math.min(a, c) < x1 + PAY && Math.max(b, d) > y0 - PAY && Math.min(b, d) < y1 + PAY)) S.push([a, b, c, d, r[1] / 20 + 1.2]); }
   return (x, y) => S.every(([a, b, c, d, e]) => { const u = c - a, v = d - b, t = Math.max(0, Math.min(1, ((x - a) * u + (y - b) * v) / (u * u + v * v || 1))); return Math.hypot(x - a - u * t, y - b - v * t) > e; });
 }
 function serit(y, nokta, l, en, boy, renk, kot, bos, no) {
