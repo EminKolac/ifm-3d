@@ -1,0 +1,33 @@
+# Yer seviyesi fotoğraf kaynakları (24 Ara 2026)
+Fotoğraflar yalnız bakmak içindir, depoya konmaz. Commons kareleri lisansına göre atıfla kullanılabilir.
+
+## Kör karşılaştırmada kaybettiren eksikler ve bulunan kaynak
+SP = [SP Architects, Istanbul Financial Center](https://spdo.com.tr/project/istanbul-financial-center/) · OP = [Onur Peyzaj](https://www.onurpeyzaj.com/projeler/istanbul-finans-merkezi)
+
+| Eksik | Fotoğrafta görülen | Kaynak |
+|---|---|---|
+| Cami | Kabuk ince yatay derzli beyaz panel; ön yüzde altıgen geometrik kafes, dar üçgen pencereler. Altında iki katlı beyaz yapı, dikmeler, cam merdiven kulesi, teras bahçesi | SP FacadeDetail2, GeneralView2 |
+| Kaide yüzleri | E/F tarafı: üst sıra ince dikey kanatlar, zeminde yüksek açıklıklar ve geometrik kafes, taş çerçeveli büyük giriş | SP FacadeDetail, FacadeDetail4, GeneralView4 |
+| İkincil bina farkları | M: beyaz ızgara, koyu gri dikey blok, üstünde geometrik desen, geniş saçak. Diğerleri: pembe-gri taş, koyu cam, beyaz ızgara | SP FacadeDetail2, Landscape3, Cover |
+| Meydan döşemesi | Koyu gri, orta gri ve kırık beyaz dikdörtgen taşlardan dama düzeni; ahşap oturmalı bank, alçak çalı | SP Landscape3 |
+| Çökük avlu | Beyaz eğrisel parapet, cam korkuluk, altta revaklı çarşı, oval bitki adası | SP ShoppingMall, RetailOffices, Landscape2; OP p046 |
+| Batı eteği (Ziraat ve E önü) | Zikzak yüzlü beyaz istinat duvarı, rampalar, şerit bahçeler, üstte çim teras | SP Landscape, GeneralView4 |
+| Pavyonlar | İnce geniş saçak, ahşap dikmeler, cam ve gri panel | SP Landscape2, Landscape3 |
+| Kule kaideleri | Halkbank, VakıfBank ve TCMB'nin alt bölümleri | Commons: [Halk](https://commons.wikimedia.org/wiki/Category:Halk_Towers), [Vakıf](https://commons.wikimedia.org/wiki/Category:Vak%C4%B1f_Towers), [CBRT](https://commons.wikimedia.org/wiki/Category:CBRT_Tower), [Ziraat](https://commons.wikimedia.org/wiki/Category:Ziraat_Towers) |
+
+## Modele işlenenler (`src/ayrinti.js`, `src/cami.js`)
+İşlendi: cami cephesi, alt yapısı ve minaresi; E/F ve D kaide yüzleri ile bir taş giriş; E/F önündeki üçgen yüzeyli duvar; koyu desenli yüz ve camlı kademeler; bir alanda dama döşeme; avlularda cam korkuluk; ağaç saksıları; pavyon ahşabının rengi.
+Sonradan işlendi (`src/bahce.js`): E/F önündeki teras, rampa duvarları ve kaide çatısı bitkileri; plan çizgileri uydudan okundu, yükseklikler tahmin. Rampanın eğimi yapılmadı, yüzey düz.
+Son olarak işlendi: avlu altındaki çarşı ve taş ayaklar, iki kademeli pavyon saçağı, VakıfBank'ın gri-yeşil camı ve koyu kanatlı alt cephesi; derinlikler tahmin.
+İşlenmedi: kule kaidelerinin yakın ayrıntısı, VakıfBank önündeki çiçekli eğimli çim.
+
+Koyu desenli yüz, tabloda M yazsa da modelde caminin yanındaki N bloğuna kondu. Blok eşlemesi konuma göre gözle yapıldı; kamera hesabıyla sınanmadı.
+
+## İşe yaramayanlar
+- [Panoramax](https://panoramax.xyz/): çevrede 93 kare var (CC BY-SA 4.0, çoğu Nis 2026). Hepsine bakıldı; kamera yola yan bakıyor, kampüs görünmüyor. Yalnız doğu çevresi için kullanılabilir.
+- OpenStreetMap: 211 öğe. Giriş, merdiven, cephe malzemesi ve renk etiketi yok. Dört istinat duvarı kayıtlı; kampüse yakın olanı kuzeydoğuda (x 29–46, y 212–365) ve 10 m yüksek ([way 1080250463](https://www.openstreetmap.org/way/1080250463)). Modelle karşılaştırılmadı.
+- KartaView: sorgu hata verdi, sonuç bilinmiyor. Mapillary: anahtar istiyor, denenmedi.
+- Bazı kareler işlenmiş çizimdir (SP Render, GeneralRender); gerçek sayılmaz.
+
+## Google Earth ve Street View: kullanılmıyor
+[Google'ın görüntü kuralları](https://about.google/brand-resource-center/products-and-services/geo-guidelines/) Google Earth çıktısından 3B model yapmayı ve Street View görüntüsünden çizim ya da veri çıkarmayı yasaklıyor; ticari olmayan projeler de dahil.

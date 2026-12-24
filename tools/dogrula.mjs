@@ -1,0 +1,5 @@
+// Modeldeki yükseklikleri geometriden geri okur ve veri dosyasıyla karşılaştırır: node tools/dogrula.mjs
+import { readFileSync } from 'node:fs'; import { kampus } from '../src/kampus.js'; import { ccw, cift, icinde, otele } from '../src/geo.js';
+const oku = (f) => JSON.parse(readFileSync(new URL('../src/' + f, import.meta.url))), V = oku('binalar.json'), { yapi } = kampus(oku('veri.json')), p = yapi.p; let kotu = 0;
+for (const [id, b] of Object.entries(V.bina)) { const t = id === 'B' ? otele(ccw(cift(oku('veri.json').kampus[1238012473])), 2) : b.taban && otele(ccw(b.taban), 2), ic = (x, y) => t ? icinde(t, x, y) : Math.hypot(x - b.yer[0], y - b.yer[1]) < 36; let h = 0; for (let i = 0; i < p.length; i += 3) if (p[i + 1] > h && ic(p[i], -p[i + 2])) h = p[i + 1]; const f = h - b.h, ok = Math.abs(f) <= 1; kotu += !ok; console.log(ok ? 'GEÇTİ' : 'KALDI', id.padEnd(8), 'kaynak', b.h, 'model', h.toFixed(1), 'fark', f.toFixed(1)); }
+console.log('NaN', p.filter((x) => !isFinite(x)).length, 'üçgen', p.length / 9, 'kalan', kotu); process.exit(kotu ? 1 : 0);

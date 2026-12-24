@@ -1,0 +1,12 @@
+node_modules
+dist
+data/ham
+data/referans/*.jpg
+*.bak-*
+docs/karsilastirma.jpg
+.claude
+data/kaynak
+arsiv
+.DS_Store
+.env*
+*.bak
