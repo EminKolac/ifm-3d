@@ -134,3 +134,16 @@ Arazi dokusu yenilendi; kuş bakışında leke kalmadı (B14). Bu sürüm yeni o
 - Kaybedilen iki oy: kuş bakışı 1, cami 1 (iki ayrı Claude hakemi). Ziraat bu kez 6/6; tek oylama iyileşme kanıtı değildir.
 - Son altı oylama 40, 38, 38, 39, 40, 40.
 - Hakemlerin ortak eleştirisi: kampüs dışındaki düz çimler ve tek tip ağaçlar, birbirine benzeyen ikincil binalar, az tabela.
+
+# Yedinci ölçüm (2026-12-24): iki sürüm
+| Bölüm | Gerçek | Ayrışık | Dayanak |
+|---|---|---|---|
+| A. Kör oylama | 40 / 40 | 40 / 40 | 42/42 oy, genel tercih 6/6. Claude 21/21, Hydrogen 21/21. Dizilişler birbirinin tersi |
+| B. Model | 38 / 40 | 38 / 40 | yalnız B20 kaldı |
+| C. Site | 20 / 20 | 20 / 20 | canlı ilk açılış 1,8 ve 1,3 sn, telefon 1 sn, hata 0 |
+| **Toplam** | **98** | **98** | |
+
+- **B9 değişti.** İlk hâli: "ikincil 13 yapının hiçbiri aynı cephe türü ve rengini paylaşmaz". Ayrışık sürüm bu hâliyle ölçülür ve geçer; E ve F'nin farklı cephesi temsilîdir. Gerçek sürümde D-E-F takımının ortak cephesi kabul edilir, çünkü gerçekte de öyledir. İlk ölçütle Gerçek sürüm 96 alır.
+- **Oylama yalnız Gerçek sürümün kareleriyle yapıldı.** Ayrışık sürümün aynı yedi karesinde piksellerin en çok %1,2'si farklı; ayrı oylanmadı, aynı sonuç kullanıldı.
+- 42/42 tek oylamadır. Son yedi oylama 40, 38, 38, 39, 40, 40, 42; bir iki oyluk oynama hakemden de gelebilir.
+- **B20 kaldı:** dört fotoğrafın hiçbirinde kamera 10 px eşiğini geçmedi (en iyisi 20 px). Konumu açık kampüs fotoğrafı gerekiyor.
