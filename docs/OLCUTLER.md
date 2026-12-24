@@ -147,3 +147,23 @@ Görünüm başına: siluet 3, TCMB 3, Ziraat 2, cami 2, meydan 1, VakıfBank 1,
 
 ## Sekizinci turdan sonra (24 Ara 2026; oylanmadı)
 Fotoğrafa göre değişti: avluların altındaki çarşı, pavyon saçakları ve ahşap çıtaları, ağaç sırası yanındaki yol, eksenin sağındaki bloğun taş rengi, VakıfBank camı ve altındaki kanatlı cephe. 16/16 test, 21/21 boy, ~61 fps, 0 konsol hatası. Bu sürüm kör karşılaştırmaya girmedi; yukarıdaki oylar önceki sürüme aittir.
+
+## Dokuzuncu tur: yayındaki sürüm, altı hakem (24 Ara 2026; hakemlerden önce yazıldı)
+Üç hakemle ölçüm fazla oynadığı için hakem sayısı ikiye katlandı: üçü önceki düzenle aynı (Opus, Sonnet, Opus), üçü başka model ailesinden (Hydrogen). A/B sırası iki ayrı dizilişle verilir. Kameralar ve brif aynı, tek oylama yapılır.
+
+| Ölçüt | Hedef (oranlar öncekiyle aynı) |
+|---|---|
+| Oy | en az 28/42 |
+| Genel tercih | 6/6 |
+| Zayıf görünüm | hiçbir görünüm 0/6 değil |
+
+**Sonuç: GEÇTİ.** Oy 37/42, genel tercih 6/6, en zayıf görünüm kuş bakışı 4/6.
+
+| Görünüm | Siluet | Meydan | TCMB | Ziraat | VakıfBank | Cami | Kuş bakışı |
+|---|---|---|---|---|---|---|---|
+| Oy (6 üzerinden) | 6 | 6 | 6 | 5 | 5 | 5 | 4 |
+
+- Hakem ailesine göre: Claude 16/21, Hydrogen 21/21.
+- Düzen kusuru: birinci dizilişte rastgele sıra bu modeli yedi karenin yedisinde alta koydu; iki hakem bunu yazdı. O diziliş 17/21, karışık diziliş 20/21 verdi.
+- Hakemler yapay zekâ modelidir, yalnız sabit kareleri gördü; insan oyu ve gezinme deneyimi ölçülmedi.
+- Hakemlerin yazdığı zayıflıklar: geniş boş döşeme, sade girişler ve tabela eksikliği, birbirine benzeyen ikincil binalar, kuş bakışındaki gri blok, lekeli çim.
