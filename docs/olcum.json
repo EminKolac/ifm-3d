@@ -1,72 +1,72 @@
 {
- "hazir_ms": 1009,
+ "hazir_ms": 1356,
  "isaret": [
   [
    "kuruldu",
-   730
+   727
   ],
   [
    "hazir",
-   1009
+   1356
   ]
  ],
- "toplam_KB": 801,
+ "toplam_KB": 802,
  "ekran_karti": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Unspecified Version)",
  "siluet": {
-  "fps": 61,
-  "p95": 18.7,
+  "fps": 60.9,
+  "p95": 19,
   "ms": 16.7,
   "pr": 1,
-  "ucgen": 1711940
+  "ucgen": 1759586
  },
  "gece": {
   "fps": 60.7,
   "p95": 18.9,
   "ms": 16.7,
   "pr": 1,
-  "ucgen": 1711944
+  "ucgen": 1759590
  },
  "meydan": {
-  "fps": 61,
-  "p95": 18.7,
-  "ms": 16.7,
-  "pr": 1,
-  "ucgen": 1711860
- },
- "tcmb": {
   "fps": 61.1,
-  "p95": 19.4,
-  "ms": 16.7,
-  "pr": 1,
-  "ucgen": 1711932
- },
- "ziraat": {
-  "fps": 60.6,
   "p95": 18.8,
   "ms": 16.7,
   "pr": 1,
-  "ucgen": 1711852
+  "ucgen": 1757576
  },
- "vakif": {
+ "tcmb": {
   "fps": 60.7,
-  "p95": 18.4,
-  "ms": 16.7,
-  "pr": 1,
-  "ucgen": 1711886
- },
- "cami": {
-  "fps": 61.2,
   "p95": 19,
   "ms": 16.7,
   "pr": 1,
-  "ucgen": 1711930
+  "ucgen": 1759578
+ },
+ "ziraat": {
+  "fps": 60.7,
+  "p95": 18.9,
+  "ms": 16.7,
+  "pr": 1,
+  "ucgen": 1759498
+ },
+ "vakif": {
+  "fps": 60.7,
+  "p95": 19.4,
+  "ms": 16.7,
+  "pr": 1,
+  "ucgen": 1759532
+ },
+ "cami": {
+  "fps": 60.7,
+  "p95": 18.9,
+  "ms": 16.7,
+  "pr": 1,
+  "ucgen": 1759576
  },
  "kus": {
   "fps": 60.7,
-  "p95": 18.4,
+  "p95": 19.2,
   "ms": 16.7,
   "pr": 1,
-  "ucgen": 1711942
+  "ucgen": 1759588
  },
  "yuruyus": {
   "metre": 9,
@@ -75,7 +75,7 @@
  "hata": [],
  "telefon": {
   "fps": 61.2,
-  "p95": 18.4,
+  "p95": 18.5,
   "tasma": false,
   "hata": []
  }
