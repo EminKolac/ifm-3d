@@ -81,11 +81,11 @@ export function sehirYapilari(veri, kot) {
   const y = new Yapi(); let i = 0;
   for (const b of veri.sehir) {
     i++; const h = b[0] / 10, p = ccw(cift(b.slice(2))); if (p.length < 3) continue; const m = orta(p); let t = 1e9, u = -1e9; for (const q of p) { const k = kot(...q); t = Math.min(t, k); u = Math.max(u, k); }
-    const r = DUVAR[(i * 7) % DUVAR.length], A = Math.abs(p.reduce((a, q, j) => { const w = p[(j + 1) % p.length]; return a + q[0] * w[1] - w[0] * q[1]; }, 0)) / 2, ofis = A > 1500 || (h > 40 && i % 3 === 0);
+    const r = DUVAR[(i * 7) % DUVAR.length], A = Math.abs(p.reduce((a, q, j) => { const w = p[(j + 1) % p.length]; return a + q[0] * w[1] - w[0] * q[1]; }, 0)) / 2, okul = icinde(p, -30, 320), ofis = !okul && (A > 1500 || (h > 40 && i % 3 === 0));
     const ust = u + h, kiremit = h < 20 && A < 420;
-    y.duvar(p, t - 2, p, ust, { tur: h < 5 ? 0 : ofis ? 8 : 7, renk: ofis ? '#a9adb0' : r, tohum: i % 97, taban: u });
+    y.duvar(p, t - 2, p, ust, { tur: h < 5 ? 0 : ofis ? 8 : 7, renk: okul ? '#c9c3b5' : ofis ? '#a9adb0' : r, tohum: i % 97, taban: u });
     if (kiremit && p.length === 4) { const c = otele(p, 0.5); y.duvar(c, ust, c.map((q) => [m[0] + (q[0] - m[0]) * 0.12, m[1] + (q[1] - m[1]) * 0.12]), ust + Math.min(3, Math.sqrt(A) * 0.16), { renk: ['#a4553d', '#96513c', '#b0644a'][i % 3] }); }
-    else { y.kapak(p, ust, h < 20 && A < 700 ? ['#a4553d', '#96513c', '#b0644a'][i % 3] : ['#8f8a82', '#a29a8c', '#7d7c7a'][i % 3]); if (h > 24) y.kutu(m[0], m[1], 6, 5, ust, ust + 3.2, '#8d8880', (i * 31) % 90); if (A > 1500) genisCati(y, p, ust, i); }
+    else { y.kapak(p, ust, h < 20 && A < 700 ? ['#a4553d', '#96513c', '#b0644a'][i % 3] : okul ? '#77736a' : ['#8f8a82', '#a29a8c', '#7d7c7a'][i % 3]); if (h > 24) y.kutu(m[0], m[1], 6, 5, ust, ust + 3.2, '#8d8880', (i * 31) % 90); if (A > 1500) (okul ? kademeliCati : genisCati)(y, p, ust, i); }
   }
   return y.bitir();
 }
@@ -96,6 +96,17 @@ function genisCati(y, p, h, i) {
   const m = orta(p), c = Math.cos(ac), s = Math.sin(ac), d = ac * 180 / Math.PI, ic = (u, v, w, q) => [[-w, -q], [w, -q], [w, q], [-w, q]].every(([e, f]) => icinde(p, m[0] + (u + e) * c - (v + f) * s, m[1] + (u + e) * s + (v + f) * c));
   for (let u = -90; u <= 90; u += 12) for (let v = -90; v <= 90; v += 9) { if (!ic(u, v, 6, 3.5)) continue; const q = [m[0] + u * c - v * s, m[1] + u * s + v * c], t = (++k * 7 + i) % 11;
     if (Math.abs(Math.round(v / 9)) % 3 === 1) { y.kutu(...q, 9.5, 2.2, h, h + 0.7, '#c3cdce', d); y.kutu(...q, 9, 1.7, h + 0.7, h + 0.78, '#7f979d', d); } else if (t < 4) { y.kutu(...q, 3.4, 2.4, h, h + 1.7, '#a7a8a5', d); y.kutu(...q, 2.4, 1.5, h + 1.7, h + 1.85, '#63676a', d); } else if (t < 6) y.kutu(...q, 7, 0.8, h + 0.3, h + 0.9, '#b9bab6', d); }
+}
+// TCMB'nin kuzeydoğusundaki okul yapısı: bölmeler, avlular ve duvar çizgileri 9 Haz 2025 uydu karesinden; kot farkları ölçülmedi.
+// Kare ile OSM çizimi arasındaki kayma [6, 4] m eklenerek giderildi.
+function kademeliCati(y, p, h) {
+  const K = (q) => ccw(q.map(([a, b]) => [a + 6, b + 4])), cizgi = (a, b, w, t, r) => { const [c, d] = [[a[0] + 6, a[1] + 4], [b[0] + 6, b[1] + 4]]; y.kutu((c[0] + d[0]) / 2, (c[1] + d[1]) / 2, Math.hypot(d[0] - c[0], d[1] - c[1]), w, h, h + t, r, Math.atan2(d[1] - c[1], d[0] - c[0]) * 180 / Math.PI); };
+  y.korkuluk(p, h, h + 0.9, 0.6, '#a8a498');
+  for (const q of [[[-33, 349], [-8, 342], [-20, 319], [-48, 328]], [[-57, 314], [-32, 306], [-37, 296], [-62, 303]]]) { y.kapak(K(q), h + 0.2, '#5f5d55'); y.korkuluk(K(q), h, h + 0.7, 0.4, '#8f8b80'); }
+  for (const q of [[[-31, 354], [2, 343], [-12, 316], [-20, 319], [-8, 342], [-33, 349]], [[-54, 319], [-28, 312], [-32, 306], [-57, 314]]]) { y.kapak(K(q), h + 0.25, '#aaa599'); y.korkuluk(K(q), h, h + 1.1, 0.4, '#b9b4a8'); }
+  for (const [a, b, w] of [[[-29, 362], [-66, 296], 2.4], [[-50, 350], [-78, 296], 1.4], [[17, 345], [-22, 262], 2.2]]) cizgi(a, b, w, 1.2, '#b1ac9f');
+  for (const [a, b] of [[[-30, 306], [-20, 303]], [[-33, 300], [-23, 297]], [[-36, 295], [-26, 292]]]) cizgi(a, b, 2.6, 0.5, '#3f4244');
+  for (let i = 0; i < 6; i++) cizgi([-7 - i * 1.6, 335 - i * 2.7], [-1 - i * 1.6, 336 - i * 2.7], 0.5, 1, '#8d897e');
 }
 // Yaya geçitleri: kampüse yakın, en az üç kolun birleştiği kavşaklarda her kolun ağzında
 function gecitler(hat) {

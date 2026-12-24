@@ -24,6 +24,7 @@ M Blok koyu cam, C Blok uzun balkonlu ve ortası kapılı yapıldı (SP GeneralV
 Halkbank yan binasının güneydoğu kanadı eklendi: uydu karesinde VakıfBank'ın çatısı örttüğü için kaçmıştı; [OSM way 1312252006](https://www.openstreetmap.org/way/1312252006) (© OpenStreetMap katkıcıları, ODbL) planından alınıp kule konumuna hizalandı, iki fotoğrafta da görünüyor. Bayrak ve önündeki dalgalı beyaz kemerler [Commons karesi](https://commons.wikimedia.org/wiki/File:Istanbul_Finance_Center_skyscraper_area.jpg) ile SP GeneralView'dan; kemerler önce çalı sırası sanılmıştı. Bayrağın boyu ve kemer yüksekliği tahmin.
 Kuzey ve doğudaki kavşak adaları ile ağaç kuşakları (`src/kuzey.js`): sınırlar uydu karesinden elle okundu, tek tek ağaçların yeri ve boyu temsilî.
 C bloğunun önündeki taş teras (`tools/hazirla.py`): sınırı 9 Haz 2025 uydu karesinden okundu; güverte sınırı çevre yolunun dışında kesildi.
+Merkez Bankası'nın kuzeydoğusundaki okul yapısı (OSM way 883278838, 2 kat): çatı bölmeleri ve avluları 9 Haz 2025 uydu karesinden; kot farkları ve cephe temsilî.
 İşlenmedi: kule kaidelerinin yakın ayrıntısı.
 
 Koyu desenli yüz, tabloda M yazsa da modelde caminin yanındaki N bloğuna kondu. Blok eşlemesi konuma göre gözle yapıldı. Kamera hesabı denendi (`tools/foto_dogu.py`): düz, silindirik ve kaydırmalı üç modelde de kulelerin en büyük sapması 20 px'in altına inmedi, eşik 10 px'ti. İkinci fotoğraf (SP GeneralView, `tools/foto_guney.py`) da çözülemedi: en büyük sapma 25 px. Eşleme kamerayla doğrulanmış sayılmaz.
