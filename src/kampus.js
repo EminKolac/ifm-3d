@@ -33,9 +33,9 @@ function tcmb(y) {
   const yuzler = (p, en, is) => p.forEach((q, i) => { const r = p[(i + 1) % p.length], l = Math.hypot(r[0] - q[0], r[1] - q[1]); if (l > en) { const u = [(r[0] - q[0]) / l, (r[1] - q[1]) / l]; is((t, d) => [q[0] + u[0] * (l / 2 + t) + u[1] * d, q[1] + u[1] * (l / 2 + t) - u[0] * d], Math.atan2(u[1], u[0]) * 180 / Math.PI, l); } });
   for (const q of kd) yuzler(pahli(m[0] + (q[0] - m[0]) * 0.76, m[1] + (q[1] - m[1]) * 0.76, 27, 3, aci), 15, (n, ac) => { for (const t of [-5.4, 0, 5.4]) { y.kutu(...n(t, 0.7), 3.9, 1.6, 0, 13.5, '#23282b', ac); } for (const t of [-8.1, -2.7, 2.7, 8.1]) y.kutu(...n(t, 1.5), 1.5, 1.6, 0, 14.5, TAS, ac, 1.4); y.kutu(...n(0, 1.5), 17.8, 1.7, 13.5, 15, TAS, ac, 1.2); });
   yuzler(otele(kd, -7), 30, (n, ac) => { y.kutu(...n(0, 5), 25, 11, 7, 7.7, '#3f544f', ac, 2.4); y.kutu(...n(0, 5), 25.6, 11.6, 7.7, 8.1, BAKIR, ac); for (const t of [-11, -5.5, 5.5, 11]) y.kutu(...n(t, 9.4), 0.6, 0.6, 0, 7, '#4a5450', ac); for (let t = -10.5; t <= 10.5; t += 3) y.kutu(...n(t, 1.2), 2.5, 0.6, 0.1, 6, '#32433f', ac, 1.5); for (const t of [-13.5, 13.5]) { y.prizma(pahli(...n(t, -3), 7, 1.4, aci), 26, 29, { tur: 1, renk: BAKIR, tohum: 9 }); y.piramit(pahli(...n(t, -3), 6.6, 1.3, aci), 29, 47, 9, BAKIR, { us: 0.95, son: 0.05 }); } });
-  // gövde: genişlik uydudan (külah saçağı 41 m) ve OSM planından (45 m), kademe kotları iki fotoğrafın ortalaması (docs/FOTO_KAYNAKLAR.md); belirsizlik genişlikte 3 m, kotta 10 m
+  // gövde: genişlik uydudan (külah saçağı 47 m, gövde çıkmaları 53 m), kademe kotları iki fotoğrafın ortalaması (docs/FOTO_KAYNAKLAR.md); belirsizlik genişlikte 3 m, kotta 10 m
   const [cx, cy] = m;
-  for (const [w, a, b, t] of [[45.5, 24, 97, 11], [44.7, 97, 213, 12]]) {
+  for (const [w, a, b, t] of [[52.5, 24, 97, 11], [51.5, 97, 213, 12]]) {
     const p = pahli(cx, cy, w, 6.5, aci); y.prizma(p, a, b, { tur: 1, renk: '#6d7f78', tohum: t, taban: 24, isik: 0.5 });
     p.forEach((q, i) => {                                 // yüz başına dilim öbekleri; aradaki cam yarık kesintisiz iner
       const r = p[(i + 1) % 8], l = Math.hypot(r[0] - q[0], r[1] - q[1]), u = [(r[0] - q[0]) / l, (r[1] - q[1]) / l], ac = Math.atan2(u[1], u[0]) * 180 / Math.PI;
@@ -45,14 +45,14 @@ function tcmb(y) {
     });
     y.bant(p, b - 1.2, 1.8, 1.1, TAS);
   }
-  const ust = pahli(cx, cy, 44.3, 7, aci); y.prizma(ust, 213, 253, { tur: 1, renk: '#4c6a63', tohum: 13 });
+  const ust = pahli(cx, cy, 51, 7, aci); y.prizma(ust, 213, 253, { tur: 1, renk: '#4c6a63', tohum: 13 });
   for (let h = 215; h < 253; h += 2.1) ust.forEach((q, i) => {   // köşelerde koyu yatay saçaklar, ortası cam
     const r = ust[(i + 1) % 8], l = Math.hypot(r[0] - q[0], r[1] - q[1]), u = [(r[0] - q[0]) / l, (r[1] - q[1]) / l], ac = Math.atan2(u[1], u[0]) * 180 / Math.PI;
     for (const [s, w] of l > 15 ? [[0.16, 0.32], [0.84, 0.32]] : [[0.5, 1]]) y.kutu(q[0] + u[0] * l * s + u[1] * 0.5, q[1] + u[1] * l * s - u[0] * 0.5, l * w, 1.5, h, h + 0.55, h % 4.2 < 2.1 ? '#4a4a42' : '#3f544f', ac);
   });
   y.bant(ust, 253, 1.2, 1.6, '#3f544f');
-  const cam = pahli(cx, cy, 39, 6, aci); y.prizma(cam, 254, 273, { tur: 1, renk: BAKIR, tohum: 14, isik: 1 }); y.dilim(cam, 254, 274.5, 2.9, 0.35, 0.9, BAKIR);
-  y.piramit(pahli(cx, cy, 41, 7, aci), 273, 322, 19, BAKIR, { us: 1.12, son: 0.13 });
+  const cam = pahli(cx, cy, 44.5, 6.5, aci); y.prizma(cam, 254, 273, { tur: 1, renk: BAKIR, tohum: 14, isik: 1 }); y.dilim(cam, 254, 274.5, 2.9, 0.35, 0.9, BAKIR);
+  y.piramit(pahli(cx, cy, 46.6, 7, aci), 273, 322, 19, BAKIR, { us: 1.12, son: 0.13 });
   y.piramit(pahli(cx, cy, 6, 1.5, aci), 322, 339, 9, '#4d6f64', { us: 1.7, son: 0.16 });
   y.prizma(pahli(cx, cy, 0.8, 0.2), 338, B.tcmb.h, { renk: '#4d6f64' }); y.prizma(pahli(cx, cy, 1.9, 0.5), 342, 343.4, { renk: '#4d6f64', alt: true });
 }
@@ -90,7 +90,7 @@ function halkKaide(y, p, H, cati) {
   });
   damlik(y, olcekle(p, 0.62), H, 34, 0, cati);
 }
-export function kampus(veri) {
+export function kampus(veri, ayrisik = false) {
   const y = new Yapi(), k = Object.fromEntries(Object.entries(veri.kampus).map(([i, d]) => [i, ccw(cift(d))])), K = V.kaide, M = V.meydan, engel = [];
   const g = ccw(cift(veri.guverte)), kg = otele(g, 0.8); y.duvar(g, -10, g, 0, { renk: '#b8b0a2', isik: 0.7, taban: -10 }); y.dilim(g, -10, -1.2, 5.8, 0.5, 0.35, '#c6beb0'); y.dilim(g, -10, -1.2, 2.9, 0.07, 0.12, '#8f887c'); for (const h of [-6.6, -3.9]) y.bant(g, h, 0.07, 0.06, '#8f887c'); { // yola bakan güverte yüzünde dükkân açıklıkları (güneybatı cephesi fotoğraflarda görünüyor)
     const o = otele(g, 0.25); g.forEach((a, i) => { const b = g[(i + 1) % g.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [(b[1] - a[1]) / l, (a[0] - b[0]) / l], x = (a[0] + b[0]) / 2; if (l < 9 || n[0] * -0.7 + n[1] * -0.7 < 0.8 || x < -300 || x > -40) return; const p = [o[i], o[(i + 1) % g.length]], q = [p[0], p[1], [p[1][0] - n[0] * 0.2, p[1][1] - n[1] * 0.2], [p[0][0] - n[0] * 0.2, p[0][1] - n[1] * 0.2]]; y.duvar(q, -6.2, q, -1.6, { tur: 10, renk: '#cfc8bb', tohum: 93, taban: -6.2, isik: 0.6 }); y.dilim(q, -6.5, -1.2, 5.4, 1, 0.6, '#d8d1c4', { kenar: (j) => j === 0 }); }); }
@@ -109,7 +109,7 @@ export function kampus(veri) {
     const q = otele(t('borsa'), 0.7), bati = (i) => { const a = q[i], b = q[(i + 1) % q.length]; return b[1] - a[1] < -0.9 * Math.hypot(b[0] - a[0], b[1] - a[1]); }, z = K.borsa.h + 4.6, T = B.borsa.h - 9.1;
     q.forEach((a, i) => { if (!bati(i)) return; const b = q[(i + 1) % q.length], c = [(a[0] + b[0]) / 2 + 3, (a[1] + b[1]) / 2], l = Math.abs(a[1] - b[1]); y.prizma(dik(...c, 6, l, 0), z, T, { tur: 5, renk: '#e8e6e0', tohum: 57, taban: z }); }); y.dilim(q, z, T, 5.8, 0.8, 1, '#eeece6', { kenar: bati }); }
   ofis(y, e(otele(t('I'), 2)), u('I'), { ust: C_('I'), renk: '#998e88', tohum: 54, govde: t('I') }); ofis(y, e(otele(t('J'), 2)), u('J'), { ust: C_('J'), renk: '#8b7a72', tohum: 50, yarik: true, govde: t('J') }); ofis(y, e(otele(t('kuveyt'), 4)), u('kuveyt'), { ust: C_('kuveyt'), renk: '#a08e86', kaideRenk: '#85776f', tohum: 52, kaide: 17, govde: t('kuveyt') });
-  for (const i of ['EF', 'D', 'EFkopru']) { const p = ccw(e(K[i].p)); kanatliKaide(y, p, K[i].h, { giris: i === 'EF' && { kenar: (k) => k.l > 120, t: 0.6 } }); damlik(y, olcekle(p, 0.93), K[i].h + 0.8, 60, 14, '#c2b299'); } for (const [i, n] of [['D', 61], ['E', 62], ['F', 63]]) camKule(y, t(i), 30, u(i), n, C_(i));
+  for (const i of ['EF', 'D', 'EFkopru']) { const p = ccw(e(K[i].p)); kanatliKaide(y, p, K[i].h, { giris: i === 'EF' && { kenar: (k) => k.l > 120, t: 0.6 } }); damlik(y, olcekle(p, 0.93), K[i].h + 0.8, 60, 14, '#c2b299'); } for (const [i, n] of [['D', 61], ['E', 62], ['F', 63]]) camKule(y, t(i), 30, u(i), n, C_(i), ayrisik ? { E: 'tas', F: 'bronz' }[i] : undefined);
   ofis(y, e(t('K')), u('K'), { ust: C_('K'), renk: BEYAZ, tohum: 84, cati: BEYAZ, govde: otele(t('K'), -1.2) }); alcak(y, e(K.K.p), K.K.h, { renk: BEYAZ, tohum: 86 });
   ofis(y, e(t('L')), u('L'), { ust: C_('L'), renk: '#d9d2c6', tohum: 74, serit: true, kaide: 16 }); koyuCam(y, e(t('M')), B.M.h - 4.2, 80, C_('M')); beyaz(y, e(t('N')), B.N.h - 11.6, 78, 8, C_('N')); { const p = t('N'), i = p.findIndex((_, j) => { const [a, b] = kenar(p, j).at(kenar(p, j).l / 2); return a < 200 && b > -210 && b < -200; }); motifliYuz(y, kenar(p, i), 12.5, 4.6, B.N.h - 6); }
   ofis(y, e(k[1238012473]), u('B'), { ust: C_('B'), renk: '#6f6a66', kaideRenk: '#d8d3c8', tohum: 72, tur: 8, cati: '#d9d6cf' }); balkon(y, e(t('C')), B.C.h - 4, 76, C_('C')); cami(y, k[1303755060], V.cami); e(dik(...V.cami.orta, 24, 24, V.cami.aci));

@@ -63,7 +63,9 @@ export function koyuCam(y, p, H, tohum, ust) {
   y.kapak(otele(p, 0.5), H + 1.22, ust); y.korkuluk(otele(p, 0.5), H + 1.2, H + 2, 0.4, MOR); damlik(y, olcekle(p, 0.8), H + 1.23, tohum, 7, ust, otele(p, 1));
 }
 // Kaide üstünde cam gövde, kat çizgileri ve beyaz saçak (D, E, F blokları)
-export function camKule(y, t, z0, H, tohum, ust) {
-  const p = ccw(t), b = z0 + 3.6, T = H - 6; y.prizma(olcekle(p, 0.93), z0, b, { tur: 10, renk: KOYU, tohum: tohum + 3 }); y.bant(p, b - 0.5, 0.9, 1.3, '#dcd9d2'); y.prizma(p, b, T, { tur: 11, renk: '#6d7776', tohum, taban: b });
+// tarz: yalnız 'ayrışık' sürümde kullanılan temsilî cepheler; gerçekte üç blok tek takımdır
+export function camKule(y, t, z0, H, tohum, ust, tarz) {
+  const p = ccw(t), b = z0 + 3.6, T = H - 6; y.prizma(olcekle(p, 0.93), z0, b, { tur: 10, renk: KOYU, tohum: tohum + 3 }); y.bant(p, b - 0.5, 0.9, 1.3, '#dcd9d2'); y.prizma(p, b, T, { tur: tarz === 'tas' ? 5 : 11, renk: tarz === 'tas' ? '#c4b59d' : tarz === 'bronz' ? '#5a4a3c' : '#6d7776', tohum, taban: b });
+  if (tarz) { if (tarz === 'tas') y.dilim(p, b, T, 5.8, 1.1, 1.1, '#cdbfa8'); else for (let h = b + 4.1; h < T; h += 4.1) y.bant(p, h, 0.9, 0.9, '#a58a6b'); yuzerCati(y, p, T, tarz === 'tas' ? '#cdbfa8' : '#8a7157', ust); return; }
   for (let h = b + 2.05, n = 0; h < T; h += 2.05, n++) y.bant(p, h, n % 2 ? 0.28 : 0.12, n % 2 ? 0.4 : 0.22, n % 2 ? '#a6aba8' : '#7d8583'); y.dilim(p, b, T, 6, 0.16, 0.3, '#5a6362'); yuzerCati(y, p, T, '#dfdcd6', ust);
 }

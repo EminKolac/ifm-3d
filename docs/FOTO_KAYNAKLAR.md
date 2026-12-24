@@ -36,9 +36,10 @@ Koyu desenli yüz, tabloda M yazsa da modelde caminin yanındaki N bloğuna kond
 - Güncel OpenStreetMap kaydında harfli blok adı yok; kuleler, cami ve istasyon adlı.
 
 **Merkez Bankası kulesi ve Halkbank cepheleri (24 Ara 2026, `src/kampus.js`).**
-- Genişlik: uydu karesinde külah saçağı yüzden yüze yaklaşık 41 m, gövde çıkmaları yaklaşık 47 m; OpenStreetMap planı 45 m. Modelde gövde 44–46, saçak 41 m. Belirsizlik 3 m.
+- Genişlik: uydu karesinde külah saçağı yüzden yüze yaklaşık 47 m, gövde çıkmaları yaklaşık 53 m. Modelde gövde 51–52,5, saçak 46,6 m. OpenStreetMap planı 45 m, yani daha dar. Belirsizlik 3 m.
+- **Düzeltme:** aynı gün önce 41 ve 47 m yazılmıştı. Kesilen uydu kareleri dikeyde 1,32 kat basıktı (derece izdüşümü); doğru izdüşümle yeniden ölçüldü. Aynı hata okul çatısındaki bölmeleri ve `src/kuzey.js` ağaç adalarını da kaydırmıştı, ikisi de düzeltildi. Bina çatıları doğru karenin üstüne çizilip sınandı, onlarda kayma yok.
 - Kademe kotları (97, 213, 253, 273 m): yukarıdaki Finans Merkezi karesi ile [uzak siluet karesinin](https://commons.wikimedia.org/wiki/File:Istanbul_Financial_Center_and_the_skyline_of_the_Atasehir_district_on_the_Asian_side_of_Istanbul.jpg) ortalaması. İki kare 14 m'ye kadar ayrılıyor; belirsizlik 10 m.
-- Finans Merkezi karesi genişlikleri uydudan yaklaşık %15 fazla veriyor (48–55 m). Kamerası eşiği geçmediği için genişlik ondan alınmadı.
+- Finans Merkezi karesi 48 ve 54–55 m veriyor, uyduyla uyumlu. Kamerası eşiği geçmediği için genişlik ondan alınmadı.
 - Halkbank: güneydoğu yüzleri ve A kulesinin kuzeydoğu yüzü kuşaklı, B kulesinin kuzeydoğu yüzü düz dikey (fotoğraftan). Kuzeybatı yüzleri ve B'nin güneybatısı hiçbir karede net değil; dikey varsayıldı.
 - Halkbank kaidesi: Finans Merkezi karesi ile [bir başka Commons karesinden](https://commons.wikimedia.org/wiki/File:Istanbul_Finance_Center_skyscraper_area.jpg): bej çerçeve, boydan dikey cam, altta geri çekik kat ve kalın kolonlar. Ölçüler gözle.
 

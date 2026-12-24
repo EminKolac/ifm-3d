@@ -24,11 +24,11 @@ const r = new THREE.WebGLRenderer({ canvas: tuval, antialias: false, powerPrefer
 const sahne = new THREE.Scene(), kam = new THREE.PerspectiveCamera(45, 1, 2, 12000), kon = new OrbitControls(kam, tuval); Object.assign(kon, { enableDamping: true, dampingFactor: 0.08, zoomToCursor: true, minDistance: 8, maxDistance: 1900, maxPolarAngle: 1.62 });
 
 tuval.tabIndex = 0; kon.listenToKeyEvents(tuval); // ok tuşlarıyla kaydırma
-const { kot, g: zg } = zeminKur(veri.dem, sirt(veri.yollar)), mal = cepheMalzemesi(), K = kampus(veri), ag = (g, m = mal) => { const a = new THREE.Mesh(g, m); a.castShadow = a.receiveShadow = true; sahne.add(a); return a; };
+const { kot, g: zg } = zeminKur(veri.dem, sirt(veri.yollar)), mal = cepheMalzemesi(), ayrisik = new URLSearchParams(location.search).get('surum') === 'ayrisik', K = kampus(veri, ayrisik), ag = (g, m = mal) => { const a = new THREE.Mesh(g, m); a.castShadow = a.receiveShadow = true; sahne.add(a); return a; };
 cicekler(K.yapi, veri, kot); const kampusMesh = ag(K.yapi.bitir()); ag(sehirYapilari(veri, kot)); sahne.add(zemin(veri, zg, dar ? 2048 : 4096), guverteYuzey(veri, K.guverte, false, K.cukur), ...K.cukur.map((d) => guverteYuzey(veri, d, false, [], DIP, '#b0967a')), cimYuzey(K.bahce), guverteYuzey(veri, K.avlu, false, [], 0.64, '#8e8a7e'), guverteYuzey(veri, [[-541, 299], [-519, 299], [-519, 320], [-541, 320]], false, [], 0.09, '#b0a798', true), agaclar(K.cali, true), ...veri.asfalt.map((d) => guverteYuzey(veri, cift(d), true)));
 const Y = yollar(veri, kot); sahne.add(Y.y, Y.gecit); ag(Y.kopru);
-const yer = []; for (let i = 0; i < veri.agac.length; i += 3) { const [x, y, h] = [veri.agac[i], veri.agac[i + 1], veri.agac[i + 2] / 10]; yer.push([x, kot(x, y) - 0.1, -y, Math.max(3.4, h * 1.15)]); } for (let i = 0; i < veri.magac.length; i += 4) yer.push([veri.magac[i], 0.2, -veri.magac[i + 1], veri.magac[i + 2] * (0.94 + ((i * 7) % 20) / 160), veri.magac[i + 3] < 0.7 ? 0.86 : veri.magac[i + 3]]); yer.push(...K.avluAgac); for (let i = 0; i < yamac.length; i += 2) { const [x, y] = [yamac[i], yamac[i + 1]]; yer.push([x, kot(x, y) - 0.5 - (i % 3) * 0.2, -y, 2.4 + ((i * 13) % 17) / 8, 1.25]); }
-{ const bina = veri.sehir.map((b) => cift(b.slice(2))).filter((p) => p.some(([x, y]) => x > -170 && x < 250 && y > 0 && y < 660)); yer.push(...kuzeyAgaclari(veri.yollar, kot, (x, y) => bina.some((p) => icinde(p, x, y)))); }
+const yer = []; for (let i = 0; i < veri.agac.length; i += 3) { const [x, y, h] = [veri.agac[i], veri.agac[i + 1], veri.agac[i + 2] / 10]; yer.push([x, kot(x, y) - 0.1, -y, Math.max(3.4, h * 1.15)]); } for (let i = 0; i < veri.magac.length; i += 4) yer.push([veri.magac[i], 0.2, -veri.magac[i + 1], veri.magac[i + 2] * (0.94 + ((i * 7) % 20) / 160), veri.magac[i + 3] < 0.7 ? 0.86 : veri.magac[i + 3]]); yer.push(...K.avluAgac); for (let i = 0; i < yamac.length; i += 2) { const [x, y] = [yamac[i], yamac[i + 1]]; yer.push([x, kot(x, y) - 0.5 - (i % 3) * 0.2, -y, 1.5 + 4.6 * ((((i / 2) * 37) % 101) / 100) ** 2.2, 1.25]); }
+{ const bina = veri.sehir.map((b) => cift(b.slice(2))).filter((p) => p.some(([x, y]) => x > -170 && x < 250 && y > -40 && y < 710)); yer.push(...kuzeyAgaclari(veri.yollar, kot, (x, y) => bina.some((p) => icinde(p, x, y)))); }
 { const yakin = yer.filter((q) => Math.hypot(q[0] + 100, q[2] + 50) < 420), uzak = yer.filter((q) => Math.hypot(q[0] + 100, q[2] + 50) >= 420); sahne.add(agaclar(yakin, true), agaclar(uzak, !dar, 11)); } const T = trafik(Y.hat, dar ? 320 : 760); sahne.add(T.G);
 sahne.add(direkler(Y.hat), tabelalar(K.giris.tabela), bayrak());
 const isik = new Isik(r, sahne, dar); isik.gizli = [T.G];
@@ -40,9 +40,11 @@ function boyut() { const w = innerWidth, h = innerHeight; r.setPixelRatio(pr); r
 // --- dil
 let dil = localStorage.getItem('dil') ?? 'tr', secili = null;
 const m = (k) => METIN[dil][k];
-function dilYaz() { document.documentElement.lang = dil; document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = m(e.dataset.t); }); $('dil').textContent = dil === 'tr' ? 'EN' : 'TR'; $('sk').setAttribute('aria-label', m('saat')); [...$('yerler').children].forEach((b, i) => { b.textContent = YERLER[i][dil]; }); if (yurur) $('yuru').textContent = m('don'); if (secili) bilgi(secili); }
+function dilYaz() { document.documentElement.lang = dil; document.querySelectorAll('[data-t]').forEach((e) => { e.textContent = m(e.dataset.t); }); $('surum').textContent = m(ayrisik ? 's_ayrisik' : 's_gercek'); $('surum').title = m('s_ip'); $('surum').setAttribute('aria-pressed', ayrisik); $('dil').textContent = dil === 'tr' ? 'EN' : 'TR'; $('sk').setAttribute('aria-label', m('saat')); [...$('yerler').children].forEach((b, i) => { b.textContent = YERLER[i][dil]; }); if (yurur) $('yuru').textContent = m('don'); if (secili) bilgi(secili); }
 $('dil').onclick = () => { dil = dil === 'tr' ? 'en' : 'tr'; localStorage.setItem('dil', dil); dilYaz(); };
 $('hak').onclick = () => $('pencere').showModal();
+// iki sürüm: gerçek (varsayılan) ve ayrışık (E ve F blokları temsilî cepheli); seçim adreste durur, sayfa yeniden kurulur
+$('surum').onclick = () => { const u = new URL(location.href); if (ayrisik) u.searchParams.delete('surum'); else u.searchParams.set('surum', 'ayrisik'); location.assign(u); };
 
 // --- saat
 let saat = 17.1, bekle = 0, akis = false;
@@ -97,4 +99,4 @@ function kare(z) {
 performance.mark('kuruldu'); dilYaz(); boyut(); T.adim(0, kam.position); const ilk = YERLER.find((y) => '#' + y.id === location.hash) ?? YERLER[0]; saatYaz(ilk.saat ?? 17.1, true); git(ilk, true); isaret($('yerler').children[YERLER.indexOf(ilk)]); requestAnimationFrame(kare);
 uzakSehir(mal).then((g) => { sahne.add(g); isik.yansit(); });
 r.info.autoReset = false;
-window.IFM = { YERLER, K, veri, kot, ac: (i) => { const y = YERLER.find((q) => q.id === i); saatYaz(y.saat, true); git(y, true); document.body.classList.add('bos'); }, r, kam, kon, saatYaz, git, yuru, P, bosMu, bilgi: () => ({ ms: +ort.toFixed(1), pr, ucgen: r.info.render.triangles }) };
+window.IFM = { ayrisik, YERLER, K, veri, kot, ac: (i) => { const y = YERLER.find((q) => q.id === i); saatYaz(y.saat, true); git(y, true); document.body.classList.add('bos'); }, r, kam, kon, saatYaz, git, yuru, P, bosMu, bilgi: () => ({ ms: +ort.toFixed(1), pr, ucgen: r.info.render.triangles }) };

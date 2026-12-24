@@ -15,7 +15,7 @@ Altı yapay zekâ hakemi (3 Claude, 3 Hydrogen), yedi görünüm. Puan = 40 × o
 | B6 | B, C, K, L, M, N'de giriş | betik + kare |
 | B7 | D, E, F'de giriş | betik + kare |
 | B8 | En az 8 yapıda düz yazı ad tabelası (logo yok) | betik |
-| B9 | İkincil 13 yapının hiçbiri aynı cephe türü ve rengini paylaşmaz | betik |
+| B9 | Ayrışık sürüm: ikincil 13 yapının hiçbiri aynı cephe türü ve rengini paylaşmaz (ilk ölçüt). Gerçek sürüm: yalnız D-E-F takımı ortaktır, çünkü [gerçekte de öyle](https://ifm.gov.tr/office-block) (24 Ara 2026'da eklendi) | betik |
 | B10 | Güvertede eşyasız en büyük boş dairenin yarıçapı en çok 14 m | betik |
 | B11 | Kuş bakışındaki düz gri blok ayrıntılı | kare |
 | B12 | 1.500 m² üstü bütün şehir çatılarında donanım | betik |
