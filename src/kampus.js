@@ -75,6 +75,21 @@ function halkKule(y, p, H, tohum, cati, kdKusak, dikeyBasta) {
   });
 }
 
+// Halkbank kaidesi (iki Commons fotoğrafından): bej çerçeve içinde boydan dikey cam, altta geri çekik kat ve kalın kolonlar; ölçüler gözle
+function halkKaide(y, p, H, cati) {
+  p = ccw(p); const A = 9.5, ic = otele(p, -1.6);
+  y.prizma(ic, ALT, A, { tur: 1, renk: '#1f2a33', tohum: 33, taban: 0, isik: 0.8 }); y.prizma(p, A, H, { tur: 1, renk: '#24384f', tohum: 30, taban: A, isik: 0.6, cati, alt: true });
+  y.bant(p, A - 0.2, 1.5, 0.9, BEJ); y.bant(p, H - 1, 1.9, 0.9, BEJ);
+  p.forEach((a, i) => {
+    const b = p[(i + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], ac = Math.atan2(u[1], u[0]) * 180 / Math.PI, m = (t, d) => [a[0] + u[0] * t + u[1] * d, a[1] + u[1] * t - u[0] * d];
+    const n = Math.max(1, Math.round(l / 3.9)); if (l < 4) return;
+    for (let j = 0; j <= n; j++) {
+      y.kutu(...m(l * j / n, 0.35), 0.85, 1.1, A, H, BEJ, ac, 1); if (j % 3 === 0) y.kutu(...m(Math.min(l - 0.8, Math.max(0.8, l * j / n)), -0.8), 1.6, 1.6, ALT, A, BEJ, ac, 1.1);
+      if (j < n) y.kutu(...m(l * (j + 0.5) / n, 0.1), 0.16, 0.3, A, H, '#5d6166', ac);
+    }
+  });
+  damlik(y, olcekle(p, 0.62), H, 34, 0, cati);
+}
 export function kampus(veri) {
   const y = new Yapi(), k = Object.fromEntries(Object.entries(veri.kampus).map(([i, d]) => [i, ccw(cift(d))])), K = V.kaide, M = V.meydan, engel = [];
   const g = ccw(cift(veri.guverte)), kg = otele(g, 0.8); y.duvar(g, -10, g, 0, { renk: '#b8b0a2', isik: 0.7, taban: -10 }); y.dilim(g, -10, -1.2, 5.8, 0.5, 0.35, '#c6beb0'); y.dilim(g, -10, -1.2, 2.9, 0.07, 0.12, '#8f887c'); for (const h of [-6.6, -3.9]) y.bant(g, h, 0.07, 0.06, '#8f887c'); { // yola bakan güverte yüzünde dükkân açıklıkları (güneybatı cephesi fotoğraflarda görünüyor)
@@ -87,7 +102,7 @@ export function kampus(veri) {
   const z1 = e(tasi(k[1132948418], B.ziraat1.yer)), z2 = e(tasi(k[1132948419], B.ziraat2.yer)), sirt = ([a, b], l) => l.map(([u, v]) => [a + u, b + v]);
   ziraatKule(y, z1, B.ziraat1.h - 11.6, 21, sirt(B.ziraat1.yer, [[15.5, -20.5], [-12.5, 21.5]]), C_('ziraat1')); ziraatKule(y, z2, B.ziraat2.h - 11.6, 22, sirt(B.ziraat2.yer, [[15, -20.5], [-13, 21.5]]), C_('ziraat2'));
   ziraatKaide(y, e(K.ziraat.p), K.ziraat.h, [B.ziraat1.yer[0] - 35, B.ziraat1.yer[1] + 52, 40, 28], [B.ziraat1.yer[0] - 6, B.ziraat1.yer[1] + 40]); e(dik(B.ziraat1.yer[0] - 20, B.ziraat1.yer[1] + 46, 66, 28, -45));
-  halkKule(y, e(t('halk1')), B.halk1.h - 5, 31, C_('halk1'), true, true); halkKule(y, e(t('halk2')), B.halk2.h - 5, 32, C_('halk2'), false, false); for (const i of ['halk1', 'halk2']) alcak(y, e(K[i].p), K[i].h, { renk: BEJ, tur: 3, tohum: 30 });
+  halkKule(y, e(t('halk1')), B.halk1.h - 5, 31, C_('halk1'), true, true); halkKule(y, e(t('halk2')), B.halk2.h - 5, 32, C_('halk2'), false, false); for (const i of ['halk1', 'halk2']) halkKaide(y, e(K[i].p), K[i].h, C_(i));
   vakifKule(y, e(tasi(k[922036225], B.vakif1.yer)), B.vakif1.h - 1.5, 41, C_('vakif1')); vakifKule(y, e(tasi(k[922036226], B.vakif2.yer)), B.vakif2.h - 1.5, 42, C_('vakif2')); for (const i of ['vakif1', 'vakif2']) vakifGiris(y, olcekle(e(ccw(K[i].p)), 1 / 1.12));
   for (const [i, r, n] of [['G', '#a4968d', 58], ['borsa', '#b7aca6', 56]]) ofis(y, e(K[i].p), u(i), { ust: C_(i), renk: r, tohum: n, kaide: K[i].h, govde: t(i) });
   { // Borsa'nın batı yüzü beyaz panel (CTBUH/Turner fotoğrafları)

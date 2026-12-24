@@ -121,3 +121,16 @@ Arazi dokusu yenilendi; kuş bakışında leke kalmadı (B14). Bu sürüm yeni o
 - Son beş oylama 40, 38, 38, 39, 40. Fark hakem oynaklığı içinde; sürümler arasında kesin iyileşme iddia edilmez.
 - B9 ve B20 açık kaldıkça tavan 96'dır.
 - Bu ölçümden sonra B20 iki açık lisanslı fotoğrafla daha sınandı: tam görünen 5 bloğun 5'i doğru yerde, fakat iki kamera da 10 px eşiğini geçmedi (28,9 ve 114,7 px). B20 kaldı, puan değişmedi.
+
+# Altıncı ölçüm (2026-12-24)
+**Puan: 94,1 / 100** (Merkez Bankası gövdesi, Halkbank cepheleri ve kaidesi düzeltildi).
+
+| Bölüm | Puan | Dayanak |
+|---|---|---|
+| A. Kör oylama | 38,1 / 40 | 40/42 oy, genel tercih 6/6. Claude 19/21, Hydrogen 21/21. Dizilişler birbirinin tersi |
+| B. Model | 36 / 40 | B9 ve B20 kaldı |
+| C. Site | 20 / 20 | yayından sonraki canlı kontrol |
+
+- Kaybedilen iki oy: kuş bakışı 1, cami 1 (iki ayrı Claude hakemi). Ziraat bu kez 6/6; tek oylama iyileşme kanıtı değildir.
+- Son altı oylama 40, 38, 38, 39, 40, 40.
+- Hakemlerin ortak eleştirisi: kampüs dışındaki düz çimler ve tek tip ağaçlar, birbirine benzeyen ikincil binalar, az tabela.

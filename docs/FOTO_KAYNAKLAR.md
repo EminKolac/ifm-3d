@@ -40,6 +40,7 @@ Koyu desenli yüz, tabloda M yazsa da modelde caminin yanındaki N bloğuna kond
 - Kademe kotları (97, 213, 253, 273 m): yukarıdaki Finans Merkezi karesi ile [uzak siluet karesinin](https://commons.wikimedia.org/wiki/File:Istanbul_Financial_Center_and_the_skyline_of_the_Atasehir_district_on_the_Asian_side_of_Istanbul.jpg) ortalaması. İki kare 14 m'ye kadar ayrılıyor; belirsizlik 10 m.
 - Finans Merkezi karesi genişlikleri uydudan yaklaşık %15 fazla veriyor (48–55 m). Kamerası eşiği geçmediği için genişlik ondan alınmadı.
 - Halkbank: güneydoğu yüzleri ve A kulesinin kuzeydoğu yüzü kuşaklı, B kulesinin kuzeydoğu yüzü düz dikey (fotoğraftan). Kuzeybatı yüzleri ve B'nin güneybatısı hiçbir karede net değil; dikey varsayıldı.
+- Halkbank kaidesi: Finans Merkezi karesi ile [bir başka Commons karesinden](https://commons.wikimedia.org/wiki/File:Istanbul_Finance_Center_skyscraper_area.jpg): bej çerçeve, boydan dikey cam, altta geri çekik kat ve kalın kolonlar. Ölçüler gözle.
 
 ## İşe yaramayanlar
 - [Panoramax](https://panoramax.xyz/): çevrede 93 kare var (CC BY-SA 4.0, çoğu Nis 2026). Hepsine bakıldı; kamera yola yan bakıyor, kampüs görünmüyor. Yalnız doğu çevresi için kullanılabilir.
