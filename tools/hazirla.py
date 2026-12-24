@@ -63,6 +63,19 @@ hepsi = unary_union([Polygon(q).buffer(0) for q in [BV['meydan']['kuzey'], *BV['
 g = hepsi.buffer(24, join_style=2).buffer(-20, join_style=2).simplify(1.5)
 guverte = max(g.geoms, key=lambda a: a.area) if g.geom_type == 'MultiPolygon' else g
 guverte = Polygon(guverte.exterior)
+# C bloğunun önündeki taş teras (9 Haz 2025 uydu karesi); güverte dışında kalınca çukur görünüyordu
+guverte = unary_union([guverte, Polygon([(-71.6, -176), (-5, -176), (-23, -212), (-26, -210)]).buffer(.05)])
+# çevre yolu güverte duvarının içinden geçmesin
+YG = dict(primary=10.5, secondary=9, tertiary=8, residential=6.5, unclassified=6.5)
+kes = []
+for e in E:
+    t = e.get('tags', {})
+    if t.get('highway') not in YG or 'geometry' not in e or t.get('tunnel') not in (None, 'no') or t.get('covered') == 'yes' or t.get('layer', '0').startswith('-'): continue
+    l = LineString([xy(p) for p in e['geometry']]); ic = l.intersection(guverte).length
+    if 0 <= ic <= .5 * l.length and l.distance(guverte) < 8: kes.append(l.buffer(YG[t['highway']] / 2 + 1.5))
+eski = guverte.area; guverte = guverte.difference(unary_union(kes)).buffer(-2, join_style=2).buffer(2, join_style=2)
+guverte = max(guverte.geoms, key=lambda a: a.area) if guverte.geom_type == 'MultiPolygon' else guverte
+guverte = Polygon(guverte.exterior).simplify(.4); print('yola taşan güverte', round(eski - guverte.area), 'm2')
 print('güverte alanı', round(guverte.area), 'ham yükselti kampüste', round(H[int(1100 / 25), int(1050 / 25)], 1))
 KOT = 83.9                                     # meydan kotu; kampüs çevresinde zemin 6,5 m aşağıda
 for j in range(NY):

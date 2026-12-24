@@ -106,3 +106,4 @@ Arazi dokusu yenilendi; kuş bakışında leke kalmadı (B14). Bu sürüm yeni o
 
 - Kaybedilen üç oy: cami 1, kuş bakışı 1, Ziraat 1.
 - Bir oyluk artış hakem oynaklığı içinde kalır (son dört oylama 40, 38, 38, 39); tek başına iyileşme kanıtı değildir.
+- Bu ölçümden sonra C bloğunun önündeki eksik teras ve yola taşan güverte duvarı düzeltildi. O sürüm henüz oylanmadı; 93,1 ona ait değil.
