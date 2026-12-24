@@ -61,3 +61,7 @@ Kaybedilen iki oy da kuş bakışında (Opus, Sonnet).
 
 ## Oylamadan sonra (oylanmadı)
 Arazi dokusu yenilendi; kuş bakışında leke kalmadı (B14). Bu sürüm yeni oy almadığı için A puanı ona aktarılmaz.
+
+- **C2 geçti:** bu sürümün yayından sonraki ilk açılışı 1,7 sn.
+- **B19 geçti:** "Stock Exchange Tower" ve B, C, D, E, F, G, I, J, K, L, M, N blok adları [resmî sayfada](https://ifm.gov.tr/office-block) var. Hangi yapının hangi harf olduğu ayrı iştir (B20).
+- Yayındaki sürüm: B 34/40, C 20/20, A oylanmadı. Kalan: B9, B16, B20.
