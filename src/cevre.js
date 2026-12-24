@@ -32,6 +32,15 @@ export function direkler(hat) {
 const yuz = (ham, i, dis, k = 1) => { const c = orta(ham), p = ccw(ham.map((q) => [c[0] + (q[0] - c[0]) * k, c[1] + (q[1] - c[1]) * k])), a = p[i], b = p[(i + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = [(b[1] - a[1]) / l, (a[0] - b[0]) / l]; return [(a[0] + b[0]) / 2 + n[0] * dis, (a[1] + b[1]) / 2 + n[1] * dis, Math.atan2(n[0], -n[1])]; };
 const T = [...[0, 1, 2, 3].map((i) => ['HALKBANK', ...yuz(V.bina.halk1.taban, i, 1.8), V.bina.halk1.h - 3, 22, '#1d3f7a']), ...[0, 1, 2, 3].map((i) => ['VakıfBank', ...yuz(V.kaide.vakif1.p, i, 0.7, 0.95 / 1.12), 16, 19, '#f4f4f0']).filter((t) => Math.sin(t[3]) < 0 && Math.cos(t[3]) > 0)];   // yola bakan yüz
 { const r = -45 * Math.PI / 180; T.push(['Ziraat Bankası', -269 + Math.sin(r) * 18.9, 80 - Math.cos(r) * 18.9, r, 24.5, 10.5, '#f3e3b8']); }
+// Halkbank yan binasının ön yüzünde asılı bayrak (Commons, Istanbul Finance Center skyscraper area). Oranlar bayrak kanunundaki ölçülerden; boyu fotoğraftan tahmin
+export function bayrak() {
+  const E = 9.6, G = 512, c = document.createElement('canvas'); c.width = G; c.height = G * 1.5 * 1.36; const t = c.getContext('2d'); t.fillStyle = '#e30a17'; t.fillRect(0, 0, c.width, c.height);
+  // dikey asılış: ay yukarıda, ağzı aşağıya; yıldız altında
+  const m = G / 2, daire = (y, r, f) => { t.fillStyle = f; t.beginPath(); t.arc(m, y, r, 0, 7); t.fill(); }, y0 = G * 0.5; daire(y0, G / 4, '#fff'); daire(y0 + G * 0.0625, G * 0.2, '#e30a17');
+  const ys = y0 + G * (0.0625 - 0.2 + 1 / 3 + 0.125); t.fillStyle = '#fff'; t.beginPath(); for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, r = G * 0.125 * (i % 2 ? 0.382 : 1); t.lineTo(m + Math.cos(a) * r, ys + Math.sin(a) * r); } t.fill();
+  const d = new THREE.CanvasTexture(c); d.colorSpace = THREE.SRGBColorSpace; d.anisotropy = 8; const p = V.kaide.halk1.p, a = p[3], b = p[4], L = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n = [u[1], -u[0]], yon = n[0] * -1 + n[1] * -1 > 0 ? 1 : -1, boy = E * 2.04;
+  const q = new THREE.Mesh(new THREE.PlaneGeometry(E, boy), new THREE.MeshStandardMaterial({ map: d, roughness: 0.85 })); q.position.set(a[0] + u[0] * 14 + n[0] * yon * 1.6, 8 + boy / 2, -(a[1] + u[1] * 14 + n[1] * yon * 1.6)); q.rotation.y = Math.atan2(n[0] * yon, -n[1] * yon); q.castShadow = q.receiveShadow = true; return q;
+}
 export function tabelalar(ek = []) {
   const G = new THREE.Group(); for (const [yazi, x, y, r, h, en, renk] of [...T, ...ek]) { const c = document.createElement('canvas'); c.width = 1024; c.height = 192; const t = c.getContext('2d'); t.font = '700 150px "Instrument Sans Variable", Arial'; t.textAlign = 'center'; t.textBaseline = 'middle'; t.fillStyle = renk; t.fillText(yazi, 512, 100, 1000);
     const d = new THREE.CanvasTexture(c); d.colorSpace = THREE.SRGBColorSpace; d.anisotropy = 8; const m = new THREE.Mesh(new THREE.PlaneGeometry(en, en * 0.1875), new THREE.MeshStandardMaterial({ map: d, transparent: true, alphaTest: 0.05, roughness: 0.6, emissive: '#fff', emissiveMap: d, emissiveIntensity: 0.25, polygonOffset: true, polygonOffsetFactor: -2 }));

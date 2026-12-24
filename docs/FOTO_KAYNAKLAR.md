@@ -21,9 +21,10 @@ Sonradan işlendi (`src/bahce.js`): E/F önündeki teras, rampa duvarları ve ka
 Son olarak işlendi: avlu altındaki çarşı ve taş ayaklar, iki kademeli pavyon saçağı, VakıfBank'ın gri-yeşil camı ve koyu kanatlı alt cephesi; derinlikler tahmin.
 Yamaç ve bahçe (`src/cicek.js`): VakıfBank önündeki çiçekli eğimli çim [Commons karesinden](https://commons.wikimedia.org/wiki/File:Vak%C4%B1fbank_genel_m%C3%BCd%C3%BCrl%C3%BC%C4%9F%C3%BC.jpg) (CC BY-SA 4.0, 2024-08-11). Çekim noktası kulelerden çözüldü (`tools/foto_cicek.py`, en büyük sapma 18 px). Şeritlerin sırası ve rengi fotoğraftan; yeri, eni ve 3,2 m'lik sırt yüksekliği tahmin. Batı kapısındaki çiçek tarhları SP Cover'dan, yeri tahmin.
 M Blok koyu cam, C Blok uzun balkonlu ve ortası kapılı yapıldı (SP GeneralView, GeneralView2); ölçüler tahmin.
+Halkbank yan binasının güneydoğu kanadı eklendi: uydu karesinde VakıfBank'ın çatısı örttüğü için kaçmıştı; [OSM way 1312252006](https://www.openstreetmap.org/way/1312252006) (© OpenStreetMap katkıcıları, ODbL) planından alınıp kule konumuna hizalandı, iki fotoğrafta da görünüyor. Bayrak ve önündeki dalgalı beyaz kemerler [Commons karesi](https://commons.wikimedia.org/wiki/File:Istanbul_Finance_Center_skyscraper_area.jpg) ile SP GeneralView'dan; kemerler önce çalı sırası sanılmıştı. Bayrağın boyu ve kemer yüksekliği tahmin.
 İşlenmedi: kule kaidelerinin yakın ayrıntısı.
 
-Koyu desenli yüz, tabloda M yazsa da modelde caminin yanındaki N bloğuna kondu. Blok eşlemesi konuma göre gözle yapıldı. Kamera hesabı denendi (`tools/foto_dogu.py`): düz, silindirik ve kaydırmalı üç modelde de kulelerin en büyük sapması 20 px'in altına inmedi, eşik 10 px'ti. Eşleme kamerayla doğrulanmış sayılmaz.
+Koyu desenli yüz, tabloda M yazsa da modelde caminin yanındaki N bloğuna kondu. Blok eşlemesi konuma göre gözle yapıldı. Kamera hesabı denendi (`tools/foto_dogu.py`): düz, silindirik ve kaydırmalı üç modelde de kulelerin en büyük sapması 20 px'in altına inmedi, eşik 10 px'ti. İkinci fotoğraf (SP GeneralView, `tools/foto_guney.py`) da çözülemedi: en büyük sapma 25 px. Eşleme kamerayla doğrulanmış sayılmaz.
 
 ## İşe yaramayanlar
 - [Panoramax](https://panoramax.xyz/): çevrede 93 kare var (CC BY-SA 4.0, çoğu Nis 2026). Hepsine bakıldı; kamera yola yan bakıyor, kampüs görünmüyor. Yalnız doğu çevresi için kullanılabilir.
