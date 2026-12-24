@@ -81,3 +81,16 @@ Arazi dokusu yenilendi; kuş bakışında leke kalmadı (B14). Bu sürüm yeni o
 - **B14 geçti:** kuş bakışı karesinde kahverengi leke görünümü bozmuyor. Hakemlerden bazıları çimi hâlâ lekeli buluyor.
 - **B9 kaldı:** M ve N artık farklı, çünkü mimarın fotoğrafında M koyu camlı. D, E, F aynı kaldı; gerçekte de tek takım.
 - **B20 kaldı:** `tools/foto_dogu.py` kamerayı üç ayrı modelle çözemedi (en küçük sapma 20 px, eşik 10 px). Eşik gevşetilmedi.
+
+# Üçüncü ölçüm (2026-12-24)
+**Puan: 92,2 / 100** (yayındaki sürüm: Halkbank yan kanadı, bayrak, kemerli çatı eklendi).
+
+| Bölüm | Puan | Dayanak |
+|---|---|---|
+| A. Kör oylama | 36,2 / 40 | 38/42 oy, genel tercih 6/6. Claude 17/21, Hydrogen 21/21. Dizilişler birbirinin tersi |
+| B. Model | 36 / 40 | B9 ve B20 kaldı |
+| C. Site | 20 / 20 | yayından sonraki ilk açılış 1,8 sn |
+
+- Kaybedilen dört oy: kuş bakışı 2, Ziraat 1, cami 1. VakıfBank karesi bu kez 6/6. İki Hydrogen hakemi bayrağı düz ve yapıştırılmış gibi buldu.
+- **B20:** ikinci fotoğraf da (`tools/foto_guney.py`) kamerayı çözmedi, en büyük sapma 25 px, eşik 10 px.
+- Son üç oylama 40, 38 ve 38. Puan bu yöntemle 92 dolayında durdu; aynı sürüm yüksek çıkana kadar yeniden oylanmaz.
