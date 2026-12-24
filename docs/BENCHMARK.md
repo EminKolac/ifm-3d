@@ -65,3 +65,19 @@ Arazi dokusu yenilendi; kuş bakışında leke kalmadı (B14). Bu sürüm yeni o
 - **C2 geçti:** bu sürümün yayından sonraki ilk açılışı 1,7 sn.
 - **B19 geçti:** "Stock Exchange Tower" ve B, C, D, E, F, G, I, J, K, L, M, N blok adları [resmî sayfada](https://ifm.gov.tr/office-block) var. Hangi yapının hangi harf olduğu ayrı iştir (B20).
 - Yayındaki sürüm: B 34/40, C 20/20, A oylanmadı. Kalan: B9, B16, B20.
+
+# İkinci ölçüm (2026-12-24)
+**Puan: 92,2 / 100** (yayındaki sürüm).
+
+| Bölüm | Puan | Dayanak |
+|---|---|---|
+| A. Kör oylama | 36,2 / 40 | 38/42 oy, genel tercih 6/6. Claude 17/21, Hydrogen 21/21. İkinci dizilişte her kare ilkinin ters tarafında |
+| B. Model | 36 / 40 | B9 ve B20 kaldı |
+| C. Site | 20 / 20 | C2: art arda iki yayının ilk açılışı 1,7 ve 1,6 sn |
+
+- Kaybedilen dört oy: VakıfBank, cami (Opus), kuş bakışı (Sonnet), Ziraat (Opus). Ortak gerekçe: tabela, bayrak, giriş ve kaide ayrıntısı bizde daha az. İlk ölçümde 40/42 idi; altı hakemle iki oyluk oynama iyileşme ya da gerileme kanıtı sayılmaz.
+- **C2 düzeltmesi:** ilk ölçümdeki "geçti" tek açılışa dayanıyordu. Bu turun ilk yayını 5,0 sn'de açıldı; nedeni yeni eklenen çiçek hesabının bütün yolları taramasıydı. Düzeltildi. Oylama düzeltmeden önceki karelerle yapıldı; siluet, kuş ve VakıfBank kareleri yeniden çekilip karşılaştırıldı, ortalama fark 0–0,11 / 255.
+- **B16 geçti:** çiçekli yamaç, çekim noktası çözülen Commons fotoğrafıyla aynı yerden bakılarak yerleştirildi. Yer, en ve sırt yüksekliği tahmin.
+- **B14 geçti:** kuş bakışı karesinde kahverengi leke görünümü bozmuyor. Hakemlerden bazıları çimi hâlâ lekeli buluyor.
+- **B9 kaldı:** M ve N artık farklı, çünkü mimarın fotoğrafında M koyu camlı. D, E, F aynı kaldı; gerçekte de tek takım.
+- **B20 kaldı:** `tools/foto_dogu.py` kamerayı üç ayrı modelle çözemedi (en küçük sapma 20 px, eşik 10 px). Eşik gevşetilmedi.
