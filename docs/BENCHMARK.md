@@ -94,3 +94,15 @@ Arazi dokusu yenilendi; kuş bakışında leke kalmadı (B14). Bu sürüm yeni o
 - Kaybedilen dört oy: kuş bakışı 2, Ziraat 1, cami 1. VakıfBank karesi bu kez 6/6. İki Hydrogen hakemi bayrağı düz ve yapıştırılmış gibi buldu.
 - **B20:** ikinci fotoğraf da (`tools/foto_guney.py`) kamerayı çözmedi, en büyük sapma 25 px, eşik 10 px.
 - Son üç oylama 40, 38 ve 38. Puan bu yöntemle 92 dolayında durdu; aynı sürüm yüksek çıkana kadar yeniden oylanmaz.
+
+# Dördüncü ölçüm (2026-12-24)
+**Puan: 93,1 / 100** (kavşak adaları, ağaç kuşakları ve kumaş bayrak eklendi).
+
+| Bölüm | Puan | Dayanak |
+|---|---|---|
+| A. Kör oylama | 37,1 / 40 | 39/42 oy, genel tercih 6/6. Claude 18/21, Hydrogen 21/21. Dizilişler birbirinin tersi |
+| B. Model | 36 / 40 | B9 ve B20 kaldı |
+| C. Site | 20 / 20 | yayından sonraki ilk açılış 1,5 sn |
+
+- Kaybedilen üç oy: cami 1, kuş bakışı 1, Ziraat 1.
+- Bir oyluk artış hakem oynaklığı içinde kalır (son dört oylama 40, 38, 38, 39); tek başına iyileşme kanıtı değildir.
