@@ -23,5 +23,5 @@ export function mobilya(bosMu, alan) {
   const kt = (w, h, d, x, y, z, c) => parca(new THREE.BoxGeometry(w, h, d), x, y, z, c), G = new THREE.Group(), mat = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.7 }), M = new THREE.Matrix4();
   const direk = mergeGeometries([kt(0.42, 0.25, 0.42, 0, 0.12, 0, '#4a4e52'), kt(0.15, 5.2, 0.15, 0, 2.7, 0, '#3b4045'), kt(0.24, 0.9, 0.24, 0, 4.7, 0, '#e9e2cf'), kt(0.32, 0.08, 0.32, 0, 5.2, 0, '#3b4045')]), bank = mergeGeometries([...[-0.2, 0, 0.2].map((z) => kt(2.2, 0.07, 0.17, 0, 0.45, z, '#8a5f42')), kt(0.12, 0.42, 0.55, -0.85, 0.21, 0, '#5a5c5c'), kt(0.12, 0.42, 0.55, 0.85, 0.21, 0, '#5a5c5c')]);
   for (const [g, L] of [[direk, D], [bank, B]]) { const m = new THREE.InstancedMesh(g, mat, L.length); L.forEach(([x, y, a = 0], i) => m.setMatrixAt(i, M.makeRotationY(a).setPosition(x, 0.02, -y))); m.castShadow = m.receiveShadow = true; G.add(m); }
-  return G;
+  G.userData.direk = D; return G;
 }

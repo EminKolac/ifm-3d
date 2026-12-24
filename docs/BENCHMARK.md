@@ -147,3 +147,6 @@ Arazi dokusu yenilendi; kuş bakışında leke kalmadı (B14). Bu sürüm yeni o
 - **Oylama yalnız Gerçek sürümün kareleriyle yapıldı.** Ayrışık sürümün aynı yedi karesinde piksellerin en çok %1,2'si farklı; ayrı oylanmadı, aynı sonuç kullanıldı.
 - 42/42 tek oylamadır. Son yedi oylama 40, 38, 38, 39, 40, 40, 42; bir iki oyluk oynama hakemden de gelebilir.
 - **B20 kaldı:** dört fotoğrafın hiçbirinde kamera 10 px eşiğini geçmedi (en iyisi 20 px). Konumu açık kampüs fotoğrafı gerekiyor.
+
+## Yedinci ölçümden sonra eklenenler (2026-12-24)
+Dokunmatik kolla yürüyüş, araçla gezme, mini harita, keşif kartları, açılış uçuşu ve motor sesi eklendi. Bunların ölçütte karşılığı yok, puanı değiştirmez. Sabit karelere tek etkisi, üst üste binen yolların 0 ile 12 cm arasında ayrılmasıdır; kör oylama yinelenmedi. Sınama: `tools/gezi_bak.mjs`. Gerçek telefonda ve Safari'de denenmedi; telefon sonuçları Chrome'un telefon öykünmesindendir.

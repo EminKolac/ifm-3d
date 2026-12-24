@@ -123,12 +123,12 @@ function gecitler(hat) {
 }
 export function yollar(veri, kot) {
   const p = [], n = [], uv = [], k = [], ix = [], hat = [], kopru = new Yapi();
-  for (const d of veri.yollar) {
+  for (const [no, d] of veri.yollar.entries()) {
     const [tip, w10, tek, kp] = d, w = w10 / 10, q = []; for (let i = 4; i < d.length; i += 3) q.push([d[i] / 10, d[i + 1] / 10, d[i + 2] / 10]);
-    const yaya = tip >= 15 ? 1 : 0, kal = [0.55, 0.52, 0.49, 0.46, 0.43, 0.4, 0.4, 0.38, 0.32, 0.47, 0.45, 0.44, 0.44, 0.42, 0.42, 0.26, 0.22, 0.2, 0.24, 0.24][tip] ?? 0.3, b0 = p.length / 3; let u = 0; const h = [];
+    const yaya = tip >= 15 ? 1 : 0, kal = [0.55, 0.52, 0.49, 0.46, 0.43, 0.4, 0.4, 0.38, 0.32, 0.47, 0.45, 0.44, 0.44, 0.42, 0.42, 0.26, 0.22, 0.2, 0.24, 0.24][tip] ?? 0.3, sira = (no * 5 % 11) * 0.012, b0 = p.length / 3; let u = 0; const h = [];
     q.forEach((a, i) => {
       const e = q[Math.max(0, i - 1)], f = q[Math.min(q.length - 1, i + 1)], l = Math.hypot(f[0] - e[0], f[1] - e[1]) || 1, nx = (f[1] - e[1]) / l, ny = (e[0] - f[0]) / l; if (i) u += Math.hypot(a[0] - e[0], a[1] - e[1]);
-      const kc = kot(a[0], a[1]), z = (s) => (a[2] > 0.3 ? Math.max(kc, kot(a[0] + nx * s, a[1] + ny * s)) : kot(a[0] + nx * s, a[1] + ny * s)) + kal + a[2];
+      const kc = kot(a[0], a[1]), z = (s) => (a[2] > 0.3 ? Math.max(kc, kot(a[0] + nx * s, a[1] + ny * s)) : kot(a[0] + nx * s, a[1] + ny * s)) + kal + sira + a[2];   // sira: aynı kotta üst üste binen yollar titremesin
       for (const s of [w / 2, 0, -w / 2]) { p.push(a[0] + nx * s, z(s), -(a[1] + ny * s)); n.push(0, 1, 0); uv.push(s, u); k.push(w, yaya, tek); }
       if (i) { const c = b0 + i * 3; ix.push(c - 3, c, c - 2, c, c + 1, c - 2, c - 2, c + 1, c - 1, c + 1, c + 2, c - 1); }
       h.push([a[0], z(0), -a[1]]);

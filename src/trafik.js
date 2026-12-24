@@ -20,14 +20,15 @@ export function trafik(hat, sayi) {
   const f = new THREE.InstancedMesh(far, fm, sayi); f.frustumCulled = false;
   const C = new THREE.Color(); A.forEach((a, i) => m.setColorAt(i, C.set(BOYA[Math.floor(a.b * BOYA.length)])));
   const M = new THREE.Matrix4(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), P = new THREE.Vector3(), buyuk = new THREE.Vector3();
-  const adim = (dt, kam) => {
+  const adim = (dt, kam, oyun) => {   // oyun: sürülen araç; trafik arkasında durur, değerse haber verir
     A.forEach((a, i) => {
-      a.s += a.v * dt * a.y;
+      a.f = (a.f ?? 1) + ((a.dur ? 0 : 1) - (a.f ?? 1)) * Math.min(1, dt * 3.5); a.s += a.v * a.f * dt * a.y;
       if (a.s > a.h.L || a.s < 0) { const s = a.y > 0 ? (bas.get(an(a.h.h.at(-1))) ?? []).filter((h) => h.tek === a.h.tek) : []; if (s.length) { a.s -= a.h.L; a.h = s[i % s.length]; a.k %= a.h.n; if (a.s > a.h.L) a.s = 0; } else a.s = a.y > 0 ? 0 : a.h.L; }
       const { h, u } = a.h; let j = 1; while (j < u.length - 1 && u[j] < a.s) j++; const t = (a.s - u[j - 1]) / (u[j] - u[j - 1] || 1), p = h[j - 1], q = h[j];
       Z.set(q[0] - p[0], q[1] - p[1], q[2] - p[2]).normalize().multiplyScalar(a.y); X.set(Z.z, 0, -Z.x).normalize(); Y.crossVectors(Z, X);
       const sw = (a.h.w - 1) / a.h.n, y = a.h.tek ? (a.k + 0.5) * sw - (a.h.w - 1) / 2 : (Math.floor(a.k / 2) + 0.5) * sw;   // sağdan akış
       P.set(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t + 0.06, p[2] + (q[2] - p[2]) * t).addScaledVector(X, -y); M.makeBasis(X, Y, Z).setPosition(P); m.setMatrixAt(i, M);
+      a.dur = false; if (oyun && Math.abs(oyun.p.y - P.y) < 3) { const ox = oyun.p.x - P.x, oz = oyun.p.z - P.z, on = ox * Z.x + oz * Z.z, yan = Math.abs(ox * X.x + oz * X.z); if (on > 0 && on < 7 + a.v * 0.9 && yan < 2.2) a.dur = true; if (Math.abs(on) < 4.2 && yan < 1.8) oyun.it(P.x, P.z); }
       // uzaktaki farlar bir pikselin altına inmesin
       const b = Math.max(1, Math.min(2.6, P.distanceTo(kam) / 420)); if (b > 1) { M.scale(buyuk.set(b, b, 1)); } f.setMatrixAt(i, M);
     });

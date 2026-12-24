@@ -5,7 +5,7 @@
 İFM kampüsünün tarayıcıda gezilen, resmî olmayan modeli. Kampüsle, sahipleriyle ya da bankalarla ilgisi yoktur.
 
 - Günün her saati: gerçek enleme göre güneş, gece yanan pencereler, trafik
-- Yürüyüş, otomatik tur, bina bilgisi, Türkçe ve İngilizce
+- Yürüyüş (telefonda dokunmatik kol), gerçek yol ağında araçla gezme, mini harita, otomatik tur, bina bilgisi, Türkçe ve İngilizce
 - Hazır 3B model dosyası yok: yapılar harita sınırlarından tarayıcıda üretilir
 
 ## Çalıştırma
@@ -40,7 +40,7 @@ Kampüs binalarının yeri, boyu ve kaynağı tek dosyadadır: `src/binalar.json
 - Cephe ayrıntıları, renkler, kaide boyları ve meydandaki alçak yapıların boyları ölçüm değildir; görüntü ve fotoğrafa bakılarak çizildi.
 - Yerden çekilmiş bir fotoğrafla sınamada Borsa, I, J ve D blokları 5–15 m daha yüksek çıktı. Bu yöntemin kendi hatası da aynı büyüklükte olduğu için veri değiştirilmedi; fark açık duruyor.
 - Ağaçlar: çevre için Meta/WRI ağaç boyu verisi (rastgele üç kesitte 60 işaretin yaklaşık 55'i ağaç); kampüs içinde uyduda tek tek okunan noktalar.
-- Temsilî olanlar: yürüyen insanlar, araçlar, banklar ve direkler. Gerçek yerleri bilinmiyor.
+- Temsilî olanlar: yürüyen insanlar, trafikteki ve sürülen araçlar, banklar ve direkler. Gerçek yerleri bilinmiyor.
 - 10.406 çevre ağacının 9.047'sinin yeri üretilmiştir: ağaçlık, fidanlık ve bahçe sınırları uyduda okundu, içi düzenli aralıkla dolduruldu. Kalanı ağaç boyu verisinden gelir.
 - Kampüsün kuzeyindeki bahçe ve yolların bir bölümü dikeyde sıkışık gelen bir uydu karesinden okunup 1,325 katsayısıyla düzeltildi. Sonuç doğru izdüşümlü karenin üstüne konup gözle kontrol edildi; ölçülmüş bir hata payı yok.
 - Çatı donanımının yeri uydudan okundu, yüksekliği tahmindir.
