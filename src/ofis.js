@@ -1,8 +1,9 @@
 import { ccw, icinde, olcekle, otele } from './geo.js';
 import { esyaCiz } from './cati.js';
+import { kafes } from './ayrinti.js';
 
 const ALT = -7, KOYU = '#4a4640', BEYAZ = '#d8d1c3';
-const kenar = (p, i) => { const a = p[i], b = p[(i + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; return { l, ac: Math.atan2(u[1], u[0]) * 180 / Math.PI, at: (t, d = 0) => [a[0] + u[0] * t + u[1] * d, a[1] + u[1] * t - u[0] * d] }; };
+const kenar = (p, i) => { const a = p[i], b = p[(i + 1) % p.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; return { l, u, ac: Math.atan2(u[1], u[0]) * 180 / Math.PI, at: (t, d = 0) => [a[0] + u[0] * t + u[1] * d, a[1] + u[1] * t - u[0] * d] }; };
 
 // Zemin kat camı ve üst kornişi
 export function zeminKat(y, p, renk, tohum) { const g = otele(p, 0.12); y.duvar(g, 0, g, 4.6, { tur: 10, renk: KOYU, tohum, taban: 0, isik: 0.6 }); y.bant(p, 4.6, 0.7, 0.9, renk); }
@@ -41,8 +42,25 @@ export function balkon(y, p, H, tohum, ust) {
   p = ccw(p); const g = otele(p, -1.6), TASB = '#cbc0b8', B = '#ebe8e2', T = H - 4.5; y.prizma(g, ALT, T, { tur: 12, renk: '#8d9a9c', tohum, taban: 0.8, isik: 0.4 }); zeminKat(y, p, TASB, tohum); y.bant(p, 5.3, 1.2, 0.3, TASB);
   p.forEach((_, i) => { const k = kenar(p, i); if (k.l < 14) return; const u = k.l > 60 ? 11 : 6; for (let t = u; t <= k.l - u + 0.1; t += (k.l - 2 * u) / Math.max(1, Math.round((k.l - 2 * u) / 8.4))) y.kutu(...k.at(t, -0.7), 2.3, 2.2, 0, T, TASB, k.ac, 0.6);
     for (let h = 8.6; h < T - 1; h += 3.6) for (const t of [u / 2, k.l - u / 2]) { y.kutu(...k.at(t, -0.5), u - 0.6, 3, h, h + 0.32, B, k.ac, 0.5); y.kutu(...k.at(t, 0.9), u - 0.6, 0.12, h + 0.32, h + 1.3, '#a9bfc3', k.ac); }
-    for (let h = 8.6; h < T - 1; h += 3.6) y.kutu(...k.at(k.l / 2, -1.45), k.l - 2 * u, 0.5, h, h + 0.4, '#a7aaa8', k.ac); });
+    // uzun yüzlerde balkonlar boydan boya; yola bakan yüzün ortasında desenli kapı (SP Architects, GeneralView; ölçüler tahmin)
+    const kapi = k.l > 60 && k.u[0] > 0.6, orta = k.l / 2, G = 8.5, KH = H * 0.46;
+    for (let h = 8.6; h < T - 1; h += 3.6) { if (k.l <= 60) { y.kutu(...k.at(orta, -1.45), k.l - 2 * u, 0.5, h, h + 0.4, '#a7aaa8', k.ac); continue; }
+      const p = kapi && h < KH + 3 ? [[u, orta - G - 2], [orta + G + 2, k.l - u]] : [[u, k.l - u]];
+      for (const [a, b] of p) { y.kutu(...k.at((a + b) / 2, 0), b - a, 2, h, h + 0.32, B, k.ac, 0.5); y.kutu(...k.at((a + b) / 2, 0.95), b - a, 0.08, h + 0.32, h + 1.3, '#a9bfc3', k.ac); } }
+    if (kapi) { y.kutu(...k.at(orta, 0.2), G * 2, 1.6, 0, KH, '#8d7a64', k.ac, 0.8); for (let h = 4.5; h < KH - 1; h += 4.5) y.kutu(...k.at(orta, 1.05), G * 2, 0.12, h, h + 0.14, '#5f5346', k.ac); y.kutu(...k.at(orta, 1.1), G * 1.1, 0.2, 0, 5.2, '#39444a', k.ac); for (const s of [-1, 1]) y.kutu(...k.at(orta + s * (G + 1.4), 0.9), 2.8, 4.4, 0, KH + 2.8, '#7f766c', k.ac, 1.2); y.kutu(...k.at(orta, 0.9), G * 2 + 5.6, 4.4, KH, KH + 2.8, '#7f766c', k.ac, 1.2);
+      for (const s of [-1, 1]) { const m = (x, z) => { const q = k.at(orta + s * (G + 1.4) + x, 3.14); return [q[0], z, -q[1]]; }; kafes(y, m, (x, z) => Math.abs(x) < 1.2 && z > 0.8 && z < KH + 2, [-1.2, 1.2, 0.8, KH + 2], 0.8, 0.07, '#c3b49b', [0, 1, 1]); }
+      for (const s of [-1, 1]) for (let x = G + 6; x < orta - u; x += 8.4) y.kutu(...k.at(orta + s * x, 0.2), 1, 2.4, 5, T, TASB, k.ac, 0.6); }
+  });
   yuzerCati(y, p, H - 5.6, '#8a7b72', ust);
+}
+// M Blok: koyu yeşil gri cam, geniş aralıklı açık renk dikmeler, son katlarda sütunlu galeri, kısa yüzde morumsu düz duvar
+// (SP Architects, GeneralView ve GeneralView2; ölçüler tahmin)
+export function koyuCam(y, p, H, tohum, ust) {
+  p = ccw(p); const T = H - 7.5, TASM = '#cdc3ba', MOR = '#8a7a7c'; y.prizma(p, ALT, T, { tur: 11, renk: '#4c5453', tohum, taban: 0, isik: 0.5 }); zeminKat(y, p, TASM, tohum);
+  for (let h = 8.7; h < T; h += 4.1) y.bant(p, h, 0.55, 0.35, '#5d6563'); y.bant(p, T - 0.8, 0.9, 1, TASM);
+  y.prizma(otele(p, -1.6), T, H, { tur: 11, renk: '#4c5453', tohum: tohum + 1, taban: T }); y.dilim(p, T, H, 7.6, 1.2, 1.2, TASM, { isik: 0.8 }); y.dilim(p, 0, T, 7.6, 0.9, 0.9, '#77706b', { isik: 0.8 }); y.bant(p, H, 1.2, 0.7, TASM);
+  let en = null; p.forEach((_, i) => { const k = kenar(p, i); if (k.l > 12 && k.at(1, 1)[0] - k.at(1, 0)[0] > 0.6 && (!en || k.l < en.l)) en = k; }); if (en) { y.kutu(...en.at(en.l / 2, 0), en.l * 0.7, 2.4, 6, H + 0.6, MOR, en.ac); for (let h = 10; h < H; h += 4.1) y.kutu(...en.at(en.l / 2, 1.23), en.l * 0.7, 0.05, h, h + 0.07, '#6f6163', en.ac); }
+  y.kapak(otele(p, 0.5), H + 1.22, ust); y.korkuluk(otele(p, 0.5), H + 1.2, H + 2, 0.4, MOR); damlik(y, olcekle(p, 0.8), H + 1.23, tohum, 7, ust, otele(p, 1));
 }
 // Kaide üstünde cam gövde, kat çizgileri ve beyaz saçak (D, E, F blokları)
 export function camKule(y, t, z0, H, tohum, ust) {

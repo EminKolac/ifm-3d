@@ -2,13 +2,13 @@ import * as THREE from 'three';
 import { Yapi, cift, ccw, icinde, orta, otele } from './geo.js';
 import { ortak } from './cephe.js';
 
-export function zeminKur(dem) {
+export function zeminKur(dem, ek) {
   const { adim, x, y, nx, ny } = dem, H = dem.h.map((v) => v / 10);
   // Izgaranın üçgenleriyle birebir aynı ara değer: yollar zemine tam oturur
-  const kot = (px, py) => {
+  const kot0 = (px, py) => {
     const a = Math.min(nx - 1.001, Math.max(0, (px - x) / adim)), b = Math.min(ny - 1.001, Math.max(0, (py - y) / adim)), i = Math.floor(a), j = Math.floor(b), u = a - i, v = b - j, k = j * nx + i;
     return u + v <= 1 ? H[k] + (H[k + 1] - H[k]) * u + (H[k + nx] - H[k]) * v : H[k + nx + 1] + (H[k + nx] - H[k + nx + 1]) * (1 - u) + (H[k + 1] - H[k + nx + 1]) * (1 - v);
-  };
+  }, kot = (px, py) => kot0(px, py) + (ek ? ek.h(px, py) : 0);
   const p = [], uv = [], ix = [];
   for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { p.push(x + i * adim, H[j * nx + i], -(y + j * adim)); uv.push(i / (nx - 1), j / (ny - 1)); }
   for (let j = 0; j < ny - 1; j++) for (let i = 0; i < nx - 1; i++) { const k = j * nx + i; ix.push(k, k + 1, k + nx, k + 1, k + nx + 1, k + nx); }
@@ -17,6 +17,10 @@ export function zeminKur(dem) {
   for (let i = 0; i < nx; i++) cev.push(i); for (let j = 1; j < ny; j++) cev.push(j * nx + nx - 1); for (let i = nx - 2; i >= 0; i--) cev.push((ny - 1) * nx + i); for (let j = ny - 2; j > 0; j--) cev.push(j * nx);
   for (const k of cev) { p.push(p[k * 3] * 1.03, p[k * 3 + 1] - 45, p[k * 3 + 2] * 1.03); uv.push(0.001, 0.001); }
   cev.forEach((k, i) => { const j = (i + 1) % cev.length; ix.push(k, n0 + i, cev[j], cev[j], n0 + i, n0 + j); });
+  // arazi verisinin kaçırdığı küçük sırt: aynı doku, daha sık ızgara; yüksekliği 0 olan yerde yüzey çizilmez
+  if (ek) { const [x0, y0, x1, y1] = ek.kutu, a = 1.5, w = Math.ceil((x1 - x0) / a), h = Math.ceil((y1 - y0) / a), n = p.length / 3;
+    for (let j = 0; j <= h; j++) for (let i = 0; i <= w; i++) { const q = x0 + i * a, r = y0 + j * a, t = ek.h(q, r); p.push(q, kot0(q, r) + t - (t > 0 ? 0 : 0.4), -r); uv.push((q - x) / adim / (nx - 1), (r - y) / adim / (ny - 1)); }
+    for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const k = n + j * (w + 1) + i; if ([0, 1, w + 1, w + 2].some((d) => ek.h(p[(k + d) * 3], -p[(k + d) * 3 + 2]) > 0)) ix.push(k, k + 1, k + w + 1, k + 1, k + w + 2, k + w + 1); } }
   const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(ix); g.computeVertexNormals();
   return { kot, g };
 }

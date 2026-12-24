@@ -19,9 +19,11 @@ SP = [SP Architects, Istanbul Financial Center](https://spdo.com.tr/project/ista
 İşlendi: cami cephesi, alt yapısı ve minaresi; E/F ve D kaide yüzleri ile bir taş giriş; E/F önündeki üçgen yüzeyli duvar; koyu desenli yüz ve camlı kademeler; bir alanda dama döşeme; avlularda cam korkuluk; ağaç saksıları; pavyon ahşabının rengi.
 Sonradan işlendi (`src/bahce.js`): E/F önündeki teras, rampa duvarları ve kaide çatısı bitkileri; plan çizgileri uydudan okundu, yükseklikler tahmin. Rampanın eğimi yapılmadı, yüzey düz.
 Son olarak işlendi: avlu altındaki çarşı ve taş ayaklar, iki kademeli pavyon saçağı, VakıfBank'ın gri-yeşil camı ve koyu kanatlı alt cephesi; derinlikler tahmin.
-İşlenmedi: kule kaidelerinin yakın ayrıntısı, VakıfBank önündeki çiçekli eğimli çim.
+Yamaç ve bahçe (`src/cicek.js`): VakıfBank önündeki çiçekli eğimli çim [Commons karesinden](https://commons.wikimedia.org/wiki/File:Vak%C4%B1fbank_genel_m%C3%BCd%C3%BCrl%C3%BC%C4%9F%C3%BC.jpg) (CC BY-SA 4.0, 2024-08-11). Çekim noktası kulelerden çözüldü (`tools/foto_cicek.py`, en büyük sapma 18 px). Şeritlerin sırası ve rengi fotoğraftan; yeri, eni ve 3,2 m'lik sırt yüksekliği tahmin. Batı kapısındaki çiçek tarhları SP Cover'dan, yeri tahmin.
+M Blok koyu cam, C Blok uzun balkonlu ve ortası kapılı yapıldı (SP GeneralView, GeneralView2); ölçüler tahmin.
+İşlenmedi: kule kaidelerinin yakın ayrıntısı.
 
-Koyu desenli yüz, tabloda M yazsa da modelde caminin yanındaki N bloğuna kondu. Blok eşlemesi konuma göre gözle yapıldı; kamera hesabıyla sınanmadı.
+Koyu desenli yüz, tabloda M yazsa da modelde caminin yanındaki N bloğuna kondu. Blok eşlemesi konuma göre gözle yapıldı. Kamera hesabı denendi (`tools/foto_dogu.py`): düz, silindirik ve kaydırmalı üç modelde de kulelerin en büyük sapması 20 px'in altına inmedi, eşik 10 px'ti. Eşleme kamerayla doğrulanmış sayılmaz.
 
 ## İşe yaramayanlar
 - [Panoramax](https://panoramax.xyz/): çevrede 93 kare var (CC BY-SA 4.0, çoğu Nis 2026). Hepsine bakıldı; kamera yola yan bakıyor, kampüs görünmüyor. Yalnız doğu çevresi için kullanılabilir.

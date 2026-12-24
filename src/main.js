@@ -16,14 +16,15 @@ import { DIP } from './meydan.js';
 import { insanlar, mobilya } from './yasam.js';
 import { yamac } from './dolgu.js';
 import { uzakSehir, direkler, tabelalar } from './cevre.js';
+import { cicekler, sirt } from './cicek.js';
 
 const $ = (i) => document.getElementById(i), tuval = $('sahne'), dar = matchMedia('(pointer:coarse)').matches || innerWidth < 760, sakin = matchMedia('(prefers-reduced-motion:reduce)').matches;
 const r = new THREE.WebGLRenderer({ canvas: tuval, antialias: false, powerPreference: 'high-performance' }); r.toneMapping = THREE.ACESFilmicToneMapping; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
 const sahne = new THREE.Scene(), kam = new THREE.PerspectiveCamera(45, 1, 2, 12000), kon = new OrbitControls(kam, tuval); Object.assign(kon, { enableDamping: true, dampingFactor: 0.08, zoomToCursor: true, minDistance: 8, maxDistance: 1900, maxPolarAngle: 1.62 });
 
 tuval.tabIndex = 0; kon.listenToKeyEvents(tuval); // ok tuşlarıyla kaydırma
-const { kot, g: zg } = zeminKur(veri.dem), mal = cepheMalzemesi(), K = kampus(veri), ag = (g, m = mal) => { const a = new THREE.Mesh(g, m); a.castShadow = a.receiveShadow = true; sahne.add(a); return a; };
-const kampusMesh = ag(K.yapi.bitir()); ag(sehirYapilari(veri, kot)); sahne.add(zemin(veri, zg, dar ? 2048 : 4096), guverteYuzey(veri, K.guverte, false, K.cukur), ...K.cukur.map((d) => guverteYuzey(veri, d, false, [], DIP, '#b0967a')), cimYuzey(K.bahce), guverteYuzey(veri, K.avlu, false, [], 0.64, '#8e8a7e'), guverteYuzey(veri, [[-541, 299], [-519, 299], [-519, 320], [-541, 320]], false, [], 0.09, '#b0a798', true), agaclar(K.cali, true), ...veri.asfalt.map((d) => guverteYuzey(veri, cift(d), true)));
+const { kot, g: zg } = zeminKur(veri.dem, sirt(veri.yollar)), mal = cepheMalzemesi(), K = kampus(veri), ag = (g, m = mal) => { const a = new THREE.Mesh(g, m); a.castShadow = a.receiveShadow = true; sahne.add(a); return a; };
+cicekler(K.yapi, veri, kot); const kampusMesh = ag(K.yapi.bitir()); ag(sehirYapilari(veri, kot)); sahne.add(zemin(veri, zg, dar ? 2048 : 4096), guverteYuzey(veri, K.guverte, false, K.cukur), ...K.cukur.map((d) => guverteYuzey(veri, d, false, [], DIP, '#b0967a')), cimYuzey(K.bahce), guverteYuzey(veri, K.avlu, false, [], 0.64, '#8e8a7e'), guverteYuzey(veri, [[-541, 299], [-519, 299], [-519, 320], [-541, 320]], false, [], 0.09, '#b0a798', true), agaclar(K.cali, true), ...veri.asfalt.map((d) => guverteYuzey(veri, cift(d), true)));
 const Y = yollar(veri, kot); sahne.add(Y.y, Y.gecit); ag(Y.kopru);
 const yer = []; for (let i = 0; i < veri.agac.length; i += 3) { const [x, y, h] = [veri.agac[i], veri.agac[i + 1], veri.agac[i + 2] / 10]; yer.push([x, kot(x, y) - 0.1, -y, Math.max(3.4, h * 1.15)]); } for (let i = 0; i < veri.magac.length; i += 4) yer.push([veri.magac[i], 0.2, -veri.magac[i + 1], veri.magac[i + 2] * (0.94 + ((i * 7) % 20) / 160), veri.magac[i + 3] < 0.7 ? 0.86 : veri.magac[i + 3]]); yer.push(...K.avluAgac); for (let i = 0; i < yamac.length; i += 2) { const [x, y] = [yamac[i], yamac[i + 1]]; yer.push([x, kot(x, y) - 0.5 - (i % 3) * 0.2, -y, 2.4 + ((i * 13) % 17) / 8, 1.25]); }
 { const yakin = yer.filter((q) => Math.hypot(q[0] + 100, q[2] + 50) < 420), uzak = yer.filter((q) => Math.hypot(q[0] + 100, q[2] + 50) >= 420); sahne.add(agaclar(yakin, true), agaclar(uzak, !dar, 11)); } const T = trafik(Y.hat, dar ? 320 : 760); sahne.add(T.G);
