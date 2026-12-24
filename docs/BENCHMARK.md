@@ -107,3 +107,16 @@ Arazi dokusu yenilendi; kuş bakışında leke kalmadı (B14). Bu sürüm yeni o
 - Kaybedilen üç oy: cami 1, kuş bakışı 1, Ziraat 1.
 - Bir oyluk artış hakem oynaklığı içinde kalır (son dört oylama 40, 38, 38, 39); tek başına iyileşme kanıtı değildir.
 - Bu ölçümden sonra C bloğunun önündeki eksik teras ve yola taşan güverte duvarı düzeltildi. O sürüm henüz oylanmadı; 93,1 ona ait değil.
+
+# Beşinci ölçüm (2026-12-24)
+**Puan: 94,1 / 100** (eksik teras, yola taşan güverte duvarı ve okul çatısı düzeltildi).
+
+| Bölüm | Puan | Dayanak |
+|---|---|---|
+| A. Kör oylama | 38,1 / 40 | 40/42 oy, genel tercih 6/6. Claude 19/21, Hydrogen 21/21. Dizilişler birbirinin tersi |
+| B. Model | 36 / 40 | B9 ve B20 kaldı |
+| C. Site | 20 / 20 | yayından sonraki ilk açılış 1,7 sn |
+
+- Kaybedilen iki oy tek hakemden: cami ve Ziraat.
+- Son beş oylama 40, 38, 38, 39, 40. Fark hakem oynaklığı içinde; sürümler arasında kesin iyileşme iddia edilmez.
+- B9 ve B20 açık kaldıkça tavan 96'dır.
