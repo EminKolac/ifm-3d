@@ -43,6 +43,12 @@ Koyu desenli yüz, tabloda M yazsa da modelde caminin yanındaki N bloğuna kond
 - Halkbank: güneydoğu yüzleri ve A kulesinin kuzeydoğu yüzü kuşaklı, B kulesinin kuzeydoğu yüzü düz dikey (fotoğraftan). Kuzeybatı yüzleri ve B'nin güneybatısı hiçbir karede net değil; dikey varsayıldı.
 - Halkbank kaidesi: Finans Merkezi karesi ile [bir başka Commons karesinden](https://commons.wikimedia.org/wiki/File:Istanbul_Finance_Center_skyscraper_area.jpg): bej çerçeve, boydan dikey cam, altta geri çekik kat ve kalın kolonlar. Ölçüler gözle.
 
+## Sürülen araç: Togg T10F 4More Kehribar
+- Kehribar bir renk değil, seridir. Resmî karelerden ([Togg](https://togg.com.tr/t10f), [Teknoblog haberi](https://www.teknoblog.com/togg-t10f-kehribar-serisi-ni-tanitti/)) alınanlar: gri gövde, siyah tavan, siyah jant; bakır rengi ayna, yan cam çıtası, amblem ve ön alt çıta. Kareler depoya konmadı.
+- Biçim: Commons'taki CC BY-SA 4.0 kareler, en çok [2233](https://commons.wikimedia.org/wiki/File:Togg_T10F_IAA_2025_DSC_2233.jpg) ve [2236](https://commons.wikimedia.org/wiki/File:Togg_T10F_IAA_2025_DSC_2236.jpg). Yalnız bakıldı, doku olarak kullanılmadı.
+- Ölçü: 4830 × 1881 mm, dingil 2890 mm, lastik 235/50 R19 ([evkx](https://evkx.net/models/togg/t10f/t10f_4more_awd/specifications/), [auto-data](https://www.auto-data.net/en/togg-t10f-88.5-kwh-435hp-awd-55316); arama özetinden, sayfalar açılıp okunmadı). Yükseklik kaynaklarda 1549–1559 mm; 1555 alındı.
+- Varsayım: iz genişliği, boya ve bakır tonları, Kehribar'ın arkadan görünüşü (seriye ait arka kare bulunamadı).
+
 ## İşe yaramayanlar
 - [Panoramax](https://panoramax.xyz/): çevrede 93 kare var (CC BY-SA 4.0, çoğu Nis 2026). Hepsine bakıldı; kamera yola yan bakıyor, kampüs görünmüyor. Yalnız doğu çevresi için kullanılabilir.
 - OpenStreetMap: 211 öğe. Giriş, merdiven, cephe malzemesi ve renk etiketi yok. Dört istinat duvarı kayıtlı; kampüse yakın olanı kuzeydoğuda (x 29–46, y 212–365) ve 10 m yüksek ([way 1080250463](https://www.openstreetmap.org/way/1080250463)). Modelle karşılaştırılmadı.

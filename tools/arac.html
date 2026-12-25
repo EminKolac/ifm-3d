@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>Araç bakışı</title><style>body{margin:0;background:#888}canvas{display:block}</style>
+<script type="module">
+// Aracı tek başına gösterir: ?a=yatay açı&y=yükseklik&r=uzaklık&g=gece
+import * as THREE from 'three'; import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'; import { govde } from '/src/govde.js';
+const q = new URLSearchParams(location.search), n = (k, v) => +(q.get(k) ?? v), r = new THREE.WebGLRenderer({ antialias: true }); r.setSize(innerWidth, innerHeight); r.toneMapping = THREE.ACESFilmicToneMapping; document.body.append(r.domElement);
+const s = new THREE.Scene(); s.background = new THREE.Color('#b9c0c6'); s.environment = new THREE.PMREMGenerator(r).fromScene(new RoomEnvironment(), 0.03).texture; const g = new THREE.DirectionalLight('#fff4e0', 2.5); g.position.set(4, 8, 5); s.add(g);
+const y = new THREE.Mesh(new THREE.PlaneGeometry(60, 60).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#77787a', roughness: 0.95 })); s.add(y);
+const o = govde(); o.G.visible = true; o.isik.visible = false; s.add(o.G); const k = new THREE.PerspectiveCamera(n('f', 28), innerWidth / innerHeight, 0.1, 100), a = n('a', 35) * Math.PI / 180, R = n('r', 9); k.position.set(Math.sin(a) * R, n('y', 1.6), Math.cos(a) * R); k.lookAt(0, n('h', 0.7), 0); r.render(s, k); window.HAZIR = true; window.UCGEN = r.info.render.triangles;
+</script>

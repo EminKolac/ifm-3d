@@ -24,6 +24,7 @@ npm run dev
 | `src/kampus.js` | Kampüs binaları |
 | `src/cephe.js` | Cam, pencere, iç mekân ve gece ışığı |
 | `src/isik.js` | Güneş, gökyüzü, yansıma, ortam gölgesi |
+| `src/surus.js`, `src/govde.js`, `src/togg.glsl.js` | Sürüş, aracın gövdesi ve yüzey ayrıntıları |
 | `src/sehir.js`, `src/cevre.js`, `src/trafik.js` | Yollar, ağaçlar, uzak şehir, araçlar |
 
 ## Doğruluk
@@ -40,7 +41,8 @@ Kampüs binalarının yeri, boyu ve kaynağı tek dosyadadır: `src/binalar.json
 - Cephe ayrıntıları, renkler, kaide boyları ve meydandaki alçak yapıların boyları ölçüm değildir; görüntü ve fotoğrafa bakılarak çizildi.
 - Yerden çekilmiş bir fotoğrafla sınamada Borsa, I, J ve D blokları 5–15 m daha yüksek çıktı. Bu yöntemin kendi hatası da aynı büyüklükte olduğu için veri değiştirilmedi; fark açık duruyor.
 - Ağaçlar: çevre için Meta/WRI ağaç boyu verisi (rastgele üç kesitte 60 işaretin yaklaşık 55'i ağaç); kampüs içinde uyduda tek tek okunan noktalar.
-- Temsilî olanlar: yürüyen insanlar, trafikteki ve sürülen araçlar, banklar ve direkler. Gerçek yerleri bilinmiyor.
+- Sürülen araç Togg T10F 4More Kehribar görünümündedir. Dış ölçüleri yayımlanmış değerlerdir, biçimi fotoğraflara bakılarak kodla çizildi; üretici modeli değildir. Togg ile bağlantımız yok, ad ve amblem sahibine aittir. Plaka (34 IFM 34) kurgudur.
+- Temsilî olanlar: yürüyen insanlar, trafikteki araçlar, banklar ve direkler. Gerçek yerleri bilinmiyor.
 - 10.406 çevre ağacının 9.047'sinin yeri üretilmiştir: ağaçlık, fidanlık ve bahçe sınırları uyduda okundu, içi düzenli aralıkla dolduruldu. Kalanı ağaç boyu verisinden gelir.
 - Kampüsün kuzeyindeki bahçe ve yolların bir bölümü dikeyde sıkışık gelen bir uydu karesinden okunup 1,325 katsayısıyla düzeltildi. Sonuç doğru izdüşümlü karenin üstüne konup gözle kontrol edildi; ölçülmüş bir hata payı yok.
 - Çatı donanımının yeri uydudan okundu, yüksekliği tahmindir.

@@ -41,13 +41,13 @@ export function surus(veri, kot, hat, kampusBos) {
   }
   function ciz(dt) {
     const s = Math.sin(D.a), c = Math.cos(D.a), h = (i, y) => zemin(p.x + s * i - c * y, p.z + c * i + s * y, p.y).y, on = h(1.4, 0), ar = h(-1.4, 0), k = dt ? 1 - Math.exp(-dt * 11) : 1; yunus += (Math.atan2(ar - on, 2.8) - yunus) * k; yatis += (Math.atan2(h(0, 0.8) - h(0, -0.8), 1.6) - D.d * D.v * 0.006 - yatis) * k; p.y += ((on + ar) / 2 - p.y) * k;
-    O.G.position.copy(p); O.G.rotation.copy(E.set(yunus, D.a, yatis)); don += D.v * dt / 0.34; for (const q of O.T) { q.t.rotation.x = don; if (q.on) q.d.rotation.y = -D.d; }
+    O.G.position.copy(p); O.G.rotation.copy(E.set(yunus, D.a, yatis)); don += D.v * dt / 0.359; for (const q of O.T) { q.t.rotation.x = don; if (q.on) q.d.rotation.y = -D.d; }
   }
   // gaz ve direksiyon -1..1; sağa dönüş artı
   function adim(dt, gaz, dir) {
     const yol = (D.yol = zemin(p.x, p.z, p.y).yol), ust = yol ? 36 : 9, geri = gaz < 0 && D.v < 0.5, iv = gaz > 0 ? (D.v < 0 ? 14 : 7.5 * Math.max(0, 1 - D.v / ust)) : geri ? -4 * Math.max(0, 1 + D.v / 7) : 15 * gaz;
     D.v += iv * Math.abs(gaz || 1) * (gaz ? 1 : 0) * dt; D.v -= D.v * (gaz ? 0.03 : 0.45) * dt; if (!yol && Math.abs(D.v) > 9) D.v -= Math.sign(D.v) * 13 * dt; if (!gaz && Math.abs(D.v) < 0.15) D.v = 0;
-    D.d += (dir * 0.56 / (1 + Math.abs(D.v) / 11) - D.d) * Math.min(1, dt * 7); const a = D.a - D.v * Math.tan(D.d) / 2.7 * dt; ileri.set(Math.sin(a), 0, Math.cos(a)); const x = p.x + ileri.x * D.v * dt, z = p.z + ileri.z * D.v * dt; D.carp = 0;
+    D.d += (dir * 0.56 / (1 + Math.abs(D.v) / 11) - D.d) * Math.min(1, dt * 7); const a = D.a - D.v * Math.tan(D.d) / 2.89 * dt; ileri.set(Math.sin(a), 0, Math.cos(a)); const x = p.x + ileri.x * D.v * dt, z = p.z + ileri.z * D.v * dt; D.carp = 0;
     if (!sigar(p.x, p.z, D.a) || sigar(x, z, a)) { p.x = x; p.z = z; D.a = a; } else if (sigar(x, p.z, D.a)) { p.x = x; D.v *= 1 - 2.5 * dt; } else if (sigar(p.x, z, D.a)) { p.z = z; D.v *= 1 - 2.5 * dt; } else { D.carp = Math.abs(D.v); D.v *= -0.25; }
     ciz(dt); const g = ortak.uGece.value; O.on.color.set('#fff3d8').multiplyScalar(0.8 + 5 * g); O.arka.color.set(gaz < 0 && D.v > 0 ? '#ff2a18' : '#c01810').multiplyScalar(gaz < 0 && D.v > 0 ? 2.2 + 3 * g : 0.9 + 1.8 * g); O.isik.material.opacity = 0.55 * g; O.isik.visible = g > 0.05;
   }

@@ -150,3 +150,5 @@ Arazi dokusu yenilendi; kuş bakışında leke kalmadı (B14). Bu sürüm yeni o
 
 ## Yedinci ölçümden sonra eklenenler (2026-12-24)
 Dokunmatik kolla yürüyüş, araçla gezme, mini harita, keşif kartları, açılış uçuşu ve motor sesi eklendi. Bunların ölçütte karşılığı yok, puanı değiştirmez. Sabit karelere tek etkisi, üst üste binen yolların 0 ile 12 cm arasında ayrılmasıdır; kör oylama yinelenmedi. Sınama: `tools/gezi_bak.mjs`. Gerçek telefonda ve Safari'de denenmedi; telefon sonuçları Chrome'un telefon öykünmesindendir.
+
+2026-12-25: sürülen araç Togg T10F 4More Kehribar oldu, plakası 34 IFM 34. Araç yalnız sürüşte görünür; sabit kareler ve puan değişmez.
