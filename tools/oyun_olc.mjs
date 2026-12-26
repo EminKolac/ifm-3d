@@ -6,7 +6,7 @@ import { execFileSync } from 'node:child_process';
 const url = process.argv[2] ?? 'http://localhost:5199/', w = (n) => new Promise((r) => setTimeout(r, n)), S = {}, hata = [];
 const de = (id, ok, ek) => { S[id] = { sonuc: ok ? 'GEÇTİ' : 'KALDI', olcum: String(ek) }; console.log(ok ? 'GEÇTİ' : 'KALDI', id, ek); };
 const ac = async (ek = {}) => { const b = await puppeteer.launch({ executablePath: '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome', headless: true, args: ['--use-angle=metal', '--ignore-gpu-blocklist', '--js-flags=--expose-gc', '--enable-precise-memory-info'] }), p = await b.newPage(); p.on('pageerror', (e) => hata.push(e.message)); await p.setViewport({ width: 1280, height: 720 }); if (ek.once) await ek.once(p); await git(p); return { b, p }; };
-const git = async (p) => { if (p.url().startsWith('http')) await p.reload(); else await p.goto(url + '#siluet'); await p.waitForFunction(() => window.IFM?.OYUN && performance.getEntriesByName('hazir').length, { timeout: 60000 }); await w(800); };
+const git = async (p) => { const aç = () => (p.url().startsWith('http') ? p.reload() : p.goto(url + '#siluet')); try { await aç(); } catch (e) { console.log('sayfa açılışı yinelendi:', e.message); await w(3000); await aç(); } await p.waitForFunction(() => window.IFM?.OYUN && performance.getEntriesByName('hazir').length, { timeout: 60000 }); await w(800); };
 
 // Deneme sürücüsü yalnız oyuncunun verebileceği girdiyi verir. usta: 1 iyi, 0 acemi (boost yok, virajda %70 hız)
 const kur = () => {
