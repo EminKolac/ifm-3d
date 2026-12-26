@@ -1,27 +1,27 @@
 # Oyun ufku ve ölçütü
 
-**Bugün: 20 / 100** (2026-12-26, canlı sitede ölçüldü). On alan, kırk madde, her biri 2,5 puan. Bir madde ya geçer ya kalır.
+**Bugün: 40 / 100** (2026-12-26, canlı sitede ölçüldü). On alan, kırk madde, her biri 2,5 puan. Bir madde ya geçer ya kalır.
 
 Bu puan `BENCHMARK.md`'deki 100 puandan ayrıdır. Oradaki kampüs modelinin gerçeğe benzerliğini, buradaki oyunu ölçer.
 
 | Alan | Bugün | İş |
 |---|---|---|
-| A. Sürüş hissi | 2 / 4 | orta |
-| B. Yarış ve rakipler | 1 / 4 | orta |
-| C. Çarpışma ve trafik | 0 / 4 | büyük |
-| D. İlerleme ve ödül | 1 / 4 | orta |
-| E. Gerçek şehir görevleri | 0 / 4 | orta |
+| A. Sürüş hissi | 3 / 4 | orta |
+| B. Yarış ve rakipler | 2 / 4 | orta |
+| C. Çarpışma ve trafik | 1 / 4 | büyük |
+| D. İlerleme ve ödül | 2 / 4 | orta |
+| E. Gerçek şehir görevleri | 1 / 4 | orta |
 | F. Tekrar oynama ve paylaşma | 0 / 4 | orta |
 | G. Yaşayan şehir | 1 / 4 | büyük |
 | H. Ses ve müzik | 1 / 4 | orta |
-| I. İlk dakika ve erişim | 1 / 4 | küçük |
-| J. Akıcılık ve sağlamlık | 1 / 4 | küçük |
+| I. İlk dakika ve erişim | 2 / 4 | küçük |
+| J. Akıcılık ve sağlamlık | 3 / 4 | küçük |
 
 ## Sıra
 | Aşama | Amaç | Maddeler | Bitince puan |
 |---|---|---|---|
-| Bugün | | A1, A2, B2, D1, G2, H1, I1, J1 | 20 |
-| 1. Adil ve sağlam | Kazanılabilen yarış, birbirine girmeyen araçlar, oyun kolu, kaybolmayan kayıt | B1, C2, A3, D2, E4, I3, J2, J3 | 40 |
+| Bugün | | A1, A2, A3, B1, B2, C2, D1, D2, E4, G2, H1, I1, I3, J1, J2, J3 | 40 |
+| 1. Adil ve sağlam (bitti) | Kazanılabilen yarış, birbirine girmeyen araçlar, oyun kolu, kaybolmayan kayıt | B1, C2, A3, D2, E4, I3, J2, J3 | 40 |
 | 2. Bir daha oynatan | Yeni araçlar, yarış türleri, ödüller, hayalet ve meydan okuma bağlantısı, müzik | A4, B3, B4, C4, D3, D4, F1, F2, H2, H4, I2 | 67.5 |
 | 3. Yaşayan İstanbul | Gerçek duraklarla görevler, ışıkta duran trafik, yağmur, otobüs, yayalar | C1, C3, E1, E2, E3, F3, F4, G1, G3, G4, H3 | 95 |
 | 4. Gerçek insan, gerçek telefon | Beş oyuncu denemesi, iPhone ve Android ölçümü | I4, J4 | 100 |
@@ -29,10 +29,9 @@ Bu puan `BENCHMARK.md`'deki 100 puandan ayrıdır. Oradaki kampüs modelinin ger
 Aşama puanı, o aşamanın bütün maddeleri geçerse ulaşılacak değerdir; söz değil hedeftir.
 
 ## Bilinen kusurlar
-- Ihlamur Bulvarı'nın kampüs yanındaki bir birleşiminde araç birkaç metre boyunca yola yaklaşık 1 m gömülüyor. Kampüs Turu ve Büyük Tur buradan geçer. VakıfBank yanındaki ikinci bir noktada da üst üste iki yol yüzeyi var, orada gömülme görülmedi. Aşama 1'de düzeltilmeli.
-- Her yarışta başlangıç takının dokuları bellekte kalıyor (J3).
+- Ataşehir Turu'nun bir kavşağında iki yol yüzeyi arasında 34 cm fark kaldı; araç orada tekerleğine kadar gömülebilir.
 
-Bu ölçütü kurarken bulunup düzeltilen hata: trafik zamanla donuyordu (5 dakika sonra 760 aracın 613'ü duruyordu) ve duran araçlar yarış yolunu kapatıyordu. Bir ölçüm koşusunda 30 yarışın 12'si bu yüzden bitmedi. Düzeltmeden sonra 15 dakikanın sonunda takılı araç yok.
+Aşama 1'de düzelenler: trafik zamanla donuyordu (5 dakika sonra 760 aracın 613'ü duruyordu) ve bir ölçümde 30 yarışın 12'si bu yüzden bitmedi; Ihlamur Bulvarı'ndaki birleşimde araç yola 1 m gömülüyordu; başlangıç takı her yarışta bellekte kalıyordu.
 
 ## Kullanıcının kararı gerekenler
 - **Müzik:** tarayıcıda üretilen ücretsiz müzik ya da lisansı alınmış parçalar (ücretli olabilir).
@@ -41,15 +40,15 @@ Bu ölçütü kurarken bulunup düzeltilen hata: trafik zamanla donuyordu (5 dak
 - **Deneme:** beş oyuncu ve en az bir iPhone ile bir Android gerekir.
 
 ## A. Sürüş hissi
-Drift, boost, zıplama ve üç kamera var. Tek araç, yalnız klavye ve dokunmatik.
+Drift, boost, zıplama ve üç kamera var. Klavye, dokunmatik ve oyun koluyla sürülür. Tek araç.
 
-Eklenebilir: Oyun kolu: analog gaz ve direksiyon, titreşim; farklı huylu araçlar (hafif ve kaygan, ağır ve tok); araç ayarı: drift ya da tutuş ağırlıklı; tuşları değiştirme.
+Eklenebilir: Direksiyon seti desteği; farklı huylu araçlar (hafif ve kaygan, ağır ve tok); araç ayarı: drift ya da tutuş ağırlıklı; tuşları değiştirme.
 
 | | Ölçüt | Sonuç | Ölçülen |
 |---|---|---|---|
 | A1 | Direksiyon tuşuna basınca araç en geç 3 karede dönmeye başlar | **geçti** | 7 denemede 3, 3, 3, 3, 3, 3, 3 kare |
 | A2 | 0–100 km/s en çok 4,5 sn; drift 15° üstünde en az 1 sn; bırakınca en çok 1,5 sn'de toparlar | **geçti** | 0–100 3.78 sn; drift 2.00 sn, en çok 32°; toparlama 0.62 sn |
-| A3 | Oyun koluyla sürülür: yarım basılan gaz, tam gazdan yavaş hızlandırır | kaldı | yarım gaz 0, tam gaz 0 km/s |
+| A3 | Oyun koluyla sürülür: yarım basılan gaz, tam gazdan yavaş hızlandırır | **geçti** | yarım gaz 21, tam gaz 43 km/s |
 | A4 | En az 3 araç; en hızlı ve en yavaşın 0–100 süresi arasında en az 0,5 sn | kaldı | tek araç var |
 
 ## B. Yarış ve rakipler
@@ -59,37 +58,37 @@ Eklenebilir: Zamana karşı, drift puanı ve eleme yarışları; kolay, orta, zo
 
 | | Ölçüt | Sonuç | Ölçülen |
 |---|---|---|---|
-| B1 | Denge: iyi süren deneme sürücüsü 15 yarışın 5–12'sini kazanır, acemi olan hiçbirini kazanmaz | kaldı | iyi sürücü 1/15 kazandı (sıralar 333324144324432), acemi 0/15 (444444444444444); bitmeyen 0 |
-| B2 | Çekişme: yarış başına ortanca en az 4 sıra değişimi, bitişte ilk ile son arasında ortanca en çok 8 sn | **geçti** | ortanca 9 sıra değişimi, ilk-son farkı 1.5 sn |
+| B1 | Denge: iyi süren deneme sürücüsü 15 yarışın 5–12'sini kazanır, acemi olan hiçbirini kazanmaz | **geçti** | iyi sürücü 9/15 kazandı (sıralar 122111122121211), acemi 0/15 (444444444444444); bitmeyen 0 |
+| B2 | Çekişme: yarış başına ortanca en az 4 sıra değişimi, bitişte ilk ile son arasında ortanca en çok 8 sn | **geçti** | ortanca 5 sıra değişimi, ilk-son farkı 2.2 sn |
 | B3 | En az 3 yarış türü | kaldı | yalnız tur yarışı var |
 | B4 | En az 3 zorluk; aynı sürücünün kazanma oranı zorlukla düşer | kaldı | tek zorluk var |
 
 ## C. Çarpışma ve trafik
-Trafik önündeki araca göre yavaşlar, çarpınca savrulur, direk devrilir. Işıklar yalnız görüntü.
+Trafik önündeki araca göre yavaşlar, çarpınca savrulur, savrulan araç başkasını da iter, direk devrilir. Işıklar yalnız görüntü.
 
-Eklenebilir: Trafik ışığına ve kavşağa uyan araçlar; zincirleme kaza; ezilen kaporta, kırılan far; polis kovalamacası (kurgu).
+Eklenebilir: Trafik ışığına ve kavşağa uyan araçlar; kaza yerinden kaçınıp şerit değiştiren araçlar; ezilen kaporta, kırılan far; polis kovalamacası (kurgu).
 
 | | Ölçüt | Sonuç | Ölçülen |
 |---|---|---|---|
-| C1 | Kendi hâlindeki trafikte 60 sn boyunca iç içe geçen araç yok | kaldı | 60 sn'de 760 araçtan 182 farklı çift iç içe geçti |
-| C2 | Çarpılıp savrulan araç başka bir aracın içine girmez (20 çarpmada 0) | kaldı | 20 çarpmanın 7 tanesinde |
+| C1 | Kendi hâlindeki trafikte 60 sn boyunca iç içe geçen araç yok | kaldı | 60 sn'de 760 araçtan 171 farklı çift iç içe geçti |
+| C2 | Çarpılıp savrulan araç başka bir aracın içine girmez (20 çarpmada 0) | **geçti** | 20 çarpmanın 0 tanesinde |
 | C3 | Araçlar kırmızı ışıkta durur | kaldı | trafik ışığa bakmıyor |
 | C4 | Sert çarpma araçta görünür iz bırakır | kaldı | hasar görünmüyor |
 
 ## D. İlerleme ve ödül
-Yalnız en iyi puan ve en iyi süre saklanır.
+En iyi puan, en iyi süre ve keşfedilen yapılar saklanır. Ödül yok.
 
 Eklenebilir: Yarış kazandıkça açılan araç, renk ve jant; parkur başına üç yıldız; başarımlar; günün parkuru.
 
 | | Ölçüt | Sonuç | Ölçülen |
 |---|---|---|---|
-| D1 | En iyi süre sayfa kapanıp açılınca durur | **geçti** | 3 yarışın 3'ü kaydedildi, son süre (112.85 sn) yeniden açılınca menüde |
-| D2 | Keşfedilen yapılar sayfa kapanıp açılınca durur | kaldı | açılıştan sonra 0 yapı kayıtlı |
+| D1 | En iyi süre sayfa kapanıp açılınca durur | **geçti** | 3 yarışın 3'ü kaydedildi, son süre (120.32 sn) yeniden açılınca menüde |
+| D2 | Keşfedilen yapılar sayfa kapanıp açılınca durur | **geçti** | açılıştan sonra 1 yapı kayıtlı |
 | D3 | Oynayarak açılan en az 3 araç ya da parça | kaldı | açılan bir şey yok |
 | D4 | En az 12 başarım | kaldı | başarım yok |
 
 ## E. Gerçek şehir görevleri
-Yanından geçince yapının adı ve boyu çıkar. Görev yok.
+Yanından geçince yapının adı, boyu ve kaynağı çıkar. Görev yok.
 
 Eklenebilir: Gerçek duraklar arasında yolcu taşıma; bina bilmece turu: kat ve yükseklikten yapıyı bul; süreli teslimat: sokak adını oku, bul; iFM rehberli turu.
 
@@ -98,7 +97,7 @@ Eklenebilir: Gerçek duraklar arasında yolcu taşıma; bina bilmece turu: kat v
 | E1 | En az 10 görev; her birinin yeri OSM kimliğine ya da binalar.json kaydına bağlı | kaldı | görev yok |
 | E2 | En az 5 gerçek durağı sırayla dolaşan bir hat görevi | kaldı | görev yok |
 | E3 | En az 15 gerçek yapı keşfedilebilir | kaldı | 10 yapı |
-| E4 | Keşif kartı bilginin kaynağını da gösterir | kaldı | kartta yazan: Keşfedilen 1 / 10 / Halkbank Genel Müdürlük / 208 m, 46 kat |
+| E4 | Keşif kartı bilginin kaynağını da gösterir | **geçti** | kartta yazan: Keşfedilen 1 / 10 / Halkbank Genel Müdürlük / 208 m, 46 kat, kaynak: skyscrapercenter.com |
 
 ## F. Tekrar oynama ve paylaşma
 Yok. Yalnız kendi rekorun.
@@ -120,7 +119,7 @@ Eklenebilir: Yağmur: ıslak yansıma, düşen tutuş; sis ve kar; araçtan kaç
 | | Ölçüt | Sonuç | Ölçülen |
 |---|---|---|---|
 | G1 | Yağmur: yol görünür biçimde ıslanır, tutuş en az %15 düşer | kaldı | hava durumu yok |
-| G2 | Gece ve gündüz arasında ışıklar gerçekten değişir | **geçti** | ortalama parlaklık gündüz 178, gece 90 |
+| G2 | Gece ve gündüz arasında ışıklar gerçekten değişir | **geçti** | ortalama parlaklık gündüz 179, gece 90 |
 | G3 | Yayalar yaklaşan araçtan kaçar, araç içlerinden geçmez | kaldı | yayalar araca tepki vermiyor |
 | G4 | En az bir otobüs gerçek duraklarda durur | kaldı | otobüs hattı yok |
 
@@ -145,19 +144,19 @@ Eklenebilir: Oynatarak öğreten 60 saniyelik başlangıç; tek parmakla sürü�
 |---|---|---|---|
 | I1 | Siteyi açan kişi en çok 3 tıkla yarışta | **geçti** | 3 tık |
 | I2 | Öğretici: drift, boost ve makası yaptırarak öğretir, atlanabilir | kaldı | öğretici yok |
-| I3 | "Hareketi azalt" açıkken trafik akar ama ekran sarsılmaz | kaldı | 1,5 sn'de hareket eden trafik aracı: 0 |
+| I3 | "Hareketi azalt" açıkken trafik akar ama ekran sarsılmaz | **geçti** | 1,5 sn'de hareket eden trafik aracı: 760 |
 | I4 | İlk kez oynayan 5 kişiden 4'ü yardımsız bir yarış bitirir ve kendiliğinden ikincisini başlatır | ölçülmedi | gerçek oyuncu gerekiyor |
 
 ## J. Akıcılık ve sağlamlık
-Masaüstünde akıcı, internet yokken açılmaz. Gerçek telefonda hiç denenmedi.
+Masaüstünde akıcı, bir kez açıldıktan sonra internetsiz de açılır. Gerçek telefonda hiç denenmedi.
 
-Eklenebilir: Çevrimdışı açılma ve ana ekrana ekleme; telefon için ayrı grafik düzeyi; yarışı duraklatma; kaldığı yerden sürdürme.
+Eklenebilir: Ana ekrana ekleme; telefon için ayrı grafik düzeyi; yarışı duraklatma; kaldığı yerden sürdürme.
 
 | | Ölçüt | Sonuç | Ölçülen |
 |---|---|---|---|
-| J1 | Yarışta iki koşunun ikisinde de en az 58 fps, karelerin %95'i en çok 20 ms | **geçti** | 60.0 fps, p95 17.8 ms; 60.0 fps, p95 17.8 ms |
-| J2 | Bir kez açıldıktan sonra internetsiz açılır | kaldı | internetsiz açılmadı |
-| J3 | Arka arkaya 5 yarıştan sonra bellek ve ekran kartı nesneleri en çok %10 artar | kaldı | bellek 325→325 MB, geometri 314→334, doku 67→77 |
+| J1 | Yarışta iki koşunun ikisinde de en az 58 fps, karelerin %95'i en çok 20 ms | **geçti** | 59.9 fps, p95 18.2 ms; 60.0 fps, p95 17.5 ms |
+| J2 | Bir kez açıldıktan sonra internetsiz açılır | **geçti** | internetsiz açıldı |
+| J3 | Arka arkaya 5 yarıştan sonra bellek ve ekran kartı nesneleri en çok %10 artar | **geçti** | bellek 326→326 MB, geometri 302→302, doku 61→61 |
 | J4 | Gerçek iPhone ve Android'de 10 dk sürüşte en az 45 fps | ölçülmedi | gerçek telefon gerekiyor |
 
 ## Nasıl ölçülür

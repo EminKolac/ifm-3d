@@ -1,8 +1,8 @@
 {
  "tarih": "2026-12-26",
  "adres": "https://eminkolac.github.io/ifm-3d/",
- "puan": 20,
- "gecen": 8,
+ "puan": 40,
+ "gecen": 16,
  "sonuc": {
   "I1": {
    "sonuc": "GEÇTİ",
@@ -17,16 +17,16 @@
    "olcum": "0–100 3.78 sn; drift 2.00 sn, en çok 32°; toparlama 0.62 sn"
   },
   "A3": {
-   "sonuc": "KALDI",
-   "olcum": "yarım gaz 0, tam gaz 0 km/s"
+   "sonuc": "GEÇTİ",
+   "olcum": "yarım gaz 21, tam gaz 43 km/s"
   },
   "C1": {
    "sonuc": "KALDI",
-   "olcum": "60 sn'de 760 araçtan 182 farklı çift iç içe geçti"
+   "olcum": "60 sn'de 760 araçtan 171 farklı çift iç içe geçti"
   },
   "C2": {
-   "sonuc": "KALDI",
-   "olcum": "20 çarpmanın 7 tanesinde"
+   "sonuc": "GEÇTİ",
+   "olcum": "20 çarpmanın 0 tanesinde"
   },
   "E3": {
    "sonuc": "KALDI",
@@ -34,31 +34,31 @@
   },
   "G2": {
    "sonuc": "GEÇTİ",
-   "olcum": "ortalama parlaklık gündüz 178, gece 90"
+   "olcum": "ortalama parlaklık gündüz 179, gece 90"
   },
   "E4": {
-   "sonuc": "KALDI",
-   "olcum": "kartta yazan: Keşfedilen 1 / 10 | Halkbank Genel Müdürlük | 208 m, 46 kat"
+   "sonuc": "GEÇTİ",
+   "olcum": "kartta yazan: Keşfedilen 1 / 10 | Halkbank Genel Müdürlük | 208 m, 46 kat, kaynak: skyscrapercenter.com"
   },
   "D1": {
    "sonuc": "GEÇTİ",
-   "olcum": "3 yarışın 3'ü kaydedildi, son süre (112.85 sn) yeniden açılınca menüde"
+   "olcum": "3 yarışın 3'ü kaydedildi, son süre (120.32 sn) yeniden açılınca menüde"
   },
   "D2": {
-   "sonuc": "KALDI",
-   "olcum": "açılıştan sonra 0 yapı kayıtlı"
+   "sonuc": "GEÇTİ",
+   "olcum": "açılıştan sonra 1 yapı kayıtlı"
   },
   "J3": {
-   "sonuc": "KALDI",
-   "olcum": "bellek 325→325 MB, geometri 314→334, doku 67→77"
+   "sonuc": "GEÇTİ",
+   "olcum": "bellek 326→326 MB, geometri 302→302, doku 61→61"
   },
   "B1": {
-   "sonuc": "KALDI",
-   "olcum": "iyi sürücü 1/15 kazandı (sıralar 333324144324432), acemi 0/15 (444444444444444); bitmeyen 0"
+   "sonuc": "GEÇTİ",
+   "olcum": "iyi sürücü 9/15 kazandı (sıralar 122111122121211), acemi 0/15 (444444444444444); bitmeyen 0"
   },
   "B2": {
    "sonuc": "GEÇTİ",
-   "olcum": "ortanca 9 sıra değişimi, ilk-son farkı 1.5 sn"
+   "olcum": "ortanca 5 sıra değişimi, ilk-son farkı 2.2 sn"
   },
   "H1": {
    "sonuc": "GEÇTİ",
@@ -69,16 +69,16 @@
    "olcum": "yön bilgisi taşıyan ses yok"
   },
   "I3": {
-   "sonuc": "KALDI",
-   "olcum": "1,5 sn'de hareket eden trafik aracı: 0"
+   "sonuc": "GEÇTİ",
+   "olcum": "1,5 sn'de hareket eden trafik aracı: 760"
   },
   "J2": {
-   "sonuc": "KALDI",
-   "olcum": "internetsiz açılmadı"
+   "sonuc": "GEÇTİ",
+   "olcum": "internetsiz açıldı"
   },
   "J1": {
    "sonuc": "GEÇTİ",
-   "olcum": "60.0 fps, p95 17.8 ms; 60.0 fps, p95 17.8 ms"
+   "olcum": "59.9 fps, p95 18.2 ms; 60.0 fps, p95 17.5 ms"
   },
   "A4": {
    "sonuc": "KALDI",
@@ -170,137 +170,137 @@
    {
     "id": "kampus",
     "bitti": true,
-    "sira": 3,
-    "sure": 112.2,
-    "degisim": 3,
+    "sira": 1,
+    "sure": 113.3,
+    "degisim": 5,
     "geri": 0,
-    "yayilma": 1
-   },
-   {
-    "id": "kampus",
-    "bitti": true,
-    "sira": 3,
-    "sure": 114.3,
-    "degisim": 9,
-    "geri": 0,
-    "yayilma": 1
-   },
-   {
-    "id": "kampus",
-    "bitti": true,
-    "sira": 3,
-    "sure": 114,
-    "degisim": 9,
-    "geri": 0,
-    "yayilma": 1
-   },
-   {
-    "id": "kampus",
-    "bitti": true,
-    "sira": 3,
-    "sure": 114.1,
-    "degisim": 13,
-    "geri": 0,
-    "yayilma": 1
+    "yayilma": 1.7
    },
    {
     "id": "kampus",
     "bitti": true,
     "sira": 2,
-    "sure": 112.1,
+    "sure": 113.5,
     "degisim": 6,
     "geri": 0,
-    "yayilma": 1.1
+    "yayilma": 1.5
    },
    {
-    "id": "atasehir",
+    "id": "kampus",
     "bitti": true,
-    "sira": 4,
-    "sure": 130.9,
+    "sira": 2,
+    "sure": 113.6,
     "degisim": 4,
-    "geri": 3,
-    "yayilma": 10.4
+    "geri": 0,
+    "yayilma": 1.5
+   },
+   {
+    "id": "kampus",
+    "bitti": true,
+    "sira": 1,
+    "sure": 112.5,
+    "degisim": 3,
+    "geri": 0,
+    "yayilma": 2.4
+   },
+   {
+    "id": "kampus",
+    "bitti": true,
+    "sira": 1,
+    "sure": 113.1,
+    "degisim": 5,
+    "geri": 0,
+    "yayilma": 1.5
    },
    {
     "id": "atasehir",
     "bitti": true,
     "sira": 1,
-    "sure": 119.3,
-    "degisim": 9,
+    "sure": 124.3,
+    "degisim": 15,
     "geri": 0,
-    "yayilma": 1.3
+    "yayilma": 2.5
    },
    {
     "id": "atasehir",
     "bitti": true,
-    "sira": 4,
-    "sure": 121.7,
-    "degisim": 12,
+    "sira": 1,
+    "sure": 118,
+    "degisim": 11,
     "geri": 0,
     "yayilma": 2.4
    },
    {
     "id": "atasehir",
     "bitti": true,
-    "sira": 4,
-    "sure": 126.3,
+    "sira": 2,
+    "sure": 116.1,
     "degisim": 6,
+    "geri": 0,
+    "yayilma": 2.9
+   },
+   {
+    "id": "atasehir",
+    "bitti": true,
+    "sira": 2,
+    "sure": 118,
+    "degisim": 4,
     "geri": 0,
     "yayilma": 2
    },
    {
     "id": "atasehir",
     "bitti": true,
-    "sira": 3,
-    "sure": 115.3,
-    "degisim": 15,
+    "sira": 1,
+    "sure": 118.3,
+    "degisim": 11,
+    "geri": 1,
+    "yayilma": 2.2
+   },
+   {
+    "id": "buyuk",
+    "bitti": true,
+    "sira": 2,
+    "sure": 117.3,
+    "degisim": 6,
     "geri": 0,
     "yayilma": 2
    },
    {
     "id": "buyuk",
     "bitti": true,
-    "sira": 2,
-    "sure": 115.3,
-    "degisim": 6,
-    "geri": 0,
-    "yayilma": 1.5
-   },
-   {
-    "id": "buyuk",
-    "bitti": true,
-    "sira": 4,
-    "sure": 121.3,
-    "degisim": 10,
-    "geri": 0,
-    "yayilma": 4.6
-   },
-   {
-    "id": "buyuk",
-    "bitti": true,
-    "sira": 4,
-    "sure": 118.1,
-    "degisim": 8,
-    "geri": 0,
-    "yayilma": 3.5
-   },
-   {
-    "id": "buyuk",
-    "bitti": true,
-    "sira": 3,
-    "sure": 119.1,
+    "sira": 1,
+    "sure": 117.4,
     "degisim": 5,
     "geri": 0,
-    "yayilma": 4.5
+    "yayilma": 2.2
    },
    {
     "id": "buyuk",
     "bitti": true,
     "sira": 2,
-    "sure": 114.4,
-    "degisim": 12,
+    "sure": 119.5,
+    "degisim": 8,
+    "geri": 1,
+    "yayilma": 1.7
+   },
+   {
+    "id": "buyuk",
+    "bitti": true,
+    "sira": 1,
+    "sure": 115.1,
+    "degisim": 3,
     "geri": 0,
-    "yayilma": 1.3
+    "yayilma": 2.2
+   },
+   {
+    "id": "buyuk",
+    "bitti": true,
+    "sira": 1,
+    "sure": 117.1,
+    "degisim": 3,
+    "geri": 0,
+    "yayilma": 2.4
    }
   ],
   "acemi": [
@@ -311,7 +311,7 @@
     "sure": 147.8,
     "degisim": 0,
     "geri": 0,
-    "yayilma": 26.4
+    "yayilma": 17.9
    },
    {
     "id": "kampus",
@@ -320,7 +320,7 @@
     "sure": 147.8,
     "degisim": 0,
     "geri": 0,
-    "yayilma": 26.4
+    "yayilma": 17.9
    },
    {
     "id": "kampus",
@@ -329,7 +329,7 @@
     "sure": 147.8,
     "degisim": 0,
     "geri": 0,
-    "yayilma": 26.4
+    "yayilma": 17.9
    },
    {
     "id": "kampus",
@@ -338,7 +338,7 @@
     "sure": 147.8,
     "degisim": 0,
     "geri": 0,
-    "yayilma": 26.4
+    "yayilma": 17.9
    },
    {
     "id": "kampus",
@@ -347,52 +347,79 @@
     "sure": 147.8,
     "degisim": 0,
     "geri": 0,
-    "yayilma": 26.4
+    "yayilma": 17.9
    },
    {
     "id": "atasehir",
     "bitti": true,
     "sira": 4,
-    "sure": 154.1,
+    "sure": 157.5,
     "degisim": 0,
     "geri": 0,
-    "yayilma": 28.2
+    "yayilma": 26.7
    },
    {
     "id": "atasehir",
     "bitti": true,
     "sira": 4,
-    "sure": 147.7,
+    "sure": 150.1,
+    "degisim": 0,
+    "geri": 0,
+    "yayilma": 16.7
+   },
+   {
+    "id": "atasehir",
+    "bitti": true,
+    "sira": 4,
+    "sure": 149.6,
+    "degisim": 0,
+    "geri": 0,
+    "yayilma": 18.3
+   },
+   {
+    "id": "atasehir",
+    "bitti": true,
+    "sira": 4,
+    "sure": 151,
+    "degisim": 0,
+    "geri": 0,
+    "yayilma": 20.1
+   },
+   {
+    "id": "atasehir",
+    "bitti": true,
+    "sira": 4,
+    "sure": 149.8,
+    "degisim": 0,
+    "geri": 0,
+    "yayilma": 18.8
+   },
+   {
+    "id": "buyuk",
+    "bitti": true,
+    "sira": 4,
+    "sure": 150.6,
     "degisim": 0,
     "geri": 0,
     "yayilma": 20.4
    },
    {
-    "id": "atasehir",
+    "id": "buyuk",
     "bitti": true,
     "sira": 4,
-    "sure": 149.4,
+    "sure": 150.1,
     "degisim": 0,
     "geri": 0,
-    "yayilma": 20.7
+    "yayilma": 19.5
    },
    {
-    "id": "atasehir",
+    "id": "buyuk",
     "bitti": true,
     "sira": 4,
-    "sure": 151.8,
+    "sure": 148,
     "degisim": 0,
     "geri": 0,
-    "yayilma": 26
-   },
-   {
-    "id": "atasehir",
-    "bitti": true,
-    "sira": 4,
-    "sure": 148.2,
-    "degisim": 0,
-    "geri": 0,
-    "yayilma": 21.2
+    "yayilma": 17.2
    },
    {
     "id": "buyuk",
@@ -401,16 +428,7 @@
     "sure": 147.7,
     "degisim": 0,
     "geri": 0,
-    "yayilma": 22
-   },
-   {
-    "id": "buyuk",
-    "bitti": true,
-    "sira": 4,
-    "sure": 147.7,
-    "degisim": 0,
-    "geri": 0,
-    "yayilma": 25.5
+    "yayilma": 17.4
    },
    {
     "id": "buyuk",
@@ -419,25 +437,7 @@
     "sure": 147.8,
     "degisim": 0,
     "geri": 0,
-    "yayilma": 25.8
-   },
-   {
-    "id": "buyuk",
-    "bitti": true,
-    "sira": 4,
-    "sure": 149.1,
-    "degisim": 0,
-    "geri": 0,
-    "yayilma": 27
-   },
-   {
-    "id": "buyuk",
-    "bitti": true,
-    "sira": 4,
-    "sure": 148.1,
-    "degisim": 0,
-    "geri": 0,
-    "yayilma": 23.8
+    "yayilma": 17.3
    }
   ]
  },
