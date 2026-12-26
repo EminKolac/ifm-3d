@@ -81,13 +81,25 @@ const yolMalzemesi = () => {
   }; return m;
 };
 
+// Aynı düğümden ayrılan iki yol, yüzeyleri üst üste bindiği sürece aynı kotta gider; alttaki yol sonra kendi eğimine iner
+function catallar(R, kot) {
+  const U = new Map(), boy = (q, k) => kot(q[k][0], q[k][1]) + q[k][2]; for (const r of R) { if (r.tip > 13 || r.w < 5) continue; for (const bas of [true, false]) { const k = anahtar(bas ? r.q[0] : r.q.at(-1)); if (!U.has(k)) U.set(k, []); U.get(k).push({ r, bas }); } }
+  const sik = (q) => { const o = [q[0]]; let u = 0; for (let i = 1; i < q.length; i++) { const l = uz(q[i - 1], q[i]), n = u < 60 ? Math.max(1, Math.ceil(l / 3)) : 1; for (let k = 1; k <= n; k++) { const t = k / n, p = [0, 1].map((m) => q[i - 1][m] + (q[i][m] - q[i - 1][m]) * t); o.push(k === n ? [...q[i]] : [...p, boy(q, i - 1) + (boy(q, i) - boy(q, i - 1)) * t - kot(...p)]); } u += l; } return o; };
+  const en = (q, x, y) => { let e = null, u = 0; for (let i = 1; i < q.length && u < 60; i++) { const a = q[i - 1], b = q[i], l = uz(a, b) || 1, t = Math.max(0, Math.min(1, ((x - a[0]) * (b[0] - a[0]) + (y - a[1]) * (b[1] - a[1])) / (l * l))), m = Math.hypot(a[0] + (b[0] - a[0]) * t - x, a[1] + (b[1] - a[1]) * t - y); if (!e || m < e.m) e = { m, u: u + l * t, z: boy(q, i - 1) + (boy(q, i) - boy(q, i - 1)) * t }; u += l; } return e; };
+  const is = []; for (const L of U.values()) if (L.length > 1) for (const { r, bas } of L) {
+    const yon = (e) => (e.bas ? e.r.q : [...e.r.q].reverse()), q = sik(yon({ r, bas })), K = L.filter((e) => e.r !== r).map((e) => ({ q: yon(e), w: e.r.w })); let u = 0, ek = 0, buyuk = 0; const E = q.map((a, i) => { const l = i ? uz(q[i - 1], a) : 0; u += l; ek = Math.max(0, ek - l * 0.1); if (u < 60) for (const k of K) { const e = en(k.q, a[0], a[1]); if (e && e.u > 1 && e.m < (r.w + k.w) / 2) ek = Math.max(ek, Math.min(3, e.z - boy(q, i))); } buyuk = Math.max(buyuk, ek); return ek; });
+    if (buyuk > 0.15) { E[0] = 0; if (q.length > 2 && E.at(-1) > 0.02) for (let i = q.length - 1, v = 0; i > 0 && E[i] > v; i--) { E[i] = v; v += uz(q[i], q[i - 1]) * 0.14; } is.push([r, bas, q.map((a, i) => [a[0], a[1], a[2] + E[i]])]); } }
+  for (const [r, bas, q] of is) { if (r.catal) continue; r.catal = true; r.q = bas ? q : q.reverse(); }
+}
+
 export function yollar(veri, kot, ek) {
   const p = [], n = [], uv = [], k = [], iz = [], ix = [], hat = [], tum = [], kopru = new Yapi();
   const R = veri.yollar.map((d, no) => { const q = []; for (let i = 4; i < d.length; i += 3) q.push([d[i] / 10, d[i + 1] / 10, d[i + 2] / 10]); return { no, tip: d[0], w: d[1] / 10, tek: d[2], kp: d[3], q }; }), D = dugumler(R), GC = new Map();
   for (const [no, u] of ek.gecit) GC.set(no, [...(GC.get(no) ?? []), u]);
+  for (const r of R) { r.L0 = 0; for (let i = 1; i < r.q.length; i++) r.L0 += uz(r.q[i - 1], r.q[i]); if (r.tip < 15) r.q = yuvarla(r.q, D); }
+  catallar(R, kot);
   for (const r of R) {
-    const { no, tip, w, tek, kp } = r; let L0 = 0; for (let i = 1; i < r.q.length; i++) L0 += uz(r.q[i - 1], r.q[i]);
-    if (tip < 15) r.q = yuvarla(r.q, D); r.L = 0; for (let i = 1; i < r.q.length; i++) r.L += uz(r.q[i - 1], r.q[i]); r.kal = (KAL[tip] ?? 0.3) + (1 - no / R.length) * 0.036;
+    const { no, tip, w, tek, kp, L0 } = r; r.L = 0; for (let i = 1; i < r.q.length; i++) r.L += uz(r.q[i - 1], r.q[i]); r.kal = (KAL[tip] ?? 0.3) + (1 - no / R.length) * 0.036;
     r.gecit = (GC.get(no) ?? []).map((u) => Math.max(3, Math.min(r.L - 3, u * r.L / L0))); r.h = r.q.map((a) => [a[0], kot(a[0], a[1]) + r.kal + a[2], -a[1], a[2]]);
     if (tip <= 13) { const o = { h: r.h, w, tek, tip, no, kp, L: r.L, q: r.q, gecit: r.gecit }; tum.push(o); if (tip <= 6 || tip >= 9) hat.push(o); }
   }

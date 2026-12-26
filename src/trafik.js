@@ -25,14 +25,24 @@ export function trafik(hat, sayi) {
     if (h) { a.k %= h.n; a.h = h; a.s = a.y > 0 ? 0 : h.L; a.bek = 0; GIR.set(anahtar(h, a.k, a.y), 0); return; }
     a.s = a.y > 0 ? a.h.L : 0; a.f = 0; a.bek = (a.bek ?? 0) + dt; if (a.bek > 5 && a.P && a.P.distanceTo(kam) > 220) tasi(a, kam);
   };
+  // savrulan araç başkasına değerse ikisi de itilir; arkadan gelen durur. Araç üç daireyle temsil edilir
+  const carpis = () => {
+    for (const a of A) a.onu = false; const S = A.filter((a) => a.kz && a.P); for (let i = 0; i < S.length && i < 40; i++) { const a = S[i]; for (const b of A) {
+      if (b === a || !b.P || Math.abs(a.P.y - b.P.y) > 2.5) continue; const X = a.P.x - b.P.x, Z = a.P.z - b.P.z, m = X * X + Z * Z; if (m > 1600) continue;
+      const sb = Math.sin(b.yon), cb = Math.cos(b.yon), on = X * sb + Z * cb; if (!b.kz && on > 0 && on < 8 + b.v * b.f * 1.1 && Math.abs(X * cb - Z * sb) < 2.4) b.onu = true; if (m > 34) continue;
+      const sa = Math.sin(a.yon), ca = Math.cos(a.yon); let d = 1.95, nx = 0, nz = 0; for (const p of [-1.35, 0, 1.35]) for (const q of [-1.35, 0, 1.35]) { const x = X + sa * p - sb * q, z = Z + ca * p - cb * q, l = Math.hypot(x, z); if (l < d) { d = l; nx = l > 0.01 ? x / l : -sb; nz = l > 0.01 ? z / l : -cb; } } if (d >= 1.95) continue;
+      const k = a.kz; if (!b.kz) { const h = b.v * b.f; b.kz = { x: 0, z: 0, r: 0, vx: sb * h, vz: cb * h, w: 0, t: 0 }; b.f = 0; S.push(b); } const t = b.kz, it = (1.95 - d) / 2; k.x += nx * it; k.z += nz * it; a.P.x += nx * it; a.P.z += nz * it; t.x -= nx * it; t.z -= nz * it; b.P.x -= nx * it; b.P.z -= nz * it;
+      const vn = (k.vx - t.vx) * nx + (k.vz - t.vz) * nz; if (vn < 0) { const j = -vn * 0.62; k.vx += nx * j; k.vz += nz * j; t.vx -= nx * j; t.vz -= nz * j; const w = Math.min(2.5, j * 0.12); k.w += w * Math.sign(k.w || 1); t.w -= w * Math.sign(k.w || 1); t.t = 0; }
+    } }
+  };
   let sira = 0; const E = 4.3, B = 1.82;
   // oyun: sürülen araç; trafik arkasında durur, değince savrulur, yakın geçilince (makas) haber verir
   const adim = (dt, kam, oyun) => {
     // aynı şeritte öndekine yaklaşan yavaşlar
     if (!(sira++ % 4)) { const S = new Map(); GIR.clear(); for (const a of A) { a.sik = false; const k = anahtar(a.h, a.k, a.y), g = gitti(a); if (g < (GIR.get(k) ?? 99)) GIR.set(k, g); if (!S.has(k)) S.set(k, []); S.get(k).push(a); } for (const l of S.values()) if (l.length > 1) { l.sort((p, q) => (p.s - q.s) * p.y); for (let i = 0; i + 1 < l.length; i++) if (Math.abs(l[i + 1].s - l[i].s) < 7.5 + l[i].v * 0.45) l[i].sik = true; } }
-    for (const q of TUR) q[1].count = 0;
+    carpis(); for (const q of TUR) q[1].count = 0;
     A.forEach((a, i) => {
-      a.f = (a.f ?? 1) + ((a.dur || a.sik || a.kz ? 0 : 1) - (a.f ?? 1)) * Math.min(1, dt * 3.5); a.s += a.v * a.f * dt * a.y;
+      a.f = (a.f ?? 1) + ((a.dur || a.sik || a.onu || a.kz ? 0 : 1) - (a.f ?? 1)) * Math.min(1, dt * 3.5); a.s += a.v * a.f * dt * a.y;
       if (a.s > a.h.L || a.s < 0) gec(a, dt, kam);
       const { h, u } = a.h; let j = 1; while (j < u.length - 1 && u[j] < a.s) j++; const t = (a.s - u[j - 1]) / (u[j] - u[j - 1] || 1), p = h[j - 1], q = h[j];
       Z.set(q[0] - p[0], q[1] - p[1], q[2] - p[2]).normalize().multiplyScalar(a.y); X.set(Z.z, 0, -Z.x).normalize(); Y.crossVectors(Z, X);
@@ -42,11 +52,11 @@ export function trafik(hat, sayi) {
       a.dur = false; if (oyun && Math.abs(oyun.D.p.y - P.y) < 3) {
         const O = oyun.D.p, ox = O.x - P.x, oz = O.z - P.z; if (ox * ox + oz * oz < 3600) {
           const on = ox * Z.x + oz * Z.z, s = ox * X.x + oz * X.z, yan = Math.abs(s), hs = a.kz ? 0 : a.v * a.f, sa = Math.sin(oyun.D.a), ca = Math.cos(oyun.D.a), ey = Math.abs(sa * X.x + ca * X.z), uz = E + ey * 0.2, en = B + ey * 1.4; if (on > 0 && on < 7 + a.v * 0.9 && yan < 2.2) a.dur = true;
-          if (Math.abs(on) < uz && yan < en) { const n = uz - Math.abs(on) < en - yan ? [Z.x * Math.sign(on), Z.z * Math.sign(on)] : [X.x * Math.sign(s), X.z * Math.sign(s)], e = oyun.vur(n[0], n[1], Z.x * hs, Z.z * hs); a.son = 1; if (e > 3) { const k = (a.kz ??= { x: 0, z: 0, r: 0, vx: Z.x * hs, vz: Z.z * hs, w: 0, t: 0 }), g = Math.min(15, e * 0.75); k.vx -= n[0] * g; k.vz -= n[1] * g; k.w += Math.max(-4, Math.min(4, (on * n[0] * X.x + on * n[1] * X.z) * g * 0.12 + (s > 0 ? 0.5 : -0.5))); k.t = 0; oyun.carpti?.(e, P); } }
+          if (Math.abs(on) < uz && yan < en) { const n = uz - Math.abs(on) < en - yan ? [Z.x * Math.sign(on), Z.z * Math.sign(on)] : [X.x * Math.sign(s), X.z * Math.sign(s)], e = oyun.vur(n[0], n[1], Z.x * hs, Z.z * hs); a.son = 1; if (e > 3) { const k = (a.kz ??= { x: 0, z: 0, r: 0, vx: Z.x * hs, vz: Z.z * hs, w: 0, t: 0 }); a.f = 0; const  g = Math.min(15, e * 0.75); k.vx -= n[0] * g; k.vz -= n[1] * g; k.w += Math.max(-4, Math.min(4, (on * n[0] * X.x + on * n[1] * X.z) * g * 0.12 + (s > 0 ? 0.5 : -0.5))); k.t = 0; oyun.carpti?.(e, P); } }
           // yan yana geçiş anı
           if (a.on !== undefined && a.on * on < 0 && Math.abs(on) < 6 && !(a.son > 0) && !a.kz && yan < 3.9) { const bag = Math.abs(sa * oyun.D.v * Z.x + ca * oyun.D.v * Z.z - hs); if (bag > 9 && oyun.D.v > 16) oyun.makas?.(yan, bag, a.y > 0 === (sa * Z.x + ca * Z.z > 0)); } a.on = on;
         } else a.on = undefined; if (a.son > 0) a.son -= dt; }
-      (a.P ??= new THREE.Vector3()).copy(P);
+      (a.P ??= new THREE.Vector3()).copy(P); a.yon = Math.atan2(Z.x, Z.z) + (a.kz?.r ?? 0);
       if (P.distanceToSquared(kam) < 28900 && a.yk.count < YAKIN) { a.yk.setMatrixAt(a.yk.count, M); a.yk.setColorAt(a.yk.count++, a.renk); a.m.setMatrixAt(a.no, SIFIR); } else a.m.setMatrixAt(a.no, M);
       // uzaktaki farlar bir pikselin altına inmesin
       const b = Math.max(1, Math.min(2.6, P.distanceTo(kam) / 420)); if (b > 1) { M.scale(buyuk.set(b, b, 1)); } a.f_.setMatrixAt(a.no, M);

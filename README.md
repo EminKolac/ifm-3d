@@ -59,6 +59,15 @@ Kampüs binalarının yeri, boyu ve kaynağı tek dosyadadır: `src/binalar.json
 
 Sınama: `node tools/dogrula.mjs` model boylarını veri dosyasıyla karşılaştırır. `tools/foto_dogrula.py` yerleşimi gerçek bir fotoğrafla sınar.
 
+## Sürüş
+| | Klavye | Oyun kolu |
+|---|---|---|
+| Gaz, fren, direksiyon | WASD ya da oklar | sağ tetik, sol tetik, sol çubuk |
+| Drift, boost | Boşluk, Shift | B ya da sağ omuz, A |
+| Yarış, kamera, yola dön | Y, C, R | menü, Y, X |
+
+Site bir kez açıldıktan sonra dosyaları tarayıcıda saklar ve internetsiz de açılır (`public/sw.js`).
+
 ## Oyun ufku
 Nelerin eklenebileceği ve her birinin sınanabilir ölçütü: `docs/UFUK.md`. Ölçüm: `node tools/oyun_olc.mjs`.
 

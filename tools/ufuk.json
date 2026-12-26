@@ -3,9 +3,9 @@
   {
    "id": "A",
    "ad": "Sürüş hissi",
-   "bugun": "Drift, boost, zıplama ve üç kamera var. Tek araç, yalnız klavye ve dokunmatik.",
+   "bugun": "Drift, boost, zıplama ve üç kamera var. Klavye, dokunmatik ve oyun koluyla sürülür. Tek araç.",
    "fikir": [
-    "Oyun kolu: analog gaz ve direksiyon, titreşim",
+    "Direksiyon seti desteği",
     "Farklı huylu araçlar (hafif ve kaygan, ağır ve tok)",
     "Araç ayarı: drift ya da tutuş ağırlıklı",
     "Tuşları değiştirme"
@@ -71,10 +71,10 @@
   {
    "id": "C",
    "ad": "Çarpışma ve trafik",
-   "bugun": "Trafik önündeki araca göre yavaşlar, çarpınca savrulur, direk devrilir. Işıklar yalnız görüntü.",
+   "bugun": "Trafik önündeki araca göre yavaşlar, çarpınca savrulur, savrulan araç başkasını da iter, direk devrilir. Işıklar yalnız görüntü.",
    "fikir": [
     "Trafik ışığına ve kavşağa uyan araçlar",
-    "Zincirleme kaza",
+    "Kaza yerinden kaçınıp şerit değiştiren araçlar",
     "Ezilen kaporta, kırılan far",
     "Polis kovalamacası (kurgu)"
    ],
@@ -105,7 +105,7 @@
   {
    "id": "D",
    "ad": "İlerleme ve ödül",
-   "bugun": "Yalnız en iyi puan ve en iyi süre saklanır.",
+   "bugun": "En iyi puan, en iyi süre ve keşfedilen yapılar saklanır. Ödül yok.",
    "fikir": [
     "Yarış kazandıkça açılan araç, renk ve jant",
     "Parkur başına üç yıldız",
@@ -139,7 +139,7 @@
   {
    "id": "E",
    "ad": "Gerçek şehir görevleri",
-   "bugun": "Yanından geçince yapının adı ve boyu çıkar. Görev yok.",
+   "bugun": "Yanından geçince yapının adı, boyu ve kaynağı çıkar. Görev yok.",
    "fikir": [
     "Gerçek duraklar arasında yolcu taşıma",
     "Bina bilmece turu: kat ve yükseklikten yapıyı bul",
@@ -309,9 +309,9 @@
   {
    "id": "J",
    "ad": "Akıcılık ve sağlamlık",
-   "bugun": "Masaüstünde akıcı, internet yokken açılmaz. Gerçek telefonda hiç denenmedi.",
+   "bugun": "Masaüstünde akıcı, bir kez açıldıktan sonra internetsiz de açılır. Gerçek telefonda hiç denenmedi.",
    "fikir": [
-    "Çevrimdışı açılma ve ana ekrana ekleme",
+    "Ana ekrana ekleme",
     "Telefon için ayrı grafik düzeyi",
     "Yarışı duraklatma",
     "Kaldığı yerden sürdürme"
@@ -406,8 +406,7 @@
   "**Deneme:** beş oyuncu ve en az bir iPhone ile bir Android gerekir."
  ],
  "kusur": [
-  "Ihlamur Bulvarı'nın kampüs yanındaki bir birleşiminde araç birkaç metre boyunca yola yaklaşık 1 m gömülüyor. Kampüs Turu ve Büyük Tur buradan geçer. VakıfBank yanındaki ikinci bir noktada da üst üste iki yol yüzeyi var, orada gömülme görülmedi. Aşama 1'de düzeltilmeli.",
-  "Her yarışta başlangıç takının dokuları bellekte kalıyor (J3)."
+  "Ataşehir Turu'nun bir kavşağında iki yol yüzeyi arasında 34 cm fark kaldı; araç orada tekerleğine kadar gömülebilir."
  ],
- "duzeldi": "Bu ölçütü kurarken bulunup düzeltilen hata: trafik zamanla donuyordu (5 dakika sonra 760 aracın 613'ü duruyordu) ve duran araçlar yarış yolunu kapatıyordu. Bir ölçüm koşusunda 30 yarışın 12'si bu yüzden bitmedi. Düzeltmeden sonra 15 dakikanın sonunda takılı araç yok."
+ "duzeldi": "Aşama 1'de düzelenler: trafik zamanla donuyordu (5 dakika sonra 760 aracın 613'ü duruyordu) ve bir ölçümde 30 yarışın 12'si bu yüzden bitmedi; Ihlamur Bulvarı'ndaki birleşimde araç yola 1 m gömülüyordu; başlangıç takı her yarışta bellekte kalıyordu."
 }

@@ -28,7 +28,9 @@ export function harita(veri, hat, yapilar) {
 }
 
 export function kesif(BILGI, m) {
-  const L = BILGI.filter((b) => !/Blok$/.test(b.ad)).map((b) => ({ b, x: b.yer[0], z: -b.yer[1], bulundu: false })), k = $('kart'); let son = 0;
-  const adim = (x, z, r, simdi) => { if (simdi - son < 2600 || $('ipucu').textContent) return; for (const n of L) { if (n.bulundu || Math.hypot(n.x - x, n.z - z) > r) continue; n.bulundu = true; son = simdi; k.querySelector('b').textContent = n.b.ad; k.querySelector('span').textContent = [`${n.b.h} m`, n.b.kat && `${n.b.kat} ${m('kat').toLowerCase()}`].filter(Boolean).join(', '); k.querySelector('i').textContent = `${m('kesif')} ${L.filter((q) => q.bulundu).length} / ${L.length}`; k.classList.add('ac'); clearTimeout(k._z); k._z = setTimeout(() => k.classList.remove('ac'), 4200); break; } };
+  let eski = []; try { eski = JSON.parse(localStorage.getItem('ifm-kesif')) ?? []; } catch { /* gizli pencere ya da bozuk kayıt */ }
+  const yaz = () => { try { localStorage.setItem('ifm-kesif', JSON.stringify(L.filter((q) => q.bulundu).map((q) => q.b.id))); } catch { /* saklanamaz */ } };
+  const L = BILGI.filter((b) => !/Blok$/.test(b.ad)).map((b) => ({ b, x: b.yer[0], z: -b.yer[1], bulundu: eski.includes(b.id) })), k = $('kart'); let son = 0;
+  const adim = (x, z, r, simdi) => { if (simdi - son < 2600 || $('ipucu').textContent) return; for (const n of L) { if (n.bulundu || Math.hypot(n.x - x, n.z - z) > r) continue; n.bulundu = true; son = simdi; yaz(); k.querySelector('b').textContent = n.b.ad; k.querySelector('span').textContent = [`${n.b.h} m`, n.b.kat && `${n.b.kat} ${m('kat').toLowerCase()}`, n.b.url && `${m('kay')}: ${new URL(n.b.url).hostname.replace(/^www\./, '')}`].filter(Boolean).join(', '); k.querySelector('i').textContent = `${m('kesif')} ${L.filter((q) => q.bulundu).length} / ${L.length}`; k.classList.add('ac'); clearTimeout(k._z); k._z = setTimeout(() => k.classList.remove('ac'), 4200); break; } };
   return { L, adim, kapat: () => k.classList.remove('ac') };
 }
