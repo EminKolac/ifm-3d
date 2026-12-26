@@ -53,10 +53,12 @@ export class SahneGecisi extends Pass {
             ao = mix(clamp(1. - top * 1.15 * guc, .25, 1.), 1., smoothstep(500., 1500., D)); }
           gl_FragColor = vec4(ao, 0., 0., 1.); }` });
     this.a = new THREE.WebGLRenderTarget(4, 4, { depthBuffer: false });
-    this.b = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, uniforms: { t: { value: this.h.texture }, d: { value: this.h.depthTexture }, a: { value: this.a.texture }, b: this.m.uniforms.b, yz: { value: new THREE.Vector2() } }, vertexShader: this.m.vertexShader,
-      fragmentShader: /* glsl */`varying vec2 v; uniform sampler2D t, d, a; uniform vec2 b, yz;
+    this.b = new THREE.ShaderMaterial({ depthTest: false, depthWrite: false, toneMapped: false, uniforms: { t: { value: this.h.texture }, d: { value: this.h.depthTexture }, a: { value: this.a.texture }, b: this.m.uniforms.b, yz: { value: new THREE.Vector2() }, hiz: { value: 0 } }, vertexShader: this.m.vertexShader,
+      fragmentShader: /* glsl */`varying vec2 v; uniform sampler2D t, d, a; uniform vec2 b, yz; uniform float hiz;
         float U(vec2 q) { return yz.x * yz.y / (yz.y - texture2D(d, q).r * (yz.y - yz.x)); }
         void main() { vec4 c = texture2D(t, v); float z = U(v), s = 0., w = 0.;
+          // hız bulanıklığı: kaçış noktasından dışa doğru, ortası net kalır
+          if (hiz > .01) { vec2 m = vec2(.5, .52), q = v - m; float k = smoothstep(.2, .66, length(q * vec2(1., .82))) * hiz, h = fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(.06711056, .00583715)))); if (k > .004) { for (int i = 0; i < 8; i++) c.rgb += min(texture2D(t, m + q * (1. - k * .17 * (float(i) + h) / 8.)).rgb, vec3(6.)); c.rgb /= 9.; } }
           for (int i = 0; i < 16; i++) { vec2 q = v + (vec2(float(i % 4), float(i / 4)) - 1.5) * 1.25 / b; float k = max(.001, 1. - abs(U(q) - z) / (z * .012 + .04)); s += texture2D(a, q).r * k; w += k; }
           float ao = s / w; c.rgb *= 1. + (fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - .5) * .02; if (z < 5e3) c.rgb = max(vec3(0.), mix(vec3(dot(c.rgb, vec3(.3, .59, .11))), c.rgb, 1.22));
           gl_FragColor = vec4(c.rgb * mix(vec3(ao), vec3(1.), .25 * ao * clamp(dot(c.rgb, vec3(.3)), 0., 1.)), 1.); }` });

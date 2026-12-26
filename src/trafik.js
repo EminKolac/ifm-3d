@@ -1,8 +1,7 @@
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { ortak } from './cephe.js';
+import { araba } from './arabalar.js';
 
-const kutu = (w, h, d, x, y, z, renk, ust = 1) => { const g = new THREE.BoxGeometry(w, h, d).toNonIndexed(), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) > 0) { p.setX(i, p.getX(i) * ust); p.setZ(i, p.getZ(i) * (ust < 1 ? ust * 0.92 : 1)); } g.translate(x, y, z); g.computeVertexNormals(); const c = new THREE.Color(renk), a = new Float32Array(p.count * 3); for (let i = 0; i < p.count; i++) a.set([c.r, c.g, c.b], i * 3); g.setAttribute('color', new THREE.BufferAttribute(a, 3)); g.deleteAttribute('uv'); return g; };
 const BOYA = ['#f1f1ef', '#e6e6e6', '#9aa0a6', '#3a3f45', '#1c1e21', '#8c1d1d', '#1f3d66', '#d8a51d', '#f4f4f4', '#6d7278'];
 
 export function trafik(hat, sayi) {
@@ -13,26 +12,42 @@ export function trafik(hat, sayi) {
   const agir = H.map((h) => h.L * h.n * (h.tip === 0 ? 2.4 : 1)), T = agir.reduce((a, b) => a + b, 0), A = [];
   let r = 11; const R = () => ((r = (r * 16807) % 2147483647) / 2147483647);
   for (let i = 0; i < sayi; i++) { let x = R() * T, j = 0; while ((x -= agir[j]) > 0 && j < H.length - 1) j++; const h = H[j]; A.push({ h, s: R() * h.L, y: h.tek || R() < 0.5 ? 1 : -1, k: Math.floor(R() * h.n), v: (h.tip === 0 ? 24 : 12) * (0.8 + R() * 0.4), b: R() }); }
-  const govde = mergeGeometries([kutu(1.8, 0.62, 4.4, 0, 0.62, 0, '#ffffff'), kutu(1.68, 0.62, 2.5, 0, 1.22, -0.15, '#1a2027', 0.8), kutu(1.35, 0.05, 1.75, 0, 1.54, -0.15, '#ffffff'), kutu(1.9, 0.5, 0.62, 0, 0.32, 1.35, '#111'), kutu(1.9, 0.5, 0.62, 0, 0.32, -1.35, '#111')]);
-  const m = new THREE.InstancedMesh(govde, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.32, metalness: 0.25 }), sayi); m.receiveShadow = true; m.frustumCulled = false;
-  const far = mergeGeometries([kutu(1.5, 0.22, 0.1, 0, 0.72, 2.22, '#fff1d0'), kutu(1.6, 0.2, 0.1, 0, 0.78, -2.22, '#ff1a0a')]), fm = new THREE.MeshBasicMaterial({ vertexColors: true });
-  fm.onBeforeCompile = (s) => { s.uniforms.uGece = ortak.uGece; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uGece;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= .35 + 9. * uGece;'); };
-  const f = new THREE.InstancedMesh(far, fm, sayi); f.frustumCulled = false;
-  const C = new THREE.Color(); A.forEach((a, i) => m.setColorAt(i, C.set(BOYA[Math.floor(a.b * BOYA.length)])));
-  const M = new THREE.Matrix4(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), P = new THREE.Vector3(), buyuk = new THREE.Vector3();
-  const adim = (dt, kam, oyun) => {   // oyun: sürülen araç; trafik arkasında durur, değerse haber verir
+  const mal = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.3, metalness: 0.2 }), fm = new THREE.MeshBasicMaterial({ vertexColors: true }), C = new THREE.Color(), G = new THREE.Group();
+  fm.onBeforeCompile = (s) => { s.uniforms.uGece = ortak.uGece; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uGece;').replace('#include <color_fragment>', '#include <color_fragment>\ndiffuseColor.rgb *= .5 + 9. * uGece;'); };
+  const YAKIN = 90, SIFIR = new THREE.Matrix4().makeScale(0, 0, 0);   // 170 m içindekiler tekerlekli ve aynalı çizilir
+  const TUR = ['sedan', 'suv', 'minibus'].map((ad, t) => { const L = A.filter((a, i) => (i % 9 < 5 ? 0 : i % 9 < 8 ? 1 : 2) === t), { g, far, sade } = araba(ad), m = new THREE.InstancedMesh(sade, mal, L.length), y = new THREE.InstancedMesh(g, mal, YAKIN), f = new THREE.InstancedMesh(far, fm, L.length); y.receiveShadow = m.receiveShadow = true; y.frustumCulled = false; y.count = 0; m.frustumCulled = f.frustumCulled = false; L.forEach((a, i) => { a.m = m; a.yk = y; a.f_ = f; a.no = i; m.setColorAt(i, a.renk = new THREE.Color(t === 2 && a.b < 0.7 ? '#f0f0ec' : BOYA[Math.floor(a.b * BOYA.length)])); }); y.setColorAt(0, C); G.add(m, y, f); return [m, y, f]; });
+  const M = new THREE.Matrix4(), M2 = new THREE.Matrix4(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), P = new THREE.Vector3(), buyuk = new THREE.Vector3();
+  let sira = 0; const E = 4.3, B = 1.82;
+  // oyun: sürülen araç; trafik arkasında durur, değince savrulur, yakın geçilince (makas) haber verir
+  const adim = (dt, kam, oyun) => {
+    // aynı şeritte öndekine yaklaşan yavaşlar
+    if (!(sira++ % 4)) { const S = new Map(); for (const a of A) { const k = a.h.no * 64 + a.k * 2 + (a.y > 0 ? 1 : 0); if (!S.has(k)) S.set(k, []); S.get(k).push(a); } for (const l of S.values()) if (l.length > 1) { l.sort((p, q) => (p.s - q.s) * p.y); for (let i = 0; i + 1 < l.length; i++) if (Math.abs(l[i + 1].s - l[i].s) < 7.5 + l[i].v * 0.45) l[i].sik = true; else l[i].sik = false; } }
+    for (const q of TUR) q[1].count = 0;
     A.forEach((a, i) => {
-      a.f = (a.f ?? 1) + ((a.dur ? 0 : 1) - (a.f ?? 1)) * Math.min(1, dt * 3.5); a.s += a.v * a.f * dt * a.y;
+      a.f = (a.f ?? 1) + ((a.dur || a.sik || a.kz ? 0 : 1) - (a.f ?? 1)) * Math.min(1, dt * 3.5); a.s += a.v * a.f * dt * a.y;
       if (a.s > a.h.L || a.s < 0) { const s = a.y > 0 ? (bas.get(an(a.h.h.at(-1))) ?? []).filter((h) => h.tek === a.h.tek) : []; if (s.length) { a.s -= a.h.L; a.h = s[i % s.length]; a.k %= a.h.n; if (a.s > a.h.L) a.s = 0; } else a.s = a.y > 0 ? 0 : a.h.L; }
       const { h, u } = a.h; let j = 1; while (j < u.length - 1 && u[j] < a.s) j++; const t = (a.s - u[j - 1]) / (u[j] - u[j - 1] || 1), p = h[j - 1], q = h[j];
       Z.set(q[0] - p[0], q[1] - p[1], q[2] - p[2]).normalize().multiplyScalar(a.y); X.set(Z.z, 0, -Z.x).normalize(); Y.crossVectors(Z, X);
       const sw = (a.h.w - 1) / a.h.n, y = a.h.tek ? (a.k + 0.5) * sw - (a.h.w - 1) / 2 : (Math.floor(a.k / 2) + 0.5) * sw;   // sağdan akış
-      P.set(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t + 0.06, p[2] + (q[2] - p[2]) * t).addScaledVector(X, -y); M.makeBasis(X, Y, Z).setPosition(P); m.setMatrixAt(i, M);
-      a.dur = false; if (oyun && Math.abs(oyun.p.y - P.y) < 3) { const ox = oyun.p.x - P.x, oz = oyun.p.z - P.z, on = ox * Z.x + oz * Z.z, yan = Math.abs(ox * X.x + oz * X.z); if (on > 0 && on < 7 + a.v * 0.9 && yan < 2.2) a.dur = true; if (Math.abs(on) < 4.2 && yan < 1.8) oyun.it(P.x, P.z); }
+      P.set(p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t + 0.06, p[2] + (q[2] - p[2]) * t).addScaledVector(X, -y); M.makeBasis(X, Y, Z).setPosition(P);
+      if (a.kz) { const k = a.kz, f = Math.exp(-dt * 1.5); k.t += dt; k.x += k.vx * dt; k.z += k.vz * dt; k.r += k.w * dt; k.vx *= f; k.vz *= f; k.w *= f; P.x += k.x; P.z += k.z; M.makeRotationY(k.r).multiply(M2.makeBasis(X, Y, Z)).setPosition(P); if (k.t > 6 && P.distanceTo(kam) > 90) a.kz = null; }
+      a.dur = false; if (oyun && Math.abs(oyun.D.p.y - P.y) < 3) {
+        const O = oyun.D.p, ox = O.x - P.x, oz = O.z - P.z; if (ox * ox + oz * oz < 3600) {
+          const on = ox * Z.x + oz * Z.z, s = ox * X.x + oz * X.z, yan = Math.abs(s), hs = a.kz ? 0 : a.v * a.f, sa = Math.sin(oyun.D.a), ca = Math.cos(oyun.D.a), ey = Math.abs(sa * X.x + ca * X.z), uz = E + ey * 0.2, en = B + ey * 1.4; if (on > 0 && on < 7 + a.v * 0.9 && yan < 2.2) a.dur = true;
+          if (Math.abs(on) < uz && yan < en) { const n = uz - Math.abs(on) < en - yan ? [Z.x * Math.sign(on), Z.z * Math.sign(on)] : [X.x * Math.sign(s), X.z * Math.sign(s)], e = oyun.vur(n[0], n[1], Z.x * hs, Z.z * hs); a.son = 1; if (e > 3) { const k = (a.kz ??= { x: 0, z: 0, r: 0, vx: Z.x * hs, vz: Z.z * hs, w: 0, t: 0 }), g = Math.min(15, e * 0.75); k.vx -= n[0] * g; k.vz -= n[1] * g; k.w += Math.max(-4, Math.min(4, (on * n[0] * X.x + on * n[1] * X.z) * g * 0.12 + (s > 0 ? 0.5 : -0.5))); k.t = 0; oyun.carpti?.(e, P); } }
+          // yan yana geçiş anı
+          if (a.on !== undefined && a.on * on < 0 && Math.abs(on) < 6 && !(a.son > 0) && !a.kz && yan < 3.9) { const bag = Math.abs(sa * oyun.D.v * Z.x + ca * oyun.D.v * Z.z - hs); if (bag > 9 && oyun.D.v > 16) oyun.makas?.(yan, bag, a.y > 0 === (sa * Z.x + ca * Z.z > 0)); } a.on = on;
+        } else a.on = undefined; if (a.son > 0) a.son -= dt; }
+      (a.P ??= new THREE.Vector3()).copy(P);
+      if (P.distanceToSquared(kam) < 28900 && a.yk.count < YAKIN) { a.yk.setMatrixAt(a.yk.count, M); a.yk.setColorAt(a.yk.count++, a.renk); a.m.setMatrixAt(a.no, SIFIR); } else a.m.setMatrixAt(a.no, M);
       // uzaktaki farlar bir pikselin altına inmesin
-      const b = Math.max(1, Math.min(2.6, P.distanceTo(kam) / 420)); if (b > 1) { M.scale(buyuk.set(b, b, 1)); } f.setMatrixAt(i, M);
+      const b = Math.max(1, Math.min(2.6, P.distanceTo(kam) / 420)); if (b > 1) { M.scale(buyuk.set(b, b, 1)); } a.f_.setMatrixAt(a.no, M);
     });
-    m.instanceMatrix.needsUpdate = f.instanceMatrix.needsUpdate = true;
+    for (const q of TUR.flat()) q.instanceMatrix.needsUpdate = true; for (const q of TUR) q[1].instanceColor.needsUpdate = true;
   };
-  const G = new THREE.Group(); G.add(m, f); return { G, adim };
+  // yarış rakiplerinin önündeki araç: [ileri uzaklık, yan]
+  const onunde = (x, y, z, dx, dz, uz) => { let en = null; for (const a of A) { if (!a.P) continue; const ox = a.P.x - x, oz = a.P.z - z, il = ox * dx + oz * dz; if (il < 1 || il > uz || Math.abs(a.P.y - y) > 3) continue; const ya = oz * dx - ox * dz; if (Math.abs(ya) < 2.6 && (!en || il < en[0])) en = [il, ya]; } return en; };
+  // kalkış çizgisini açar: çevredeki araçlar başka yollara taşınır
+  const bosalt = (x, z, r) => A.forEach((a, i) => { if (a.P && Math.hypot(a.P.x - x, a.P.z - z) < r) { const b = A[(i * 7 + 31) % A.length]; a.h = b.h; a.k %= b.h.n; a.s = (b.s + b.h.L * 0.5) % b.h.L; a.y = b.y; a.kz = null; a.on = undefined; } });
+  return { G, adim, onunde, bosalt, A };
 }

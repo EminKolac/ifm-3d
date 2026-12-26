@@ -50,7 +50,7 @@ function kabin() {
 }
 
 function boyaMalzemesi(on, arka) {
-  const m = new THREE.MeshPhysicalMaterial({ color: '#6f6765', roughness: 0.34, metalness: 0.3, clearcoat: 1, clearcoatRoughness: 0.04 });
+  const m = new THREE.MeshPhysicalMaterial({ color: '#6f6765', roughness: 0.34, metalness: 0.3, clearcoat: 1, clearcoatRoughness: 0.16 });
   m.onBeforeCompile = (s) => {
     s.uniforms.uOn = { value: on.color }; s.uniforms.uArka = { value: arka.color };
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 kb; attribute float bol; varying vec3 vY; varying vec3 vB; varying float vBol;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvY = position; vB = kb; vBol = bol;');
@@ -62,7 +62,7 @@ function boyaMalzemesi(on, arka) {
 }
 
 function yazi(w, h, ciz) { const c = document.createElement('canvas'); c.width = w; c.height = h; ciz(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
-const plaka = () => yazi(1040, 224, (t, w, h) => { t.fillStyle = '#111'; t.fillRect(0, 0, w, h); t.fillStyle = '#eef0ef'; t.beginPath(); t.roundRect(10, 10, w - 20, h - 20, 16); t.fill(); t.fillStyle = '#1c4fa8'; t.beginPath(); t.roundRect(10, 10, 92, h - 20, [16, 0, 0, 16]); t.fill(); t.textAlign = 'center'; t.fillStyle = '#fff'; t.font = '700 54px Arial, sans-serif'; t.fillText('TR', 56, 196); t.fillStyle = '#0c0c0c'; t.font = '700 172px "Arial Narrow", "Roboto Condensed", Arial, sans-serif'; t.fillText('34 IFM 34', 570, 173, 880); });
+const plaka = (ad) => yazi(1040, 224, (t, w, h) => { t.fillStyle = '#111'; t.fillRect(0, 0, w, h); t.fillStyle = '#eef0ef'; t.beginPath(); t.roundRect(10, 10, w - 20, h - 20, 16); t.fill(); t.fillStyle = '#1c4fa8'; t.beginPath(); t.roundRect(10, 10, 92, h - 20, [16, 0, 0, 16]); t.fill(); t.textAlign = 'center'; t.fillStyle = '#fff'; t.font = '700 54px Arial, sans-serif'; t.fillText('TR', 56, 196); t.fillStyle = '#0c0c0c'; t.font = '700 172px "Arial Narrow", "Roboto Condensed", Arial, sans-serif'; t.fillText(ad, 570, 173, 880); });
 
 function tekerlek(bakir) {
   const lastik = new THREE.MeshStandardMaterial({ color: '#0d0e0f', roughness: 0.85 }), jant = new THREE.MeshPhysicalMaterial({ color: '#0b0c0d', roughness: 0.22, metalness: 0.7, clearcoat: 1 }), disk = new THREE.MeshStandardMaterial({ color: '#55585b', roughness: 0.4, metalness: 0.9 });
@@ -82,8 +82,9 @@ function amblem(en, m) {
   const o = new THREE.Group(); for (const s of [-1, 1]) { const f = new THREE.Shape([[0.04, 0.3], [0.5, 0], [0.04, -0.3], [0.04, -0.19], [0.32, 0], [0.04, 0.19]].map(([x, y]) => new THREE.Vector2(x * s, y))); o.add(new THREE.Mesh(new THREE.ExtrudeGeometry(f, { depth: 0.05, bevelEnabled: false }).scale(en, en, en), m)); } return o;
 }
 
-export function govde() {
-  const G = new THREE.Group(), on = { color: new THREE.Color('#fff3d8') }, arka = { color: new THREE.Color('#c01810') }, boya = boyaMalzemesi(on, arka);
+// renk ve plaka yalnız yarış rakiplerinde değişir
+export function govde(renkli = '#6f6765', ad = '34 IFM 34') {
+  const G = new THREE.Group(), on = { color: new THREE.Color('#fff3d8') }, arka = { color: new THREE.Color('#c01810') }, boya = boyaMalzemesi(on, arka); boya.color.set(renkli);
   const siyah = new THREE.MeshStandardMaterial({ color: '#0c0d0e', roughness: 0.75 }), parlak = new THREE.MeshPhysicalMaterial({ color: '#08090a', roughness: 0.2, clearcoat: 1 }), bakir = new THREE.MeshPhysicalMaterial({ color: '#e2935a', roughness: 0.3, metalness: 0.7, clearcoat: 1 });
   const g1 = altGovde(), ab = new THREE.Mesh(g1, boya), kb = new THREE.Mesh(kabin(), boya); G.add(ab, kb);
   const ekle = (g, m, x, y, z) => { const o = new THREE.Mesh(g, m); o.position.set(x, y, z); G.add(o); return o; };
@@ -92,7 +93,7 @@ export function govde() {
   const kuyu = new THREE.CylinderGeometry(0.408, 0.408, 1.84, 40, 1, true, -0.2, Math.PI + 0.4).rotateZ(Math.PI / 2), km = siyah.clone(); km.side = THREE.DoubleSide; km.color.set('#050606'); for (const z of [ON, ARKA]) ekle(kuyu, km, 0, 0.36, z);
   // parçayı gövdeye oturt: ışın yüzeyi bulur, parça yüzey normaline döner
   const isin = new THREE.Raycaster(); boya.side = THREE.DoubleSide; const otur = (o, bas, yon, pay, dik) => { isin.set(new THREE.Vector3(...bas), new THREE.Vector3(...yon)); const v = isin.intersectObjects([ab, kb])[0]; if (!v) return; const n = v.face.normal.clone(); if (dik) n.set(0, 0, Math.sign(n.z)); o.position.copy(v.point).addScaledVector(n, pay); o.lookAt(o.position.clone().add(n)); G.add(o); };
-  const pm = new THREE.MeshStandardMaterial({ map: plaka(), roughness: 0.5 }), yan = new THREE.MeshStandardMaterial({ color: '#0c0d0e', roughness: 0.6 }), lev = () => new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.112, 0.016), [yan, yan, yan, yan, pm, yan]);
+  const pm = new THREE.MeshStandardMaterial({ map: plaka(ad), roughness: 0.5 }), yan = new THREE.MeshStandardMaterial({ color: '#0c0d0e', roughness: 0.6 }), lev = () => new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.112, 0.016), [yan, yan, yan, yan, pm, yan]);
   otur(lev(), [0, 0.475, 4], [0, 0, -1], 0.022, true); otur(lev(), [0, 0.455, -4], [0, 0, 1], 0.024, true);
   otur(amblem(0.15, bakir), [0, 3, 2.17], [0, -1, 0], 0.002); otur(amblem(0.13, bakir), [0, 0.975, -4], [0, 0, 1], 0.002);
   const ty = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.06), new THREE.MeshStandardMaterial({ map: yazi(256, 64, (t) => { t.fillStyle = '#fff'; t.font = '600 58px Arial, sans-serif'; t.textBaseline = 'middle'; t.fillText('T10F', 8, 34, 240); }), color: '#c9ccd0', metalness: 0.8, roughness: 0.3, transparent: true, alphaTest: 0.3 })); otur(ty, [-0.0 + 0.5, 0.79, -4], [0, 0, 1], 0.003);
@@ -102,10 +103,9 @@ export function govde() {
   }
   boya.side = THREE.FrontSide;
   const T = []; for (const [x, z] of [[0.8, ON], [-0.8, ON], [0.8, ARKA], [-0.8, ARKA]]) { const d = new THREE.Group(), ic = new THREE.Group(), q = tekerlek(bakir); if (x < 0) q.rotation.y = Math.PI; ic.add(q); d.add(ic); d.position.set(x, TEKER, z); G.add(d); T.push({ d, t: ic, on: z > 0 }); }
-  // temas gölgesi ve gece yola düşen far ışığı
+  // temas gölgesi; yola düşen far ışığı yer gölgelendiricisindedir (sehir.js gurultu)
   const leke = (w, l, ciz, mat) => { const e = document.createElement('canvas'); e.width = e.height = 128; ciz(e.getContext('2d')); const o = new THREE.Mesh(new THREE.PlaneGeometry(w, l).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(e), transparent: true, depthWrite: false, fog: false, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4, ...mat })); G.add(o); return o; };
   const golge = leke(2.9, 6.0, (k) => { const g = k.createRadialGradient(64, 64, 22, 64, 64, 63); g.addColorStop(0, 'rgba(0,0,0,.8)'); g.addColorStop(1, 'rgba(0,0,0,0)'); k.fillStyle = g; k.fillRect(0, 0, 128, 128); }, {}); golge.position.y = 0.04;
-  const isik = leke(12, 30, (k) => { for (const x of [48, 80]) { const g = k.createRadialGradient(x, 104, 2, x, 74, 54); g.addColorStop(0, 'rgba(255,232,190,.75)'); g.addColorStop(0.5, 'rgba(255,232,190,.2)'); g.addColorStop(1, 'rgba(255,232,190,0)'); k.fillStyle = g; k.fillRect(0, 0, 128, 128); } }, { blending: THREE.AdditiveBlending }); isik.position.set(0, 0.07, 17.1); isik.rotation.y = Math.PI;
-  G.visible = false; return { G, T, on, arka, isik };
+  G.visible = false; return { G, T, on, arka };
 }
 const boyaKolu = new THREE.MeshPhysicalMaterial({ color: '#6f6765', roughness: 0.3, metalness: 0.3, clearcoat: 1 });

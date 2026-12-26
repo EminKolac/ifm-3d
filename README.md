@@ -5,7 +5,7 @@
 İFM kampüsünün tarayıcıda gezilen, resmî olmayan modeli. Kampüsle, sahipleriyle ya da bankalarla ilgisi yoktur.
 
 - Günün her saati: gerçek enleme göre güneş, gece yanan pencereler, trafik
-- Yürüyüş (telefonda dokunmatik kol), gerçek yol ağında araçla gezme, mini harita, otomatik tur, bina bilgisi, Türkçe ve İngilizce
+- Yürüyüş (telefonda dokunmatik kol), gerçek yol ağında sürüş (drift, boost, makas puanı, üç rakipli yarış), mini harita, otomatik tur, bina bilgisi, Türkçe ve İngilizce
 - Hazır 3B model dosyası yok: yapılar harita sınırlarından tarayıcıda üretilir
 
 ## Çalıştırma
@@ -25,7 +25,9 @@ npm run dev
 | `src/cephe.js` | Cam, pencere, iç mekân ve gece ışığı |
 | `src/isik.js` | Güneş, gökyüzü, yansıma, ortam gölgesi |
 | `src/surus.js`, `src/govde.js`, `src/togg.glsl.js` | Sürüş, aracın gövdesi ve yüzey ayrıntıları |
-| `src/sehir.js`, `src/cevre.js`, `src/trafik.js` | Yollar, ağaçlar, uzak şehir, araçlar |
+| `src/oyun.js`, `src/yaris.js`, `src/rota.js`, `src/efekt.js` | Puan, boost, kamera, yarış, parkur hesabı, duman ve iz |
+| `src/yol.js`, `src/sokak.js`, `src/yol.json` | Yollar, kaldırımlar, OSM'den durak, ışık, pano, tabela (`tools/yol_kenari.py`) |
+| `src/sehir.js`, `src/cevre.js`, `src/trafik.js`, `src/arabalar.js` | Ağaçlar, uzak şehir, trafik |
 
 ## Doğruluk
 Kampüs binalarının yeri, boyu ve kaynağı tek dosyadadır: `src/binalar.json`. Dosyayı `tools/binalar.py` üretir, model yalnız onu okur.
@@ -42,7 +44,9 @@ Kampüs binalarının yeri, boyu ve kaynağı tek dosyadadır: `src/binalar.json
 - Yerden çekilmiş bir fotoğrafla sınamada Borsa, I, J ve D blokları 5–15 m daha yüksek çıktı. Bu yöntemin kendi hatası da aynı büyüklükte olduğu için veri değiştirilmedi; fark açık duruyor.
 - Ağaçlar: çevre için Meta/WRI ağaç boyu verisi (rastgele üç kesitte 60 işaretin yaklaşık 55'i ağaç); kampüs içinde uyduda tek tek okunan noktalar.
 - Sürülen araç Togg T10F 4More Kehribar görünümündedir. Dış ölçüleri yayımlanmış değerlerdir, biçimi fotoğraflara bakılarak kodla çizildi; üretici modeli değildir. Togg ile bağlantımız yok, ad ve amblem sahibine aittir. Plaka (34 IFM 34) kurgudur.
-- Temsilî olanlar: yürüyen insanlar, trafikteki araçlar, banklar ve direkler. Gerçek yerleri bilinmiyor.
+- OpenStreetMap kaydından gelenler: sokak adları, duraklar, 64 yaya geçidi, trafik ışıklarının yeri, reklam panoları, korkuluk ve çitler, 39 aydınlatma direği, dükkânların türü (adları yazılmaz).
+- Temsilî olanlar: yürüyen insanlar, trafikteki araçlar, banklar, kalan direkler, kampüs çevresindeki kayıtsız yaya geçitleri ve kaldırım etiketi olmayan sokakların kaldırımı ve bordürü. Kayıtlı eşyanın da biçimi temsilîdir.
+- Yarış, rakipler, puan ve boost oyundur. Parkurlar gerçek sokaklardan ve tek yönlere uyularak hesaplanır; hız ve hızlanma oyun için ayarlandı, aracın gerçek verisi değildir.
 - 10.406 çevre ağacının 9.047'sinin yeri üretilmiştir: ağaçlık, fidanlık ve bahçe sınırları uyduda okundu, içi düzenli aralıkla dolduruldu. Kalanı ağaç boyu verisinden gelir.
 - Kampüsün kuzeyindeki bahçe ve yolların bir bölümü dikeyde sıkışık gelen bir uydu karesinden okunup 1,325 katsayısıyla düzeltildi. Sonuç doğru izdüşümlü karenin üstüne konup gözle kontrol edildi; ölçülmüş bir hata payı yok.
 - Çatı donanımının yeri uydudan okundu, yüksekliği tahmindir.

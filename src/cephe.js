@@ -17,7 +17,7 @@ export const TUR = [
   [[3.6, 1.45, 0.08, 0.5], '#4b7a7e', 0.3, 0.7],   // 12 C turkuaz cam
   [[4.1, 1.6, 0.12, 0.4], '#4b586c', 0.32, 0.85],  // 13 B koyu mavi cam
 ];
-export const ortak = { uGece: { value: 0 }, uZaman: { value: 0 } };
+export const ortak = { uGece: { value: 0 }, uZaman: { value: 0 }, uFar: { value: new THREE.Vector4() }, uFarY: { value: 0 } };
 
 export function cepheMalzemesi() {
   const m = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.82, metalness: 0 });

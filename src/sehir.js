@@ -51,11 +51,15 @@ export function zemin(veri, g, boy) {
 }
 // Yakından bakınca düz renk kalmasın diye dünya konumuna bağlı ince doku
 export function gurultu(s, k, ek = '') {
+  s.uniforms.uFar = ortak.uFar; s.uniforms.uFarY = ortak.uFarY;
   s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vW;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvW = (modelMatrix * vec4(position, 1.)).xyz;');
-  s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vW;
+  s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>\nvarying vec3 vW; uniform vec4 uFar; uniform float uFarY;
     float gh(vec2 p) { vec3 q = fract(vec3(p.xyx) * .1031); q += dot(q, q.yzx + 33.33); return fract((q.x + q.y) * q.z); }
     float gn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(gh(i), gh(i + vec2(1, 0)), f.x), mix(gh(i + vec2(0, 1)), gh(i + vec2(1, 1)), f.x), f.y); }`)
-    .replace('#include <map_fragment>', `#include <map_fragment>\n{ float w = fwidth(vW.x) + fwidth(vW.z); float n = .25 + .45 * mix(gn(vW.xz * .7), .5, smoothstep(.4, 1.5, w)) + .3 * mix(gn(vW.xz * 6.), .5, smoothstep(.05, .2, w)); diffuseColor.rgb *= 1. + (n - .5) * ${k.toFixed(2)} * 2.; ${ek} }`);
+    .replace('#include <map_fragment>', `#include <map_fragment>\n{ float w = fwidth(vW.x) + fwidth(vW.z); float n = .25 + .45 * mix(gn(vW.xz * .7), .5, smoothstep(.4, 1.5, w)) + .3 * mix(gn(vW.xz * 6.), .5, smoothstep(.05, .2, w)); diffuseColor.rgb *= 1. + (n - .5) * ${k.toFixed(2)} * 2.; ${ek} }`)
+    // sürülen aracın farı: iki huzme, yola ve çevresindeki zemine düşer
+    .replace('#include <aomap_fragment>', `#include <aomap_fragment>
+    if (uFar.w > .01) { vec2 fd = vW.xz - uFar.xy, fy = vec2(sin(uFar.z), cos(uFar.z)); float il = dot(fd, fy) - 2.2, ya = fd.x * fy.y - fd.y * fy.x; if (il > 0. && il < 75.) { float en = .55 + il * .17, hz = exp(-pow(abs(ya - .62) / en, 2.)) + exp(-pow(abs(ya + .62) / en, 2.)); reflectedLight.directDiffuse += diffuseColor.rgb * vec3(1., .9, .72) * uFar.w * hz * smoothstep(.0, 3.5, il) * (1. - smoothstep(38., 75., il)) * 5. / (1. + il * .16) * (1. - smoothstep(2., 5., abs(vW.y - uFarY - il * 0.))); } }`);
 }
 
 // Çim: toprağın üstünde ince dokulu yüzey
@@ -108,51 +112,6 @@ function kademeliCati(y, p, h) {
   for (const [a, b] of [[[-29, 297.8], [-20, 292]], [[-32.6, 291], [-22.4, 284.6]], [[-36, 284], [-25.8, 277]]]) cizgi(a, b, 2.6, 0.5, '#3f4244');
   for (let i = 0; i < 6; i++) cizgi([-11 - i * 1.4, 333 - i * 3], [-4.7 - i * 1.4, 330.5 - i * 3], 0.5, 1, '#8d897e');
 }
-// Yaya geçitleri: kampüse yakın, en az üç kolun birleştiği kavşaklarda her kolun ağzında
-function gecitler(hat) {
-  const say = new Map(), an = (q) => `${Math.round(q[0])},${Math.round(q[2])}`, p = [], ix = [];
-  for (const { h } of hat) h.forEach((q, i) => say.set(an(q), (say.get(an(q)) ?? 0) + (i && i < h.length - 1 ? 2 : 1)));
-  for (const { h, w, tip } of hat) if (tip >= 3 && tip <= 6) for (const yon of [h, [...h].reverse()]) {
-    if (w < 5 || say.get(an(yon[0])) < 3 || Math.hypot(yon[0][0] + 100, yon[0][2] + 50) > 700) continue;
-    let u = 0, i = 1; const hedef = w / 2 + 6; while (i < yon.length && u + Math.hypot(yon[i][0] - yon[i - 1][0], yon[i][2] - yon[i - 1][2]) < hedef) { u += Math.hypot(yon[i][0] - yon[i - 1][0], yon[i][2] - yon[i - 1][2]); i++; } if (i >= yon.length) continue;
-    const a = yon[i - 1], b = yon[i], l = Math.hypot(b[0] - a[0], b[2] - a[2]); if (l - (hedef - u) < 4) continue; const d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l, (b[2] - a[2]) / l], n = Math.floor((w - 0.8) / 1);
-    for (let j = 0; j < n; j++) { const s = j - (n - 1) / 2, o = p.length / 3; for (const [e, f] of [[0, -0.25], [3, -0.25], [3, 0.25], [0, 0.25]]) { const t = hedef - u + e; p.push(a[0] + d[0] * t - d[2] * (s + f), a[1] + d[1] * t + 0.05, a[2] + d[2] * t + d[0] * (s + f)); } ix.push(o, o + 2, o + 1, o, o + 3, o + 2); }
-  }
-  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(p.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3)); g.setIndex(ix);
-  const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: '#c9c8c2', roughness: 0.9, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 })); m.receiveShadow = true; m.userData.adet = ix.length / 6; return m;
-}
-export function yollar(veri, kot) {
-  const p = [], n = [], uv = [], k = [], ix = [], hat = [], kopru = new Yapi();
-  for (const [no, d] of veri.yollar.entries()) {
-    const [tip, w10, tek, kp] = d, w = w10 / 10, q = []; for (let i = 4; i < d.length; i += 3) q.push([d[i] / 10, d[i + 1] / 10, d[i + 2] / 10]);
-    const yaya = tip >= 15 ? 1 : 0, kal = [0.55, 0.52, 0.49, 0.46, 0.43, 0.4, 0.4, 0.38, 0.32, 0.47, 0.45, 0.44, 0.44, 0.42, 0.42, 0.26, 0.22, 0.2, 0.24, 0.24][tip] ?? 0.3, sira = (no * 5 % 11) * 0.012, b0 = p.length / 3; let u = 0; const h = [];
-    q.forEach((a, i) => {
-      const e = q[Math.max(0, i - 1)], f = q[Math.min(q.length - 1, i + 1)], l = Math.hypot(f[0] - e[0], f[1] - e[1]) || 1, nx = (f[1] - e[1]) / l, ny = (e[0] - f[0]) / l; if (i) u += Math.hypot(a[0] - e[0], a[1] - e[1]);
-      const kc = kot(a[0], a[1]), z = (s) => (a[2] > 0.3 ? Math.max(kc, kot(a[0] + nx * s, a[1] + ny * s)) : kot(a[0] + nx * s, a[1] + ny * s)) + kal + sira + a[2];   // sira: aynı kotta üst üste binen yollar titremesin
-      for (const s of [w / 2, 0, -w / 2]) { p.push(a[0] + nx * s, z(s), -(a[1] + ny * s)); n.push(0, 1, 0); uv.push(s, u); k.push(w, yaya, tek); }
-      if (i) { const c = b0 + i * 3; ix.push(c - 3, c, c - 2, c, c + 1, c - 2, c - 2, c + 1, c - 1, c + 1, c + 2, c - 1); }
-      h.push([a[0], z(0), -a[1]]);
-    });
-    if (kp && !yaya) for (let i = 1; i < q.length; i++) { const a = q[i - 1], b = q[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]), ac = Math.atan2(b[1] - a[1], b[0] - a[0]) * 180 / Math.PI, y0 = Math.min(h[i][1], h[i - 1][1]); const c = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; kopru.kutu(...c, l + 0.4, w + 0.8, y0 - 1.6, y0 - 0.12, '#a8a297', ac); for (const s of [-1, 1]) kopru.kutu(c[0] - Math.sin(ac * Math.PI / 180) * s * (w / 2 + 0.3), c[1] + Math.cos(ac * Math.PI / 180) * s * (w / 2 + 0.3), l + 0.3, 0.35, y0 - 0.3, y0 + 1, '#bdb7ab', ac); }
-    if (tip <= 6 || (tip >= 9 && tip <= 13)) hat.push({ h, w, tek, tip });
-  }
-  const g = new THREE.BufferGeometry(); for (const [a, v, s] of [['position', p, 3], ['normal', n, 3], ['uv', uv, 2], ['aK', k, 3]]) g.setAttribute(a, new THREE.Float32BufferAttribute(v, s)); g.setIndex(ix);
-  const m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.9, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1 });
-  m.onBeforeCompile = (s) => {
-    s.uniforms.uGece = ortak.uGece; gurultu(s, 0.16, `
-      float g = vK.x, ax = abs(vU.x), fu = fwidth(vU.x), fv = fwidth(vU.y); vec3 r = mix(vec3(.085, .088, .094), vec3(.42, .38, .33), vK.y);
-      if (vK.y < .5 && g > 5.) { float ln = max(2., floor(g / 3.5 + .3)), sw = (g - 1.) / ln, c = (vU.x + (g - 1.) * .5) / sw, d = abs(c - floor(c + .5)) * sw, ic = step(.5, floor(c + .5)) * step(floor(c + .5), ln - .5);
-        float kes = mix(step(.6, fract(vU.y / 12.)), .4, smoothstep(2., 6., fv)); float orta = step(vK.z, .5) * (1. - step(.6, abs(floor(c + .5) - ln * .5)));
-        float ciz = (1. - smoothstep(.07, .07 + fu * 1.2, d)) * ic * mix(kes, 1., orta) + (1. - smoothstep(.08, .08 + fu * 1.2, abs(ax - (g * .5 - .45))));
-        r = mix(r, vec3(.72), clamp(ciz, 0., 1.) * min(1., .14 / max(fu, .001)) * .85); }
-      diffuseColor.rgb = r * (1. + (gn(vec2(vU.x * 1.3, vU.y * .05)) - .5) * .25);`);
-    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 aK; varying vec3 vK; varying vec2 vU;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvK = aK; vU = uv;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec3 vK; varying vec2 vU; uniform float uGece;')
-      .replace('#include <emissivemap_fragment>', 'if (vK.x > 5.) { float a = (fract(vU.y / 34.) - .5) * 34.; totalEmissiveRadiance += (diffuseColor.rgb + .02) * vec3(1., .62, .28) * uGece * (.35 + 2.2 * exp(-(a * a + vU.x * vU.x * .6) / 90.)); }');
-  };
-  const y = new THREE.Mesh(g, m); y.receiveShadow = true; return { y, hat, gecit: gecitler(hat), kopru: kopru.bitir() };
-}
-
 // Ağaç: gövde ve küresel dağılmış yaprak kartları. Yaprak normali taç merkezinden dışa bakar
 export function agaclar(yerler, golge, yaprak = 34) {
   const c = document.createElement('canvas'); c.width = c.height = 128; const t = c.getContext('2d'); let r = 5; const R = () => ((r = (r * 16807) % 2147483647) / 2147483647);

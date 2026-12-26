@@ -19,12 +19,14 @@ export async function uzakSehir(mal) {
 }
 
 // Aydınlatma direkleri: yol gölgelendiricisindeki ışık havuzlarıyla aynı aralıkta (34 m)
-export function direkler(hat) {
-  const Y = []; for (const h of hat) { if (h.tip > 4 && h.tip < 9) continue; let u = 0, s = 17; for (let i = 1; i < h.h.length; i++) { const a = h.h[i - 1], b = h.h[i], l = Math.hypot(b[0] - a[0], b[2] - a[2]); while (s <= u + l) { const t = (s - u) / l, nx = -(b[2] - a[2]) / l, nz = (b[0] - a[0]) / l, k = h.w / 2 + 0.7; Y.push([a[0] + (b[0] - a[0]) * t + nx * k, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t + nz * k, Math.atan2(nz, -nx)]); s += 34; } u += l; } }
+// 39 direğin yeri OSM'de kayıtlı; kalanı temsilî aralıkla dizilir. Başka yolun üstüne düşen direk konmaz
+export function direkler(hat, agi, kot, kayit) {
+  const Y = []; for (const h of hat) { if (h.tip > 4 && h.tip < 9) continue; let u = 0, s = 17; for (let i = 1; i < h.h.length; i++) { const a = h.h[i - 1], b = h.h[i], l = Math.hypot(b[0] - a[0], b[2] - a[2]); while (s <= u + l) { const t = (s - u) / l, nx = -(b[2] - a[2]) / l, nz = (b[0] - a[0]) / l, k = h.w / 2 + 0.8, X = a[0] + (b[0] - a[0]) * t + nx * k, Z = a[2] + (b[2] - a[2]) * t + nz * k; if (!agi.degen(X, Z, a[1], 0.5, h.no) && !kayit.some((q) => Math.hypot(q[0] - X, -q[1] - Z) < 20)) Y.push([a[0] + (b[0] - a[0]) * t + nx * k, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t + nz * k, Math.atan2(nz, -nx)]); s += 34; } u += l; } }
+  for (const [x, y] of kayit) { const q = agi.yakin(x, -y), s = q.s, cx = s.a[0] + (s.b[0] - s.a[0]) * q.t, cz = s.a[2] + (s.b[2] - s.a[2]) * q.t, l = q.d || 1, k = Math.max(q.d, s.w / 2 + 0.8), X = cx + (x - cx) / l * k, Z = cz + (-y - cz) / l * k; Y.push([X, Math.max(kot(X, -Z), q.d < 14 ? q.y - 0.3 : -99), Z, Math.atan2(-(cz - Z), cx - X)]); }
   const kutu = (w, h, d, x, y) => new THREE.BoxGeometry(w, h, d).translate(x, y, 0), dm = new THREE.MeshStandardMaterial({ color: '#6d7378', roughness: 0.6, metalness: 0.4 }), lm = new THREE.MeshBasicMaterial({ color: '#ffb765' });
   lm.onBeforeCompile = (s) => { s.uniforms.uGece = ortak.uGece; s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float uGece;').replace('#include <color_fragment>', 'diffuseColor.rgb = mix(vec3(.5), diffuseColor.rgb * 7., uGece);'); };
   const G = new THREE.Group(), M = new THREE.Matrix4(); for (const [g, m] of [[kutu(0.16, 9, 0.16, 0, 4.5), dm], [kutu(2.2, 0.12, 0.12, 1.1, 9), dm], [kutu(0.9, 0.12, 0.34, 2.2, 8.9), lm]]) { const i = new THREE.InstancedMesh(g, m, Y.length); Y.forEach(([x, y, z, a], k) => i.setMatrixAt(k, M.makeRotationY(a).setPosition(x, y, z))); G.add(i); }
-  return G;
+  G.userData.yer = Y; return G;
 }
 
 // Bina adları düz yazıyla; banka logoları kullanılmaz

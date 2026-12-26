@@ -152,3 +152,9 @@ Arazi dokusu yenilendi; kuş bakışında leke kalmadı (B14). Bu sürüm yeni o
 Dokunmatik kolla yürüyüş, araçla gezme, mini harita, keşif kartları, açılış uçuşu ve motor sesi eklendi. Bunların ölçütte karşılığı yok, puanı değiştirmez. Sabit karelere tek etkisi, üst üste binen yolların 0 ile 12 cm arasında ayrılmasıdır; kör oylama yinelenmedi. Sınama: `tools/gezi_bak.mjs`. Gerçek telefonda ve Safari'de denenmedi; telefon sonuçları Chrome'un telefon öykünmesindendir.
 
 2026-12-25: sürülen araç Togg T10F 4More Kehribar oldu, plakası 34 IFM 34. Araç yalnız sürüşte görünür; sabit kareler ve puan değişmez.
+
+## 2026-12-25 ve 26: yollar, sokak eşyası ve yarış
+Yollar, kaldırımlar, trafik ve sürüş yeniden yazıldı; bunlar sabit karelerde de görünür. **Kör oylama yinelenmedi.** 98 puan bu değişiklikten önceki sürümün ölçümüdür, bu sürüm için yeniden ölçülmüş sayılmamalı. Betikle ölçülen maddeler (B5–B10, B18, C1, C6–C8, C10) geçti.
+
+- **Düzeltme:** C8 (klavyeyle ulaşma) mini harita eklendiğinde bozulmuştu ve fark edilmemişti. 24–25 Aralık yayınlarının puanı bu yüzden 98 değil, C8'in değeri kadar düşüktü. Harita artık odaklanabilen, Enter ile yakınlaşan bir düğme.
+- Yeni trafik araçları kare başına üçgeni 1,78 milyondan 2,82 milyona çıkarıp C1'i düşürdü (en az 49,5 fps). Uzaktaki araçlar sadeleştirildi: 2,31 milyon, en az 60,7 fps.

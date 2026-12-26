@@ -61,14 +61,14 @@ vec3 kr = diffuseColor.rgb, isi = vec3(0.0); float kp = 0.34, km = 0.3, kc = 1.0
   } else if (vBol < 1.5) {
     // yan cam: üstte siyah tavan, bakır çıta, siyah çerçeve, cam; arkada boyalı direk
     float e = vB.x, cam = max(max(0.052 - e, 0.992 - y), -1.47 + 0.75 * (y - 0.99) - z), cer = max(0.02 - e, max(0.965 - y, -1.5 + 0.75 * (y - 0.99) - z));
-    KAT(SIYAH, 0.35, 0.0, 0.8, ic(cer)) KAT(CAM, 0.04, 0.35, 1.0, ic(cam))
+    KAT(SIYAH, 0.35, 0.0, 0.8, ic(cer)) KAT(CAM, 0.16, 0.2, 0.8, ic(cam))
     KAT(SIYAH, 0.15, 0.1, 1.0, ic(cam) * max(ic(abs(z + 0.17 + 0.12 * (y - 1.0)) - 0.055), ic(abs(z + 1.0 + 0.1 * (y - 1.0)) - 0.014)))
     KAT(SIYAH, 0.12, 0.1, 1.0, ic(e - 0.014)) KAT(BAKIR, 0.3, 0.7, 1.0, ic(abs(e - 0.021) - 0.0085) * step(-2.03, z))
   } else {
     // tavan ve arka cam siyah, ön cam biraz daha açık
     float on = max(0.12 + 0.22 * vB.x * vB.x * -1.0 - z, abs(vB.x) - 0.93);
-    KAT(SIYAH, 0.09, 0.15, 1.0, 1.0) KAT(vec3(0.02, 0.028, 0.034), 0.03, 0.4, 1.0, ic(on))
-    float ac = max(max(z + 0.98 + 0.1 * vB.x * vB.x, -2.12 - z), abs(vB.x) - 0.9); KAT(CAM, 0.03, 0.4, 1.0, ic(ac)) KAT(MAT, 0.6, 0.0, 0.2, ic(abs(ac) - 0.004))
+    KAT(SIYAH, 0.22, 0.1, 0.7, 1.0) KAT(vec3(0.02, 0.028, 0.034), 0.16, 0.2, 0.8, ic(on))
+    float ac = max(max(z + 0.98 + 0.1 * vB.x * vB.x, -2.12 - z), abs(vB.x) - 0.9); KAT(CAM, 0.18, 0.2, 0.7, ic(ac)) KAT(MAT, 0.6, 0.0, 0.2, ic(abs(ac) - 0.004))
   }
   #undef KAT
 }
