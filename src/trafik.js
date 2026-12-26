@@ -17,15 +17,23 @@ export function trafik(hat, sayi) {
   const YAKIN = 90, SIFIR = new THREE.Matrix4().makeScale(0, 0, 0);   // 170 m içindekiler tekerlekli ve aynalı çizilir
   const TUR = ['sedan', 'suv', 'minibus'].map((ad, t) => { const L = A.filter((a, i) => (i % 9 < 5 ? 0 : i % 9 < 8 ? 1 : 2) === t), { g, far, sade } = araba(ad), m = new THREE.InstancedMesh(sade, mal, L.length), y = new THREE.InstancedMesh(g, mal, YAKIN), f = new THREE.InstancedMesh(far, fm, L.length); y.receiveShadow = m.receiveShadow = true; y.frustumCulled = false; y.count = 0; m.frustumCulled = f.frustumCulled = false; L.forEach((a, i) => { a.m = m; a.yk = y; a.f_ = f; a.no = i; m.setColorAt(i, a.renk = new THREE.Color(t === 2 && a.b < 0.7 ? '#f0f0ec' : BOYA[Math.floor(a.b * BOYA.length)])); }); y.setColorAt(0, C); G.add(m, y, f); return [m, y, f]; });
   const M = new THREE.Matrix4(), M2 = new THREE.Matrix4(), X = new THREE.Vector3(), Y = new THREE.Vector3(), Z = new THREE.Vector3(), P = new THREE.Vector3(), buyuk = new THREE.Vector3();
+  // yol girişi: şeritteki ilk aracın girişe uzaklığı; yer yoksa gelen araç bekler, gözden uzakta uzun beklerse başka yola taşınır
+  const GIR = new Map(), anahtar = (h, k, y) => h.no * 64 + k * 2 + (y > 0 ? 1 : 0), gitti = (a) => (a.y > 0 ? a.s : a.h.L - a.s);
+  const tasi = (a, kam) => { for (let d = 0; d < 12; d++) { let x = R() * T, j = 0; while ((x -= agir[j]) > 0 && j < H.length - 1) j++; const h = H[j], s = R() * h.L, y = h.tek || R() < 0.5 ? 1 : -1, k = Math.floor(R() * h.n), n = anahtar(h, k, y); if (h.h.some((q) => Math.hypot(q[0] - kam.x, q[2] - kam.z) < 220) || A.some((q) => q !== a && anahtar(q.h, q.k, q.y) === n && Math.abs(q.s - s) < 14)) continue; Object.assign(a, { h, s, y, k, bek: 0, on: undefined }); return; } };
+  const gec = (a, dt, kam) => {
+    const s = a.y > 0 ? (bas.get(an(a.h.h.at(-1))) ?? []).filter((h) => h.tek === a.h.tek) : [], L = s.length ? s : [a.h], h = L.find((h) => (GIR.get(anahtar(h, a.k % h.n, a.y)) ?? 99) > 9);
+    if (h) { a.k %= h.n; a.h = h; a.s = a.y > 0 ? 0 : h.L; a.bek = 0; GIR.set(anahtar(h, a.k, a.y), 0); return; }
+    a.s = a.y > 0 ? a.h.L : 0; a.f = 0; a.bek = (a.bek ?? 0) + dt; if (a.bek > 5 && a.P && a.P.distanceTo(kam) > 220) tasi(a, kam);
+  };
   let sira = 0; const E = 4.3, B = 1.82;
   // oyun: sürülen araç; trafik arkasında durur, değince savrulur, yakın geçilince (makas) haber verir
   const adim = (dt, kam, oyun) => {
     // aynı şeritte öndekine yaklaşan yavaşlar
-    if (!(sira++ % 4)) { const S = new Map(); for (const a of A) { const k = a.h.no * 64 + a.k * 2 + (a.y > 0 ? 1 : 0); if (!S.has(k)) S.set(k, []); S.get(k).push(a); } for (const l of S.values()) if (l.length > 1) { l.sort((p, q) => (p.s - q.s) * p.y); for (let i = 0; i + 1 < l.length; i++) if (Math.abs(l[i + 1].s - l[i].s) < 7.5 + l[i].v * 0.45) l[i].sik = true; else l[i].sik = false; } }
+    if (!(sira++ % 4)) { const S = new Map(); GIR.clear(); for (const a of A) { a.sik = false; const k = anahtar(a.h, a.k, a.y), g = gitti(a); if (g < (GIR.get(k) ?? 99)) GIR.set(k, g); if (!S.has(k)) S.set(k, []); S.get(k).push(a); } for (const l of S.values()) if (l.length > 1) { l.sort((p, q) => (p.s - q.s) * p.y); for (let i = 0; i + 1 < l.length; i++) if (Math.abs(l[i + 1].s - l[i].s) < 7.5 + l[i].v * 0.45) l[i].sik = true; } }
     for (const q of TUR) q[1].count = 0;
     A.forEach((a, i) => {
       a.f = (a.f ?? 1) + ((a.dur || a.sik || a.kz ? 0 : 1) - (a.f ?? 1)) * Math.min(1, dt * 3.5); a.s += a.v * a.f * dt * a.y;
-      if (a.s > a.h.L || a.s < 0) { const s = a.y > 0 ? (bas.get(an(a.h.h.at(-1))) ?? []).filter((h) => h.tek === a.h.tek) : []; if (s.length) { a.s -= a.h.L; a.h = s[i % s.length]; a.k %= a.h.n; if (a.s > a.h.L) a.s = 0; } else a.s = a.y > 0 ? 0 : a.h.L; }
+      if (a.s > a.h.L || a.s < 0) gec(a, dt, kam);
       const { h, u } = a.h; let j = 1; while (j < u.length - 1 && u[j] < a.s) j++; const t = (a.s - u[j - 1]) / (u[j] - u[j - 1] || 1), p = h[j - 1], q = h[j];
       Z.set(q[0] - p[0], q[1] - p[1], q[2] - p[2]).normalize().multiplyScalar(a.y); X.set(Z.z, 0, -Z.x).normalize(); Y.crossVectors(Z, X);
       const sw = (a.h.w - 1) / a.h.n, y = a.h.tek ? (a.k + 0.5) * sw - (a.h.w - 1) / 2 : (Math.floor(a.k / 2) + 0.5) * sw;   // sağdan akış

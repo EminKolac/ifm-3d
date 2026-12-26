@@ -1,0 +1,413 @@
+{
+ "alanlar": [
+  {
+   "id": "A",
+   "ad": "Sürüş hissi",
+   "bugun": "Drift, boost, zıplama ve üç kamera var. Tek araç, yalnız klavye ve dokunmatik.",
+   "fikir": [
+    "Oyun kolu: analog gaz ve direksiyon, titreşim",
+    "Farklı huylu araçlar (hafif ve kaygan, ağır ve tok)",
+    "Araç ayarı: drift ya da tutuş ağırlıklı",
+    "Tuşları değiştirme"
+   ],
+   "boy": "M",
+   "madde": [
+    [
+     "A1",
+     "betik",
+     "Direksiyon tuşuna basınca araç en geç 3 karede dönmeye başlar"
+    ],
+    [
+     "A2",
+     "betik",
+     "0–100 km/s en çok 4,5 sn; drift 15° üstünde en az 1 sn; bırakınca en çok 1,5 sn'de toparlar"
+    ],
+    [
+     "A3",
+     "betik",
+     "Oyun koluyla sürülür: yarım basılan gaz, tam gazdan yavaş hızlandırır"
+    ],
+    [
+     "A4",
+     "betik",
+     "En az 3 araç; en hızlı ve en yavaşın 0–100 süresi arasında en az 0,5 sn"
+    ]
+   ]
+  },
+  {
+   "id": "B",
+   "ad": "Yarış ve rakipler",
+   "bugun": "Üç parkur, üç rakip, tek yarış türü, tek zorluk.",
+   "fikir": [
+    "Zamana karşı, drift puanı ve eleme yarışları",
+    "Kolay, orta, zor",
+    "Rakiplere huy: savunan, atak, hata yapan",
+    "Kestirme yollar"
+   ],
+   "boy": "M",
+   "madde": [
+    [
+     "B1",
+     "betik",
+     "Denge: iyi süren deneme sürücüsü 15 yarışın 5–12'sini kazanır, acemi olan hiçbirini kazanmaz"
+    ],
+    [
+     "B2",
+     "betik",
+     "Çekişme: yarış başına ortanca en az 4 sıra değişimi, bitişte ilk ile son arasında ortanca en çok 8 sn"
+    ],
+    [
+     "B3",
+     "betik",
+     "En az 3 yarış türü"
+    ],
+    [
+     "B4",
+     "betik",
+     "En az 3 zorluk; aynı sürücünün kazanma oranı zorlukla düşer"
+    ]
+   ]
+  },
+  {
+   "id": "C",
+   "ad": "Çarpışma ve trafik",
+   "bugun": "Trafik önündeki araca göre yavaşlar, çarpınca savrulur, direk devrilir. Işıklar yalnız görüntü.",
+   "fikir": [
+    "Trafik ışığına ve kavşağa uyan araçlar",
+    "Zincirleme kaza",
+    "Ezilen kaporta, kırılan far",
+    "Polis kovalamacası (kurgu)"
+   ],
+   "boy": "L",
+   "madde": [
+    [
+     "C1",
+     "betik",
+     "Kendi hâlindeki trafikte 60 sn boyunca iç içe geçen araç yok"
+    ],
+    [
+     "C2",
+     "betik",
+     "Çarpılıp savrulan araç başka bir aracın içine girmez (20 çarpmada 0)"
+    ],
+    [
+     "C3",
+     "betik",
+     "Araçlar kırmızı ışıkta durur"
+    ],
+    [
+     "C4",
+     "betik",
+     "Sert çarpma araçta görünür iz bırakır"
+    ]
+   ]
+  },
+  {
+   "id": "D",
+   "ad": "İlerleme ve ödül",
+   "bugun": "Yalnız en iyi puan ve en iyi süre saklanır.",
+   "fikir": [
+    "Yarış kazandıkça açılan araç, renk ve jant",
+    "Parkur başına üç yıldız",
+    "Başarımlar",
+    "Günün parkuru"
+   ],
+   "boy": "M",
+   "madde": [
+    [
+     "D1",
+     "betik",
+     "En iyi süre sayfa kapanıp açılınca durur"
+    ],
+    [
+     "D2",
+     "betik",
+     "Keşfedilen yapılar sayfa kapanıp açılınca durur"
+    ],
+    [
+     "D3",
+     "betik",
+     "Oynayarak açılan en az 3 araç ya da parça"
+    ],
+    [
+     "D4",
+     "betik",
+     "En az 12 başarım"
+    ]
+   ]
+  },
+  {
+   "id": "E",
+   "ad": "Gerçek şehir görevleri",
+   "bugun": "Yanından geçince yapının adı ve boyu çıkar. Görev yok.",
+   "fikir": [
+    "Gerçek duraklar arasında yolcu taşıma",
+    "Bina bilmece turu: kat ve yükseklikten yapıyı bul",
+    "Süreli teslimat: sokak adını oku, bul",
+    "İFM rehberli turu"
+   ],
+   "boy": "M",
+   "madde": [
+    [
+     "E1",
+     "betik",
+     "En az 10 görev; her birinin yeri OSM kimliğine ya da binalar.json kaydına bağlı"
+    ],
+    [
+     "E2",
+     "betik",
+     "En az 5 gerçek durağı sırayla dolaşan bir hat görevi"
+    ],
+    [
+     "E3",
+     "betik",
+     "En az 15 gerçek yapı keşfedilebilir"
+    ],
+    [
+     "E4",
+     "betik",
+     "Keşif kartı bilginin kaynağını da gösterir"
+    ]
+   ]
+  },
+  {
+   "id": "F",
+   "ad": "Tekrar oynama ve paylaşma",
+   "bugun": "Yok. Yalnız kendi rekorun.",
+   "fikir": [
+    "Kendi en iyi turunun hayaleti",
+    "Bağlantıyla meydan okuma (sunucusuz)",
+    "Yarışı baştan izleme",
+    "Fotoğraf modu"
+   ],
+   "boy": "M",
+   "madde": [
+    [
+     "F1",
+     "betik",
+     "En iyi turun hayaleti yarışta görünür, kayıtlı süreden en çok 0,1 sn sapar"
+    ],
+    [
+     "F2",
+     "betik",
+     "Bağlantı, parkuru ve geçilecek süreyi başka bir tarayıcıda açar"
+    ],
+    [
+     "F3",
+     "betik",
+     "Biten yarış baştan izlenir"
+    ],
+    [
+     "F4",
+     "betik",
+     "Fotoğraf modu: zaman durur, kamera serbest, resim kaydedilir"
+    ]
+   ]
+  },
+  {
+   "id": "G",
+   "ad": "Yaşayan şehir",
+   "bugun": "Günün her saati ve gece ışıkları var. Hava hep açık, yayalar aracı görmez.",
+   "fikir": [
+    "Yağmur: ıslak yansıma, düşen tutuş",
+    "Sis ve kar",
+    "Araçtan kaçan yayalar",
+    "Durağa yanaşan otobüs"
+   ],
+   "boy": "L",
+   "madde": [
+    [
+     "G1",
+     "betik",
+     "Yağmur: yol görünür biçimde ıslanır, tutuş en az %15 düşer"
+    ],
+    [
+     "G2",
+     "betik",
+     "Gece ve gündüz arasında ışıklar gerçekten değişir"
+    ],
+    [
+     "G3",
+     "betik",
+     "Yayalar yaklaşan araçtan kaçar, araç içlerinden geçmez"
+    ],
+    [
+     "G4",
+     "betik",
+     "En az bir otobüs gerçek duraklarda durur"
+    ]
+   ]
+  },
+  {
+   "id": "H",
+   "ad": "Ses ve müzik",
+   "bugun": "Motor, rüzgâr, lastik, boost ve çarpma sesi tarayıcıda üretilir. Müzik yok.",
+   "fikir": [
+    "Hıza ve seriye göre yükselen müzik",
+    "Yandan geçen aracın sesi",
+    "Mekâna göre ses: tünel, köprü altı",
+    "Ayrı ses ayarları"
+   ],
+   "boy": "M",
+   "madde": [
+    [
+     "H1",
+     "betik",
+     "Motor sesinin perdesi hızla yükselir"
+    ],
+    [
+     "H2",
+     "betik",
+     "En az 3 müzik parçası, kapatılabilir, kullanım hakkı belgeli"
+    ],
+    [
+     "H3",
+     "betik",
+     "Geçen araçların sesi geldiği yönden duyulur"
+    ],
+    [
+     "H4",
+     "betik",
+     "Müzik ve efekt düzeyi ayrı ayarlanır"
+    ]
+   ]
+  },
+  {
+   "id": "I",
+   "ad": "İlk dakika ve erişim",
+   "bugun": "Tek satır ipucu var, öğretici yok.",
+   "fikir": [
+    "Oynatarak öğreten 60 saniyelik başlangıç",
+    "Tek parmakla sürüş",
+    "Renk körlüğüne uygun oklar",
+    "İlk yarışta kolay rakip"
+   ],
+   "boy": "S",
+   "madde": [
+    [
+     "I1",
+     "betik",
+     "Siteyi açan kişi en çok 3 tıkla yarışta"
+    ],
+    [
+     "I2",
+     "betik",
+     "Öğretici: drift, boost ve makası yaptırarak öğretir, atlanabilir"
+    ],
+    [
+     "I3",
+     "betik",
+     "\"Hareketi azalt\" açıkken trafik akar ama ekran sarsılmaz"
+    ],
+    [
+     "I4",
+     "insan",
+     "İlk kez oynayan 5 kişiden 4'ü yardımsız bir yarış bitirir ve kendiliğinden ikincisini başlatır"
+    ]
+   ]
+  },
+  {
+   "id": "J",
+   "ad": "Akıcılık ve sağlamlık",
+   "bugun": "Masaüstünde akıcı, internet yokken açılmaz. Gerçek telefonda hiç denenmedi.",
+   "fikir": [
+    "Çevrimdışı açılma ve ana ekrana ekleme",
+    "Telefon için ayrı grafik düzeyi",
+    "Yarışı duraklatma",
+    "Kaldığı yerden sürdürme"
+   ],
+   "boy": "S",
+   "madde": [
+    [
+     "J1",
+     "betik",
+     "Yarışta iki koşunun ikisinde de en az 58 fps, karelerin %95'i en çok 20 ms"
+    ],
+    [
+     "J2",
+     "betik",
+     "Bir kez açıldıktan sonra internetsiz açılır"
+    ],
+    [
+     "J3",
+     "betik",
+     "Arka arkaya 5 yarıştan sonra bellek ve ekran kartı nesneleri en çok %10 artar"
+    ],
+    [
+     "J4",
+     "cihaz",
+     "Gerçek iPhone ve Android'de 10 dk sürüşte en az 45 fps"
+    ]
+   ]
+  }
+ ],
+ "asamalar": [
+  {
+   "ad": "1. Adil ve sağlam",
+   "ne": "Kazanılabilen yarış, birbirine girmeyen araçlar, oyun kolu, kaybolmayan kayıt",
+   "madde": [
+    "B1",
+    "C2",
+    "A3",
+    "D2",
+    "E4",
+    "I3",
+    "J2",
+    "J3"
+   ]
+  },
+  {
+   "ad": "2. Bir daha oynatan",
+   "ne": "Yeni araçlar, yarış türleri, ödüller, hayalet ve meydan okuma bağlantısı, müzik",
+   "madde": [
+    "A4",
+    "B3",
+    "B4",
+    "C4",
+    "D3",
+    "D4",
+    "F1",
+    "F2",
+    "H2",
+    "H4",
+    "I2"
+   ]
+  },
+  {
+   "ad": "3. Yaşayan İstanbul",
+   "ne": "Gerçek duraklarla görevler, ışıkta duran trafik, yağmur, otobüs, yayalar",
+   "madde": [
+    "C1",
+    "C3",
+    "E1",
+    "E2",
+    "E3",
+    "F3",
+    "F4",
+    "G1",
+    "G3",
+    "G4",
+    "H3"
+   ]
+  },
+  {
+   "ad": "4. Gerçek insan, gerçek telefon",
+   "ne": "Beş oyuncu denemesi, iPhone ve Android ölçümü",
+   "madde": [
+    "I4",
+    "J4"
+   ]
+  }
+ ],
+ "karar": [
+  "**Müzik:** tarayıcıda üretilen ücretsiz müzik ya da lisansı alınmış parçalar (ücretli olabilir).",
+  "**Dünya sıralaması:** herkesin süresini gören bir liste sunucu, bakım ve kişisel veri kararı ister. Ölçüte konmadı; bağlantıyla meydan okuma sunucusuz karşılığıdır.",
+  "**Çok oyunculu yarış:** aynı nedenle ölçüte konmadı.",
+  "**Deneme:** beş oyuncu ve en az bir iPhone ile bir Android gerekir."
+ ],
+ "kusur": [
+  "Ihlamur Bulvarı'nın kampüs yanındaki bir birleşiminde araç birkaç metre boyunca yola yaklaşık 1 m gömülüyor. Kampüs Turu ve Büyük Tur buradan geçer. VakıfBank yanındaki ikinci bir noktada da üst üste iki yol yüzeyi var, orada gömülme görülmedi. Aşama 1'de düzeltilmeli.",
+  "Her yarışta başlangıç takının dokuları bellekte kalıyor (J3)."
+ ],
+ "duzeldi": "Bu ölçütü kurarken bulunup düzeltilen hata: trafik zamanla donuyordu (5 dakika sonra 760 aracın 613'ü duruyordu) ve duran araçlar yarış yolunu kapatıyordu. Bir ölçüm koşusunda 30 yarışın 12'si bu yüzden bitmedi. Düzeltmeden sonra 15 dakikanın sonunda takılı araç yok."
+}
